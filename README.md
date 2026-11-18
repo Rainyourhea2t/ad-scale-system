@@ -1,2 +1,41 @@
 # ad-scale-system
-26秋软件工程课程项目：老年痴呆症量表输入系统
+
+26秋软件工程课程项目：老年痴呆症量表输入系统。使用 C++17、Qt 6 Widgets 和 CMake，在 VS Code 中开发。
+
+## 当前完成情况
+
+基础工程可以编译、启动，并切换“患者管理、量表填写、查询统计”三个页面。患者列表为空；数据保存、正式量表录入、查询统计和导入导出由成员后续实现。
+
+## 成员与文件位置
+
+| 成员 | 主要文件 | 工作 |
+|---|---|---|
+| A 田欢欢 | `src/pages/patientpage.*`、`src/pages/assessmentpage.*` | 患者资料与量表填写页面 |
+| B 徐小杰 | `src/storage/` | 实现公共接口中的数据校验、存储、查询、导入 |
+| C 吴虹霖 | `src/mainwindow.*`、`src/pages/searchpage.*`、`src/reports/` | 主窗口、查询统计、导出和整合 |
+
+`src/shared/service_contract.h` 是公共数据与函数声明，三人共同遵守。`docs/数据与调用标准-v1.0.md` 解释详细规则。
+
+## 在当前C成员电脑运行
+
+本机项目目录：`D:/project/ad-scale-system`。在VS Code打开此文件夹，后续在这个目录开发。
+
+1. 在 VS Code 中打开本项目根文件夹（能看到 `CMakeLists.txt` 的这一层）。
+2. 按 `Ctrl+Shift+B` 配置并编译，或在“运行和调试”中选择“运行量表系统（C++ / Qt）”。
+3. 按 `F5` 调试运行，或按 `Ctrl+F5` 运行。若安装了 `C/C++ Compile Run` 插件，先在扩展页对本项目选择“禁用（工作区）”，并按提示重启扩展；该插件会占用F5并只编译当前文件，不适用于本Qt工程。
+
+已为当前电脑准备本地配置：Qt `D:/qt/6.12.0/mingw_64`，MinGW 13.1 `D:/qt/Tools/mingw1310_64`，CMake和Ninja均使用Qt安装目录下的版本。本机路径配置不上传GitHub。
+
+## A、B首次配置
+
+1. 安装与小组一致的Qt和配套编译器，以及CMake和Ninja；在VS Code安装仓库推荐的扩展。
+2. 参照 `docs/CMakeUserPresets.example.json`，在项目根目录新建 `CMakeUserPresets.json`，填写自己电脑的安装路径。模板路径仅为C成员电脑的示例，不能不经检查直接照用。
+3. 在VS Code的CMake设置里指定自己电脑的CMake位置；运行 `CMake: Select Configure Preset` 选择 `local-debug`，再配置和构建。运行程序时，Qt与对应编译器的 `bin` 目录都应在该进程的PATH中。
+
+具体本地文件用途见 `docs/VSCode配置说明.md`。
+
+## 协作规则
+
+从最新 `main` 建立功能分支，提交修改后通过PR合并。当前基础工程位于 `feature/qt-starter` 分支。新增 `.cpp` 文件时，要把它加入根目录的 `CMakeLists.txt`。
+
+`build/` 是编译产物，`CMakeUserPresets.json` 和 `.vscode` 内的本机路径配置已忽略。代码在 `src/` 中，运行说明与约定在 `docs/` 中。
