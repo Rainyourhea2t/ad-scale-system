@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-vscode.cpptools",
+    "ms-vscode.cmake-tools",
+    "theqtcompany.qt-cpp-pack"
+  ],
+  "unwantedRecommendations": [
+    "danielpinto8zz6.c-cpp-compile-run"
+  ]
+}
