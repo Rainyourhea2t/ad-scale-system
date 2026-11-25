@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Sql)
 
 add_executable(ad-scale-system WIN32
     src/main.cpp
@@ -17,10 +17,19 @@ add_executable(ad-scale-system WIN32
     src/pages/assessmentpage.h
     src/pages/searchpage.cpp
     src/pages/searchpage.h
+    src/storage/database.cpp
+    src/storage/database.h
     src/shared/service_contract.h
 )
 target_include_directories(ad-scale-system PRIVATE src)
-target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets)
+target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql)
+
+#将建表语句编入程序，运行时无需依赖工作目录。
+qt_add_resources(ad-scale-system "storage_schema"
+    PREFIX "/storage"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
+    FILES src/storage/schema.sql
+)
 
 if(MSVC)
     target_compile_options(ad-scale-system PRIVATE /utf-8 /W4)
