@@ -17,6 +17,10 @@ add_executable(ad-scale-system WIN32
     src/pages/assessmentpage.h
     src/pages/searchpage.cpp
     src/pages/searchpage.h
+    src/reports/reportservice.cpp
+    src/reports/reportservice.h
+    src/demo/demorecordservice.cpp
+    src/demo/demorecordservice.h
     src/shared/service_contract.h
 )
 target_include_directories(ad-scale-system PRIVATE src)
