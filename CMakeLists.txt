@@ -21,6 +21,11 @@ add_executable(ad-scale-system WIN32
     src/storage/database.h
     src/storage/recordservice.cpp
     src/storage/recordservice.h
+    src/reports/reportservice.cpp
+    src/reports/reportservice.h
+    src/demo/demorecordservice.cpp
+    src/demo/demorecordservice.h
+    src/shared/service_contract.h
 )
 target_include_directories(ad-scale-system PRIVATE src)
 target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql)
