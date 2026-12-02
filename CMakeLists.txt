@@ -19,7 +19,8 @@ add_executable(ad-scale-system WIN32
     src/pages/searchpage.h
     src/storage/database.cpp
     src/storage/database.h
-    src/shared/service_contract.h
+    src/storage/recordservice.cpp
+    src/storage/recordservice.h
 )
 target_include_directories(ad-scale-system PRIVATE src)
 target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql)
@@ -35,4 +36,28 @@ if(MSVC)
     target_compile_options(ad-scale-system PRIVATE /utf-8 /W4)
 else()
     target_compile_options(ad-scale-system PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+# 按需编译本地数据库测试，普通构建默认关闭。
+option(AD_SCALE_BUILD_TESTS "Build storage tests" OFF)
+if(AD_SCALE_BUILD_TESTS)
+    enable_testing()
+    add_executable(patient-storage-test
+        tests/patient_storage_test.cpp
+        src/storage/database.cpp
+        src/storage/recordservice.cpp
+    )
+    target_include_directories(patient-storage-test PRIVATE src)
+    target_link_libraries(patient-storage-test PRIVATE Qt6::Core Qt6::Sql)
+    qt_add_resources(patient-storage-test "test_storage_schema"
+        PREFIX "/storage"
+        BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
+        FILES src/storage/schema.sql
+    )
+    if(MSVC)
+        target_compile_options(patient-storage-test PRIVATE /utf-8 /W4)
+    else()
+        target_compile_options(patient-storage-test PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    add_test(NAME patient-storage COMMAND patient-storage-test)
 endif()

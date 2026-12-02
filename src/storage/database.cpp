@@ -1,5 +1,5 @@
 #include "database.h"
-
+#include <QStringList>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
@@ -41,6 +41,12 @@ bool initializeDatabase()
             return false;
         }
     }
+    // 开启外键检查：患者所属的医院必须存在。
+    QSqlQuery foreignKeyQuery(db);
+    if (!foreignKeyQuery.exec(QStringLiteral("PRAGMA foreign_keys = ON"))) {
+        qWarning() << "开启外键检查失败："<< foreignKeyQuery.lastError().text();
+        return false;
+    }
 
     // 建表语句作为 Qt 资源打包进程序，当前文件仅包含一条语句。
     QFile schemaFile(QStringLiteral(":/storage/schema.sql"));
@@ -49,9 +55,38 @@ bool initializeDatabase()
         return false;
     }
 
+    // 读取 schema.sql 中的全部建表语句。
+    const QString schemaSql = QString::fromUtf8(schemaFile.readAll());
+
+    //当前文件只放简单的建表语句，每条用分号结束，注释和字符串内容中不要放分号。
+    const QStringList statements =
+        schemaSql.split(';', Qt::SkipEmptyParts);
+
+    //开始事务：所有建表语句都成功，才保留本次修改。
+    if (!db.transaction()) {
+        qWarning() << "开始建表事务失败：" << db.lastError().text();
+        return false;
+    }
+
     QSqlQuery query(db);
-    if (!query.exec(QString::fromUtf8(schemaFile.readAll()))) {
-        qWarning() << "创建医院表失败：" << query.lastError().text();
+
+    for (const QString& statement : statements) {
+        const QString sql = statement.trimmed();
+
+        if (sql.isEmpty()) {
+            continue;
+        }
+
+        if (!query.exec(sql)) {
+            qWarning() << "执行建表语句失败：" << query.lastError().text();
+            db.rollback();
+            return false;
+        }
+    }
+
+    if (!db.commit()) {
+        qWarning() << "提交建表事务失败：" << db.lastError().text();
+        db.rollback();
         return false;
     }
 
@@ -69,5 +104,36 @@ bool initializeDatabase()
     }
 
     qInfo() << "数据库已打开：" << databasePath;
+    qInfo() << "当前数据库中的表：" << db.tables();
+    return true;
+}
+
+bool seedDemoHospitals()
+{
+    //使用前面已经打开的数据库连接。
+    QSqlDatabase db = QSqlDatabase::database("adscale", false);
+
+    if (!db.isOpen()) {
+        qWarning() << "数据库尚未打开，无法添加演示医院";
+        return false;
+    }
+
+    QSqlQuery query(db);
+
+    //一条SQL添加两家虚构医院。
+    //编号已存在时跳过，不重复添加，也不覆盖已有名称。
+    const QString sql = QStringLiteral(
+        "INSERT INTO hospitals (hospitalId, name) VALUES "
+        "('DEMO-H001', '演示医院甲'), "
+        "('DEMO-H002', '演示医院乙') "
+        "ON CONFLICT(hospitalId) DO NOTHING"
+    );
+
+    if (!query.exec(sql)) {
+        qWarning() << "添加演示医院失败：" << query.lastError().text();
+        return false;
+    }
+
+    qInfo() << "新增演示医院数量：" << query.numRowsAffected();
     return true;
 }
