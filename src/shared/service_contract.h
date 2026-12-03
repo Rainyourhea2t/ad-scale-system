@@ -145,6 +145,8 @@ public:
     virtual Result<Statistics> summarize(const AssessmentFilter& filter) = 0;
     virtual Result<TransferSummary> exportData(
         const AssessmentFilter& filter, const QString& filePath) = 0;
+    virtual Result<TransferSummary> exportExcel(
+        const AssessmentFilter& filter, const QString& filePath) = 0;
 };
 
 } // namespace AdScale
