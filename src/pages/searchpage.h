@@ -18,6 +18,8 @@ public:
     bool refresh();
 
 private:
+    enum class ExportFormat { Json, Excel };
+
     bool search();
     void filtersChanged();
     void clearResults();
@@ -25,7 +27,8 @@ private:
         const AdScale::Statistics& statistics);
     void showDetails();
     void importData();
-    void exportData();
+    void exportData(ExportFormat format);
+    void setExportEnabled(bool enabled);
     void showMessage(const QString& message);
 
     AdScale::IRecordService* records_;
@@ -43,7 +46,8 @@ private:
     QDateEdit* dateTo_;
     QPushButton* searchButton_;
     QPushButton* importButton_;
-    QPushButton* exportButton_;
+    QPushButton* exportJsonButton_;
+    QPushButton* exportExcelButton_;
     QPushButton* detailButton_;
     QLabel* statistics_;
     QLabel* scaleCounts_;

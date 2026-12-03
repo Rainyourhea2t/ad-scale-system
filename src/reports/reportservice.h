@@ -10,6 +10,8 @@ public:
     Result<Statistics> summarize(const AssessmentFilter& filter) override;
     Result<TransferSummary> exportData(
         const AssessmentFilter& filter, const QString& filePath) override;
+    Result<TransferSummary> exportExcel(
+        const AssessmentFilter& filter, const QString& filePath) override;
 
 private:
     IRecordService& records_;

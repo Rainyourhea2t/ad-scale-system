@@ -74,9 +74,11 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     heading->setFont(titleFont);
     titleRow->addWidget(heading, 1);
     importButton_ = new QPushButton(QStringLiteral("导入数据…"), this);
-    exportButton_ = new QPushButton(QStringLiteral("导出结果…"), this);
+    exportJsonButton_ = new QPushButton(QStringLiteral("导出 JSON…"), this);
+    exportExcelButton_ = new QPushButton(QStringLiteral("导出 Excel…"), this);
     titleRow->addWidget(importButton_);
-    titleRow->addWidget(exportButton_);
+    titleRow->addWidget(exportJsonButton_);
+    titleRow->addWidget(exportExcelButton_);
     layout->addLayout(titleRow);
 
     if (demo) {
@@ -178,7 +180,10 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     }
     connect(searchButton_, &QPushButton::clicked, this, [this] { search(); });
     connect(importButton_, &QPushButton::clicked, this, &SearchPage::importData);
-    connect(exportButton_, &QPushButton::clicked, this, &SearchPage::exportData);
+    connect(exportJsonButton_, &QPushButton::clicked, this,
+        [this] { exportData(ExportFormat::Json); });
+    connect(exportExcelButton_, &QPushButton::clicked, this,
+        [this] { exportData(ExportFormat::Excel); });
     connect(detailButton_, &QPushButton::clicked, this, &SearchPage::showDetails);
     connect(table_, &QTableWidget::cellDoubleClicked, this, &SearchPage::showDetails);
     connect(table_, &QTableWidget::itemSelectionChanged, this, [this] {
@@ -193,7 +198,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     useTo_->setEnabled(ready);
     searchButton_->setEnabled(ready);
     importButton_->setEnabled(ready && !demo);
-    exportButton_->setEnabled(false);
+    setExportEnabled(false);
     detailButton_->setEnabled(false);
     if (!ready) {
         showMessage(QStringLiteral("等待接入数据服务。"));
@@ -249,7 +254,7 @@ bool SearchPage::refresh()
 bool SearchPage::search()
 {
     appliedFilter_.reset();
-    exportButton_->setEnabled(false);
+    setExportEnabled(false);
 
     AssessmentFilter filter;
     const QString patientText = patient_->currentText();
@@ -300,7 +305,7 @@ bool SearchPage::search()
     showMessage(records.data->isEmpty()
         ? QStringLiteral("没有符合条件的评估记录。可调整筛选条件后再查询。") : QString());
     appliedFilter_ = filter;
-    exportButton_->setEnabled(true);
+    setExportEnabled(true);
     return true;
 }
 
@@ -313,7 +318,7 @@ void SearchPage::filtersChanged()
 void SearchPage::clearResults()
 {
     appliedFilter_.reset();
-    exportButton_->setEnabled(false);
+    setExportEnabled(false);
     table_->setRowCount(0);
     detailButton_->setEnabled(false);
     statistics_->clear();
@@ -418,21 +423,30 @@ void SearchPage::importData()
     showMessage(message);
 }
 
-void SearchPage::exportData()
+void SearchPage::exportData(ExportFormat format)
 {
     if (!appliedFilter_) {
         return;
     }
-    QFileDialog dialog(this, QStringLiteral("导出查询结果"), {},
-        QStringLiteral("JSON 数据包 (*.json)"));
+    const bool excel = format == ExportFormat::Excel;
+    const QString suffix = excel ? QStringLiteral("xlsx") : QStringLiteral("json");
+    const QString fileType = excel ? QStringLiteral("Excel 工作簿 (*.xlsx)")
+                                   : QStringLiteral("JSON 数据包 (*.json)");
+    QFileDialog dialog(this, QStringLiteral("导出查询结果"), {}, fileType);
     dialog.setAcceptMode(QFileDialog::AcceptSave);
-    dialog.setDefaultSuffix(QStringLiteral("json"));
-    dialog.selectFile(QStringLiteral("ad-scale-export-%1.json")
-        .arg(QDate::currentDate().toString(Qt::ISODate)));
+    dialog.setDefaultSuffix(suffix);
+    dialog.selectFile(QStringLiteral("ad-scale-export-%1.%2")
+        .arg(QDate::currentDate().toString(Qt::ISODate), suffix));
     if (dialog.exec() != QDialog::Accepted) {
         return;
     }
-    const auto result = reports_->exportData(*appliedFilter_, dialog.selectedFiles().constFirst());
+    const auto filePath = dialog.selectedFiles().constFirst();
+    if (excel && !filePath.endsWith(QStringLiteral(".xlsx"), Qt::CaseInsensitive)) {
+        showMessage(QStringLiteral("Excel 文件名应以 .xlsx 结尾。"));
+        return;
+    }
+    const auto result = excel ? reports_->exportExcel(*appliedFilter_, filePath)
+                              : reports_->exportData(*appliedFilter_, filePath);
     if (!result.ok()) {
         showMessage(result.message);
         return;
@@ -440,6 +454,12 @@ void SearchPage::exportData()
     const auto& exported = *result.data;
     showMessage(QStringLiteral("导出完成。医院 %1 家、患者 %2 位、记录 %3 份。")
         .arg(exported.hospitalCount).arg(exported.patientCount).arg(exported.assessmentCount));
+}
+
+void SearchPage::setExportEnabled(bool enabled)
+{
+    exportJsonButton_->setEnabled(enabled);
+    exportExcelButton_->setEnabled(enabled);
 }
 
 void SearchPage::showMessage(const QString& message)

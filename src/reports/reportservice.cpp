@@ -1,8 +1,10 @@
 #include "reportservice.h"
+#include "excelreport.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QSaveFile>
 #include <QSet>
+#include <utility>
 
 namespace AdScale {
 namespace {
@@ -53,6 +55,67 @@ QJsonObject assessmentJson(const Assessment& assessment)
     };
 }
 
+Statistics summarizeRecords(const QList<Assessment>& records)
+{
+    Statistics statistics;
+    QSet<QString> patientIds;
+    for (const auto& record : records) {
+        patientIds.insert(record.patientId);
+        ++statistics.countByScale[record.scaleCode];
+        if (record.status == AssessmentStatus::Draft) {
+            ++statistics.draftCount;
+        } else {
+            ++statistics.submittedCount;
+        }
+    }
+    statistics.patientCount = patientIds.size();
+    statistics.assessmentCount = records.size();
+    return statistics;
+}
+
+struct ExportReferences {
+    QList<Patient> patients;
+    QList<Hospital> hospitals;
+};
+
+Result<ExportReferences> collectReferences(
+    IRecordService& service, const QList<Assessment>& records)
+{
+    ExportReferences references;
+    QSet<QString> hospitalIds;
+    QSet<QString> patientIds;
+    for (const auto& record : records) {
+        hospitalIds.insert(record.hospitalId);
+        if (patientIds.contains(record.patientId)) {
+            continue;
+        }
+        const auto patient = service.getPatient(record.patientId);
+        if (!patient.ok()) {
+            return {patient.code, patient.message, patient.fieldErrors, {}};
+        }
+        references.patients.append(*patient.data);
+        patientIds.insert(record.patientId);
+        hospitalIds.insert(patient.data->hospitalId);
+    }
+
+    if (!hospitalIds.isEmpty()) {
+        const auto hospitalList = service.listHospitals();
+        if (!hospitalList.ok()) {
+            return {hospitalList.code, hospitalList.message, hospitalList.fieldErrors, {}};
+        }
+        for (const auto& hospital : *hospitalList.data) {
+            if (hospitalIds.remove(hospital.hospitalId)) {
+                references.hospitals.append(hospital);
+            }
+        }
+        if (!hospitalIds.isEmpty()) {
+            return {ErrorCode::NotFound,
+                QStringLiteral("找不到评估记录或患者引用的医院。"), {}, {}};
+        }
+    }
+    return {ErrorCode::Ok, {}, {}, std::move(references)};
+}
+
 } // namespace
 
 ReportService::ReportService(IRecordService& records) : records_(records)
@@ -65,21 +128,7 @@ Result<Statistics> ReportService::summarize(const AssessmentFilter& filter)
     if (!records.ok()) {
         return {records.code, records.message, records.fieldErrors, {}};
     }
-
-    Statistics statistics;
-    QSet<QString> patientIds;
-    for (const auto& record : *records.data) {
-        patientIds.insert(record.patientId);
-        ++statistics.countByScale[record.scaleCode];
-        if (record.status == AssessmentStatus::Draft) {
-            ++statistics.draftCount;
-        } else {
-            ++statistics.submittedCount;
-        }
-    }
-    statistics.patientCount = patientIds.size();
-    statistics.assessmentCount = records.data->size();
-    return {ErrorCode::Ok, {}, {}, statistics};
+    return {ErrorCode::Ok, {}, {}, summarizeRecords(*records.data)};
 }
 
 Result<TransferSummary> ReportService::exportData(
@@ -89,44 +138,25 @@ Result<TransferSummary> ReportService::exportData(
     if (!records.ok()) {
         return {records.code, records.message, records.fieldErrors, {}};
     }
-
-    QSet<QString> hospitalIds;
-    QSet<QString> patientIds;
-    QJsonArray assessments;
-    QJsonArray patients;
-    for (const auto& record : *records.data) {
-        assessments.append(assessmentJson(record));
-        hospitalIds.insert(record.hospitalId);
-        if (patientIds.contains(record.patientId)) {
-            continue;
-        }
-        const auto patient = records_.getPatient(record.patientId);
-        if (!patient.ok()) {
-            return {patient.code, patient.message, patient.fieldErrors, {}};
-        }
-        patients.append(patientJson(*patient.data));
-        patientIds.insert(record.patientId);
-        hospitalIds.insert(patient.data->hospitalId);
+    const auto references = collectReferences(records_, *records.data);
+    if (!references.ok()) {
+        return {references.code, references.message, references.fieldErrors, {}};
     }
 
+    QJsonArray assessments;
+    for (const auto& record : *records.data) {
+        assessments.append(assessmentJson(record));
+    }
+    QJsonArray patients;
+    for (const auto& patient : references.data->patients) {
+        patients.append(patientJson(patient));
+    }
     QJsonArray hospitals;
-    if (!hospitalIds.isEmpty()) {
-        const auto hospitalList = records_.listHospitals();
-        if (!hospitalList.ok()) {
-            return {hospitalList.code, hospitalList.message, hospitalList.fieldErrors, {}};
-        }
-        for (const auto& hospital : *hospitalList.data) {
-            if (hospitalIds.remove(hospital.hospitalId)) {
-                hospitals.append(QJsonObject{
-                    {QStringLiteral("hospitalId"), hospital.hospitalId},
-                    {QStringLiteral("name"), hospital.name}
-                });
-            }
-        }
-        if (!hospitalIds.isEmpty()) {
-            return {ErrorCode::NotFound,
-                QStringLiteral("找不到评估记录或患者引用的医院。"), {}, {}};
-        }
+    for (const auto& hospital : references.data->hospitals) {
+        hospitals.append(QJsonObject{
+            {QStringLiteral("hospitalId"), hospital.hospitalId},
+            {QStringLiteral("name"), hospital.name}
+        });
     }
 
     const QJsonDocument document(QJsonObject{
@@ -148,6 +178,21 @@ Result<TransferSummary> ReportService::exportData(
     summary.patientCount = patients.size();
     summary.assessmentCount = assessments.size();
     return {ErrorCode::Ok, {}, {}, summary};
+}
+
+Result<TransferSummary> ReportService::exportExcel(
+    const AssessmentFilter& filter, const QString& filePath)
+{
+    const auto records = records_.findAssessments(filter);
+    if (!records.ok()) {
+        return {records.code, records.message, records.fieldErrors, {}};
+    }
+    const auto references = collectReferences(records_, *records.data);
+    if (!references.ok()) {
+        return {references.code, references.message, references.fieldErrors, {}};
+    }
+    return writeExcelReport(filePath, *records.data, references.data->patients,
+        references.data->hospitals, summarizeRecords(*records.data));
 }
 
 } // namespace AdScale
