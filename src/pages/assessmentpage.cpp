@@ -12,6 +12,7 @@
 #include <QDate>
 #include <QVBoxLayout>
 #include <QScrollArea>
+#include <QStringList>
 
 AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
 {
@@ -483,6 +484,31 @@ AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
         const QString json = QString::fromUtf8(
             QJsonDocument(collectAnswers()).toJson(QJsonDocument::Indented));
         QMessageBox::information(this, QStringLiteral("answers 预览"), json);
+    });
+
+    auto* submitBtn = new QPushButton(QStringLiteral("提交（检查必填）"), this);
+    layout->addWidget(submitBtn);
+
+    connect(submitBtn, &QPushButton::clicked, this, [this]() {
+        const QJsonObject answers = collectAnswers();
+        QStringList missing;
+
+        for (int i = 0; i < defs_.size(); ++i) {
+            const QuestionDef& q = defs_.at(i);
+            if (q.required && answers.value(q.no).isNull()) {
+                missing << QStringLiteral("%1 %2").arg(q.no, q.text);
+            }
+        }
+
+        if (!missing.isEmpty()) {
+            QMessageBox::warning(this, QStringLiteral("漏填必填项"),
+                QStringLiteral("以下必填项未填写，无法提交：\n\n%1")
+                    .arg(missing.join(QStringLiteral("\n"))));
+            return;
+        }
+
+        QMessageBox::information(this, QStringLiteral("校验通过"),
+            QStringLiteral("必填项已全部填写，可以提交。\n（存储接口联调后接入）"));
     });
 
     auto* empty = new QLabel(QStringLiteral("尚未选择患者"), this);
