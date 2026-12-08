@@ -96,6 +96,18 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(assessment-query tests/assessment_query_test.cpp)
     add_storage_test(assessment-storage tests/assessment_storage_test.cpp)
 
+    add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
+    target_sources(record-report-integration-test PRIVATE
+        src/mainwindow.cpp
+        src/pages/patientpage.cpp
+        src/pages/assessmentpage.cpp
+        src/pages/searchpage.cpp
+    )
+    target_link_libraries(record-report-integration-test PRIVATE
+        Qt6::Widgets ad-scale-reports QXlsx::QXlsx)
+    set_tests_properties(record-report-integration PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
     add_executable(excel-export-test
         tests/excel_export_test.cpp
         src/demo/demorecordservice.cpp
