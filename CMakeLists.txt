@@ -41,6 +41,8 @@ add_executable(ad-scale-system WIN32
     src/storage/database.h
     src/storage/recordservice.cpp
     src/storage/recordservice.h
+    src/storage/assessmentvalidation.cpp
+    src/storage/assessmentvalidation.h
     src/demo/demorecordservice.cpp
     src/demo/demorecordservice.h
     src/shared/service_contract.h
@@ -52,7 +54,7 @@ target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql ad-scale-rep
 qt_add_resources(ad-scale-system "storage_schema"
     PREFIX "/storage"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-    FILES src/storage/schema.sql
+    FILES src/storage/schema.sql src/storage/scales/mocab-1.0.json
 )
 
 foreach(target IN ITEMS ad-scale-system ad-scale-reports)
@@ -67,24 +69,32 @@ endforeach()
 option(AD_SCALE_BUILD_TESTS "Build project tests" OFF)
 if(AD_SCALE_BUILD_TESTS)
     enable_testing()
-    add_executable(patient-storage-test
-        tests/patient_storage_test.cpp
-        src/storage/database.cpp
-        src/storage/recordservice.cpp
-    )
-    target_include_directories(patient-storage-test PRIVATE src)
-    target_link_libraries(patient-storage-test PRIVATE Qt6::Core Qt6::Sql)
-    qt_add_resources(patient-storage-test "test_storage_schema"
-        PREFIX "/storage"
-        BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-        FILES src/storage/schema.sql
-    )
-    if(MSVC)
-        target_compile_options(patient-storage-test PRIVATE /utf-8 /W4)
-    else()
-        target_compile_options(patient-storage-test PRIVATE -Wall -Wextra -Wpedantic)
-    endif()
-    add_test(NAME patient-storage COMMAND patient-storage-test)
+    function(add_storage_test test_name test_source)
+        set(test_target "${test_name}-test")
+        add_executable(${test_target}
+            ${test_source}
+            src/storage/database.cpp
+            src/storage/recordservice.cpp
+            src/storage/assessmentvalidation.cpp
+        )
+        target_include_directories(${test_target} PRIVATE src)
+        target_link_libraries(${test_target} PRIVATE Qt6::Core Qt6::Sql)
+        string(REPLACE "-" "_" resource_name "${test_name}_schema")
+        qt_add_resources(${test_target} "${resource_name}"
+            PREFIX "/storage"
+            BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
+            FILES src/storage/schema.sql src/storage/scales/mocab-1.0.json
+        )
+        if(MSVC)
+            target_compile_options(${test_target} PRIVATE /utf-8 /W4)
+        else()
+            target_compile_options(${test_target} PRIVATE -Wall -Wextra -Wpedantic)
+        endif()
+        add_test(NAME ${test_name} COMMAND ${test_target})
+    endfunction()
+    add_storage_test(patient-storage tests/patient_storage_test.cpp)
+    add_storage_test(assessment-query tests/assessment_query_test.cpp)
+    add_storage_test(assessment-storage tests/assessment_storage_test.cpp)
 
     add_executable(excel-export-test
         tests/excel_export_test.cpp
