@@ -1,0 +1,261 @@
+{
+  "scaleCode": "MOCAB",
+  "scaleVersion": "1.0",
+  "title": "MoCA-B",
+  "sourceWorkbook": "MOCA.xlsx",
+  "sourceSheet": "MOCA (2)",
+  "sourceRange": "A2:H24",
+  "fields": [
+    {
+      "id": "1",
+      "sourceId": "1",
+      "sourceRow": 2,
+      "label": "执行功能‑连线",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "3-2",
+      "sourceId": "3‑2",
+      "sourceRow": 3,
+      "label": "词语流畅性得分",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "integer": true
+    },
+    {
+      "id": "4-1",
+      "sourceId": "4‑1",
+      "sourceRow": 4,
+      "label": "定向‑时间点",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "4-2",
+      "sourceId": "4‑2",
+      "sourceRow": 5,
+      "label": "定向‑年份",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "4-3",
+      "sourceId": "4‑3",
+      "sourceRow": 6,
+      "label": "定向‑月份",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "4-4",
+      "sourceId": "4‑4",
+      "sourceRow": 7,
+      "label": "定向‑星期",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "4-5",
+      "sourceId": "4‑5",
+      "sourceRow": 8,
+      "label": "定向‑地点名称",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "4-6",
+      "sourceId": "4‑6",
+      "sourceRow": 9,
+      "label": "定向‑城市",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "5",
+      "sourceId": "5",
+      "sourceRow": 10,
+      "label": "计算（三种付款方式）",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3,
+      "integer": true
+    },
+    {
+      "id": "6-1",
+      "sourceId": "6‑1",
+      "sourceRow": 11,
+      "label": "抽象‑火车轮船",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "6-2",
+      "sourceId": "6‑2",
+      "sourceRow": 12,
+      "label": "抽象‑锣鼓笛子",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "6-3",
+      "sourceId": "6‑3",
+      "sourceRow": 13,
+      "label": "抽象‑南方北方",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "7-1",
+      "sourceId": "7‑1",
+      "sourceRow": 14,
+      "label": "延迟回忆自由回忆得分",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "integer": true
+    },
+    {
+      "id": "8-2",
+      "sourceId": "8‑2",
+      "sourceRow": 15,
+      "label": "视知觉得分",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3,
+      "integer": true
+    },
+    {
+      "id": "9-1",
+      "sourceId": "9‑1",
+      "sourceRow": 16,
+      "label": "命名‑斑马",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "9-2",
+      "sourceId": "9‑2",
+      "sourceRow": 17,
+      "label": "命名‑孔雀",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "9-3",
+      "sourceId": "9‑3",
+      "sourceRow": 18,
+      "label": "命名‑老虎",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "9-4",
+      "sourceId": "9‑4",
+      "sourceRow": 19,
+      "label": "命名‑蝴蝶",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "10-1",
+      "sourceId": "10‑1",
+      "sourceRow": 20,
+      "label": "注意‑白底圆形数字朗读",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "integer": true
+    },
+    {
+      "id": "10-2",
+      "sourceId": "10‑2",
+      "sourceRow": 21,
+      "label": "注意‑黑底图形数字朗读",
+      "required": true,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "integer": true
+    },
+    {
+      "id": "T01",
+      "sourceId": "T01",
+      "sourceRow": 22,
+      "label": "测试开始时间",
+      "required": true,
+      "type": "time"
+    },
+    {
+      "id": "T02",
+      "sourceId": "T02",
+      "sourceRow": 23,
+      "label": "测试结束时间",
+      "required": true,
+      "type": "time"
+    },
+    {
+      "id": "S01",
+      "sourceId": "S01",
+      "sourceRow": 24,
+      "label": "MoCA‑B总分",
+      "required": false,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30,
+      "integer": false
+    }
+  ],
+  "timeOrder": {
+    "start": "T01",
+    "end": "T02"
+  }
+}

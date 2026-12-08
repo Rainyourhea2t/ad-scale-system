@@ -1,0 +1,12 @@
+#pragma once
+
+#include "shared/service_contract.h"
+
+namespace AdScale {
+
+// 校验答案并补齐未填写的题号为 null，不自动计算或修改分数。
+Result<QJsonObject> validateAssessmentAnswers(
+    const QString& scaleCode, const QString& scaleVersion,
+    const QJsonObject& answers, SaveMode mode);
+
+} // namespace AdScale

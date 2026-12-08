@@ -1,5 +1,8 @@
 #include "recordservice.h"
+#include "assessmentvalidation.h"
 
+#include <QJsonDocument>
+#include <QJsonParseError>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -40,6 +43,60 @@ Result<Patient> readPatientRow(const QSqlQuery& query)
     result.code = ErrorCode::Ok;
     result.message = QStringLiteral("读取患者成功");
     result.data = patient;
+    return result;
+}
+
+Result<Assessment> readAssessmentRow(const QSqlQuery& query)
+{
+    Result<Assessment> result;
+    Assessment assessment;
+    assessment.assessmentId = query.value(0).toString();
+    assessment.patientId = query.value(1).toString();
+    assessment.hospitalId = query.value(2).toString();
+    assessment.scaleCode = query.value(3).toString();
+    assessment.scaleVersion = query.value(4).toString();
+    if (assessment.assessmentId.isEmpty() || assessment.patientId.isEmpty()
+        || assessment.hospitalId.isEmpty() || assessment.scaleCode.isEmpty()
+        || assessment.scaleVersion.isEmpty()) {
+        result.message = QStringLiteral("数据库中的量表记录缺少编号或版本信息");
+        return result;
+    }
+    const QString status = query.value(6).toString();
+    if (status == QStringLiteral("Draft")) {
+        assessment.status = AssessmentStatus::Draft;
+    } else if (status == QStringLiteral("Submitted")) {
+        assessment.status = AssessmentStatus::Submitted;
+    } else {
+        result.message = QStringLiteral("数据库中的量表记录状态无效");
+        return result;
+    }
+
+    const QString date = query.value(5).toString();
+    assessment.assessmentDate = QDate::fromString(date, Qt::ISODate);
+    if ((!query.value(5).isNull() && (!assessment.assessmentDate.isValid()
+         || assessment.assessmentDate.toString(Qt::ISODate) != date))
+        || (assessment.status == AssessmentStatus::Submitted && query.value(5).isNull())) {
+        result.message = QStringLiteral("数据库中的评估日期无效，正式记录必须有评估日期");
+        return result;
+    }
+    assessment.createdAt = QDateTime::fromString(query.value(8).toString(), Qt::ISODateWithMs).toUTC();
+    assessment.updatedAt = QDateTime::fromString(query.value(9).toString(), Qt::ISODateWithMs).toUTC();
+    if (!assessment.createdAt.isValid() || !assessment.updatedAt.isValid()) {
+        result.message = QStringLiteral("数据库中的量表创建或修改时间无效");
+        return result;
+    }
+
+    // 只还原已存的答案，不计算分数、不把 null 或其他状态转换成 0。
+    QJsonParseError error;
+    const QJsonDocument document = QJsonDocument::fromJson(query.value(7).toString().toUtf8(), &error);
+    if (error.error != QJsonParseError::NoError || !document.isObject()) {
+        result.message = QStringLiteral("数据库中的量表答案不是有效的 JSON 对象");
+        return result;
+    }
+    assessment.answers = document.object();
+    result.code = ErrorCode::Ok;
+    result.message = QStringLiteral("读取量表记录成功");
+    result.data = assessment;
     return result;
 }
 
@@ -332,32 +389,288 @@ Result<QList<Patient>> RecordService::findPatients(const PatientFilter& filter)
     return result;
 }
 
-// 以下函数暂未实现，明确返回失败，不读写数据库。
-// 后续逐个替换为正式实现，不要在原函数之外重复添加定义。
-Result<Assessment> RecordService::saveAssessment(const AssessmentInput&, SaveMode)
+Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, SaveMode mode)
 {
     Result<Assessment> result;
-    result.code = ErrorCode::StorageError;
-    result.message = QStringLiteral("量表保存功能尚未实现");
+    const QString patientId = input.patientId.trimmed();
+    const QString hospitalId = input.hospitalId.trimmed();
+    const QString scaleCode = input.scaleCode.trimmed();
+    const QString scaleVersion = input.scaleVersion.trimmed();
+    if (patientId.isEmpty()) {
+        result.fieldErrors.append({QStringLiteral("patientId"), QStringLiteral("请选择患者")});
+    }
+    if (hospitalId.isEmpty()) {
+        result.fieldErrors.append({QStringLiteral("hospitalId"), QStringLiteral("请选择评估医院")});
+    }
+    if (scaleCode.isEmpty()) {
+        result.fieldErrors.append({QStringLiteral("scaleCode"), QStringLiteral("请选择量表")});
+    }
+    if (scaleVersion.isEmpty()) {
+        result.fieldErrors.append({QStringLiteral("scaleVersion"), QStringLiteral("请提供量表字段版本")});
+    }
+    if (!input.assessmentId.isEmpty() && input.assessmentId.trimmed().isEmpty()) {
+        result.fieldErrors.append({QStringLiteral("assessmentId"), QStringLiteral("量表记录编号不能仅包含空格")});
+    }
+    if (mode != SaveMode::Draft && mode != SaveMode::Submit) {
+        result.fieldErrors.append({QStringLiteral("mode"), QStringLiteral("保存方式无效")});
+    }
+    if (input.assessmentDate.isValid() && input.assessmentDate > QDate::currentDate()) {
+        result.fieldErrors.append({QStringLiteral("assessmentDate"), QStringLiteral("评估日期不能晚于今天")});
+    } else if (mode == SaveMode::Submit && !input.assessmentDate.isValid()) {
+        result.fieldErrors.append({QStringLiteral("assessmentDate"), QStringLiteral("正式提交必须填写评估日期")});
+    }
+
+    // 校验失败时返回具体题号，并一次报告可发现的所有字段错误。
+    Result<QJsonObject> answers;
+    if (!scaleCode.isEmpty() && !scaleVersion.isEmpty()
+        && (mode == SaveMode::Draft || mode == SaveMode::Submit)) {
+        answers = validateAssessmentAnswers(scaleCode, scaleVersion, input.answers, mode);
+        if (!answers.ok()) result.fieldErrors.append(answers.fieldErrors);
+    }
+    if (!result.fieldErrors.isEmpty()) {
+        result.code = (!answers.ok() && answers.code == ErrorCode::UnsupportedVersion)
+            ? ErrorCode::UnsupportedVersion : ErrorCode::ValidationError;
+        result.message = !answers.ok() && answers.code == ErrorCode::UnsupportedVersion
+            ? answers.message : QStringLiteral("量表资料不符合要求");
+        return result;
+    }
+    if (!answers.ok()) {
+        result.code = answers.code;
+        result.message = answers.message;
+        return result;
+    }
+
+    QSqlDatabase db = QSqlDatabase::database("adscale", false);
+    if (!db.isOpen()) {
+        result.message = QStringLiteral("数据库未打开");
+        return result;
+    }
+    if (!db.transaction()) {
+        result.message = QStringLiteral("开始量表保存事务失败：") + db.lastError().text();
+        return result;
+    }
+    const auto fail = [&](ErrorCode code, const QString& message,
+                          const QString& field = QString()) {
+        db.rollback();
+        Result<Assessment> failure;
+        failure.code = code;
+        failure.message = message;
+        if (!field.isEmpty()) failure.fieldErrors.append({field, message});
+        return failure;
+    };
+
+    const bool isNew = input.assessmentId.isEmpty();
+    Assessment assessment;
+    if (isNew) {
+        assessment.assessmentId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        assessment.createdAt = QDateTime::currentDateTimeUtc();
+    } else {
+        const auto previous = getAssessment(input.assessmentId);
+        if (!previous.ok()) {
+            db.rollback();
+            return previous;
+        }
+        assessment = *previous.data;
+        if (assessment.patientId != patientId) {
+            return fail(ErrorCode::ValidationError, QStringLiteral("已有量表记录不能更换患者"), QStringLiteral("patientId"));
+        }
+        if (assessment.scaleCode != scaleCode || assessment.scaleVersion != scaleVersion) {
+            return fail(ErrorCode::ValidationError, QStringLiteral("已有量表记录不能更换量表或字段版本"),
+                        assessment.scaleCode != scaleCode ? QStringLiteral("scaleCode") : QStringLiteral("scaleVersion"));
+        }
+    }
+
+    QSqlQuery query(db);
+    if (!query.prepare(QStringLiteral("SELECT 1 FROM patients WHERE patientId = :patientId"))) {
+        return fail(ErrorCode::StorageError, QStringLiteral("准备患者检查失败：") + query.lastError().text());
+    }
+    query.bindValue(QStringLiteral(":patientId"), patientId);
+    if (!query.exec()) {
+        return fail(ErrorCode::StorageError, QStringLiteral("检查患者失败：") + query.lastError().text());
+    }
+    const bool patientExists = query.next();
+    if (query.lastError().isValid()) {
+        return fail(ErrorCode::StorageError, QStringLiteral("读取患者检查结果失败：") + query.lastError().text());
+    }
+    query.finish();
+    if (!patientExists) return fail(ErrorCode::NotFound, QStringLiteral("患者不存在，请先建立患者档案"), QStringLiteral("patientId"));
+
+    if (!query.prepare(QStringLiteral("SELECT 1 FROM hospitals WHERE hospitalId = :hospitalId"))) {
+        return fail(ErrorCode::StorageError, QStringLiteral("准备医院检查失败：") + query.lastError().text());
+    }
+    query.bindValue(QStringLiteral(":hospitalId"), hospitalId);
+    if (!query.exec()) {
+        return fail(ErrorCode::StorageError, QStringLiteral("检查评估医院失败：") + query.lastError().text());
+    }
+    const bool hospitalExists = query.next();
+    if (query.lastError().isValid()) {
+        return fail(ErrorCode::StorageError, QStringLiteral("读取医院检查结果失败：") + query.lastError().text());
+    }
+    query.finish();
+    if (!hospitalExists) return fail(ErrorCode::NotFound, QStringLiteral("评估医院不存在"), QStringLiteral("hospitalId"));
+
+    assessment.patientId = patientId;
+    assessment.hospitalId = hospitalId;
+    assessment.scaleCode = scaleCode;
+    assessment.scaleVersion = scaleVersion;
+    assessment.assessmentDate = input.assessmentDate;
+    assessment.status = mode == SaveMode::Draft ? AssessmentStatus::Draft : AssessmentStatus::Submitted;
+    assessment.answers = *answers.data;
+    assessment.updatedAt = isNew ? assessment.createdAt : QDateTime::currentDateTimeUtc();
+
+    const QString sql = isNew ? QStringLiteral(
+        "INSERT INTO assessments (assessmentId, patientId, hospitalId, scaleCode, scaleVersion, "
+        "assessmentDate, status, answers, createdAt, updatedAt) VALUES "
+        "(:assessmentId, :patientId, :hospitalId, :scaleCode, :scaleVersion, "
+        ":assessmentDate, :status, :answers, :createdAt, :updatedAt)") : QStringLiteral(
+        "UPDATE assessments SET hospitalId = :hospitalId, assessmentDate = :assessmentDate, "
+        "status = :status, answers = :answers, updatedAt = :updatedAt WHERE assessmentId = :assessmentId");
+    if (!query.prepare(sql)) {
+        return fail(ErrorCode::StorageError, QStringLiteral("准备量表保存失败：") + query.lastError().text());
+    }
+    if (isNew) {
+        query.bindValue(QStringLiteral(":patientId"), patientId);
+        query.bindValue(QStringLiteral(":scaleCode"), scaleCode);
+        query.bindValue(QStringLiteral(":scaleVersion"), scaleVersion);
+        query.bindValue(QStringLiteral(":createdAt"), assessment.createdAt.toString(Qt::ISODateWithMs));
+    }
+    query.bindValue(QStringLiteral(":assessmentId"), assessment.assessmentId);
+    query.bindValue(QStringLiteral(":hospitalId"), hospitalId);
+    query.bindValue(QStringLiteral(":assessmentDate"), input.assessmentDate.isValid()
+                    ? QVariant(input.assessmentDate.toString(Qt::ISODate)) : QVariant());
+    query.bindValue(QStringLiteral(":status"), mode == SaveMode::Draft ? QStringLiteral("Draft") : QStringLiteral("Submitted"));
+    query.bindValue(QStringLiteral(":answers"), QString::fromUtf8(QJsonDocument(assessment.answers).toJson(QJsonDocument::Compact)));
+    query.bindValue(QStringLiteral(":updatedAt"), assessment.updatedAt.toString(Qt::ISODateWithMs));
+    if (!query.exec()) {
+        return fail(ErrorCode::StorageError, QStringLiteral("保存量表记录失败：") + query.lastError().text());
+    }
+    query.finish();
+    if (!db.commit()) {
+        return fail(ErrorCode::StorageError, QStringLiteral("提交量表保存事务失败：") + db.lastError().text());
+    }
+    result.code = ErrorCode::Ok;
+    result.message = mode == SaveMode::Draft ? QStringLiteral("量表草稿已保存") : QStringLiteral("量表已正式提交");
+    result.data = assessment;
     return result;
 }
 
-Result<Assessment> RecordService::getAssessment(const QString&)
+Result<Assessment> RecordService::getAssessment(const QString& assessmentId)
 {
     Result<Assessment> result;
-    result.code = ErrorCode::StorageError;
-    result.message = QStringLiteral("量表读取功能尚未实现");
-    return result;
+    if (assessmentId.trimmed().isEmpty()) {
+        result.code = ErrorCode::ValidationError;
+        result.message = QStringLiteral("请提供量表记录编号");
+        result.fieldErrors.append({QStringLiteral("assessmentId"), result.message});
+        return result;
+    }
+    QSqlDatabase db = QSqlDatabase::database("adscale", false);
+    if (!db.isOpen()) {
+        result.message = QStringLiteral("数据库未打开");
+        return result;
+    }
+    QSqlQuery query(db);
+    if (!query.prepare(QStringLiteral(
+            "SELECT assessmentId, patientId, hospitalId, scaleCode, scaleVersion, "
+            "assessmentDate, status, answers, createdAt, updatedAt "
+            "FROM assessments WHERE assessmentId = :assessmentId"))) {
+        result.message = QStringLiteral("准备量表读取失败：") + query.lastError().text();
+        return result;
+    }
+    query.bindValue(QStringLiteral(":assessmentId"), assessmentId);
+    if (!query.exec()) {
+        result.message = QStringLiteral("读取量表记录失败：") + query.lastError().text();
+        return result;
+    }
+    if (!query.next()) {
+        if (query.lastError().isValid()) {
+            result.message = QStringLiteral("读取量表记录失败：") + query.lastError().text();
+            return result;
+        }
+        result.code = ErrorCode::NotFound;
+        result.message = QStringLiteral("量表记录不存在");
+        return result;
+    }
+    return readAssessmentRow(query);
 }
 
-Result<QList<Assessment>> RecordService::findAssessments(const AssessmentFilter&)
+Result<QList<Assessment>> RecordService::findAssessments(const AssessmentFilter& filter)
 {
     Result<QList<Assessment>> result;
-    result.code = ErrorCode::StorageError;
-    result.message = QStringLiteral("量表查询功能尚未实现");
+    if (filter.dateFrom.isValid() && filter.dateTo.isValid() && filter.dateFrom > filter.dateTo) {
+        result.fieldErrors.append({QStringLiteral("dateFrom"), QStringLiteral("起始日期不能晚于结束日期")});
+    }
+    if (filter.status.has_value() && *filter.status != AssessmentStatus::Draft
+        && *filter.status != AssessmentStatus::Submitted) {
+        result.fieldErrors.append({QStringLiteral("status"), QStringLiteral("量表记录状态无效")});
+    }
+    if (!result.fieldErrors.isEmpty()) {
+        result.code = ErrorCode::ValidationError;
+        result.message = QStringLiteral("量表查询条件不符合要求");
+        return result;
+    }
+    QSqlDatabase db = QSqlDatabase::database("adscale", false);
+    if (!db.isOpen()) {
+        result.message = QStringLiteral("数据库未打开");
+        return result;
+    }
+
+    QStringList conditions;
+    if (!filter.patientId.isEmpty()) conditions.append(QStringLiteral("patientId = :patientId"));
+    if (!filter.hospitalId.isEmpty()) conditions.append(QStringLiteral("hospitalId = :hospitalId"));
+    if (!filter.scaleCode.isEmpty()) conditions.append(QStringLiteral("scaleCode = :scaleCode"));
+    if (filter.dateFrom.isValid()) conditions.append(QStringLiteral("assessmentDate >= :dateFrom"));
+    if (filter.dateTo.isValid()) conditions.append(QStringLiteral("assessmentDate <= :dateTo"));
+    if (filter.status.has_value()) conditions.append(QStringLiteral("status = :status"));
+
+    QString sql = QStringLiteral(
+        "SELECT assessmentId, patientId, hospitalId, scaleCode, scaleVersion, "
+        "assessmentDate, status, answers, createdAt, updatedAt FROM assessments");
+    if (!conditions.isEmpty()) {
+        sql += QStringLiteral(" WHERE ") + conditions.join(QStringLiteral(" AND "));
+    }
+    // 无日期草稿排最后，日期和创建时间相同则按唯一编号确定顺序。
+    sql += QStringLiteral(" ORDER BY assessmentDate IS NULL ASC, assessmentDate DESC, "
+                          "createdAt DESC, assessmentId ASC");
+    QSqlQuery query(db);
+    if (!query.prepare(sql)) {
+        result.message = QStringLiteral("准备量表查询失败：") + query.lastError().text();
+        return result;
+    }
+    if (!filter.patientId.isEmpty()) query.bindValue(QStringLiteral(":patientId"), filter.patientId);
+    if (!filter.hospitalId.isEmpty()) query.bindValue(QStringLiteral(":hospitalId"), filter.hospitalId);
+    if (!filter.scaleCode.isEmpty()) query.bindValue(QStringLiteral(":scaleCode"), filter.scaleCode);
+    if (filter.dateFrom.isValid()) query.bindValue(QStringLiteral(":dateFrom"), filter.dateFrom.toString(Qt::ISODate));
+    if (filter.dateTo.isValid()) query.bindValue(QStringLiteral(":dateTo"), filter.dateTo.toString(Qt::ISODate));
+    if (filter.status.has_value()) {
+        query.bindValue(QStringLiteral(":status"), *filter.status == AssessmentStatus::Draft
+                        ? QStringLiteral("Draft") : QStringLiteral("Submitted"));
+    }
+    if (!query.exec()) {
+        result.message = QStringLiteral("查询量表记录失败：") + query.lastError().text();
+        return result;
+    }
+
+    QList<Assessment> assessments;
+    while (query.next()) {
+        const auto assessment = readAssessmentRow(query);
+        if (!assessment.ok()) {
+            result.code = assessment.code;
+            result.message = assessment.message;
+            return result;
+        }
+        assessments.append(*assessment.data);
+    }
+    if (query.lastError().isValid()) {
+        result.message = QStringLiteral("读取量表查询结果失败：") + query.lastError().text();
+        return result;
+    }
+    result.code = ErrorCode::Ok;
+    result.message = QStringLiteral("查询量表记录成功");
+    result.data = assessments;
     return result;
 }
 
+// 导入合并尚未实现。
 Result<TransferSummary> RecordService::importData(const QString&)
 {
     Result<TransferSummary> result;
