@@ -3,7 +3,7 @@
   "hospitals": [
     {
       "hospitalId": "SIM-H001",
-      "name": "仿真医院甲（仅供测试）"
+      "name": "星禾康宁医院"
     }
   ],
   "patients": [
@@ -11,7 +11,7 @@
       "patientId": "8673f2a5-ff08-5a9c-9e67-e82f0a08d489",
       "hospitalId": "SIM-H001",
       "localPatientNo": "0001",
-      "name": "仿真同名患者",
+      "name": "陈建国",
       "sex": "Male",
       "birthDate": "1944-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",

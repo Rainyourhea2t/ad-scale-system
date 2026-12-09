@@ -3,11 +3,11 @@
   "hospitals": [
     {
       "hospitalId": "SIM-H001",
-      "name": "仿真医院甲（仅供测试）"
+      "name": "星禾康宁医院"
     },
     {
       "hospitalId": "SIM-H002",
-      "name": "仿真医院乙（仅供测试）"
+      "name": "澄川康复医院"
     }
   ],
   "patients": [
@@ -15,7 +15,7 @@
       "patientId": "8673f2a5-ff08-5a9c-9e67-e82f0a08d489",
       "hospitalId": "SIM-H001",
       "localPatientNo": "0001",
-      "name": "仿真同名患者",
+      "name": "陈建国",
       "sex": "Male",
       "birthDate": "1944-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -25,7 +25,7 @@
       "patientId": "062a0c53-7aa7-59a9-a96e-547177aa910e",
       "hospitalId": "SIM-H001",
       "localPatientNo": "0002",
-      "name": "仿真患者02",
+      "name": "刘秀兰",
       "sex": "Female",
       "birthDate": "1947-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -35,7 +35,7 @@
       "patientId": "2cec46b7-fc0b-580f-9227-4832f702ede2",
       "hospitalId": "SIM-H001",
       "localPatientNo": "0003",
-      "name": "仿真患者03",
+      "name": "王志明",
       "sex": "Unknown",
       "birthDate": "1950-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -45,7 +45,7 @@
       "patientId": "12b79bdd-f2a1-55f2-a930-d17e5bab0d5a",
       "hospitalId": "SIM-H001",
       "localPatientNo": "0004",
-      "name": "仿真患者04",
+      "name": "张国强",
       "sex": "Male",
       "birthDate": "1953-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -55,7 +55,7 @@
       "patientId": "f155bee5-c9d6-562b-98a0-73289565ef4e",
       "hospitalId": "SIM-H001",
       "localPatientNo": "0005",
-      "name": "仿真患者05",
+      "name": "赵淑芬",
       "sex": "Female",
       "birthDate": "1956-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -65,7 +65,7 @@
       "patientId": "08598cab-173a-59c8-bd36-09d3b222dc76",
       "hospitalId": "SIM-H002",
       "localPatientNo": "0001",
-      "name": "仿真同名患者",
+      "name": "陈建国",
       "sex": "Unknown",
       "birthDate": "1959-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -75,7 +75,7 @@
       "patientId": "dd36a01f-1c9e-528b-97f9-6933924b9fdc",
       "hospitalId": "SIM-H002",
       "localPatientNo": "0002",
-      "name": "仿真患者07",
+      "name": "周德安",
       "sex": "Male",
       "birthDate": "1962-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -85,7 +85,7 @@
       "patientId": "3c24ca2b-b9db-583d-be56-85f52be86420",
       "hospitalId": "SIM-H002",
       "localPatientNo": "0003",
-      "name": "仿真患者08",
+      "name": "吴桂芳",
       "sex": "Female",
       "birthDate": "1965-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -95,7 +95,7 @@
       "patientId": "23f7fe6f-25ee-5222-930a-6e1463d4714c",
       "hospitalId": "SIM-H002",
       "localPatientNo": "0004",
-      "name": "仿真患者09",
+      "name": "郑文华",
       "sex": "Unknown",
       "birthDate": "1968-05-12",
       "createdAt": "2026-10-01T00:00:00.000Z",
@@ -105,7 +105,7 @@
       "patientId": "ab3fdf0c-ac8e-5496-a288-32587cac35fb",
       "hospitalId": "SIM-H002",
       "localPatientNo": "0005",
-      "name": "仿真患者10",
+      "name": "许志远",
       "sex": "Male",
       "birthDate": null,
       "createdAt": "2026-10-01T00:00:00.000Z",
