@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "demo/demorecordservice.h"
 #include "storage/database.h"
+#include "storage/recordservice.h"
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QFont>
@@ -41,6 +42,8 @@ int main(int argc, char* argv[])
     std::unique_ptr<AdScale::IRecordService> records;
     if (demo) {
         records = std::make_unique<AdScale::DemoRecordService>();
+    } else {
+        records = std::make_unique<AdScale::RecordService>();
     }
     MainWindow window(nullptr, records.get(), demo);
     window.show();
