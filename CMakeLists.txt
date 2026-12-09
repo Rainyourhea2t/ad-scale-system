@@ -99,6 +99,8 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(assessment-storage tests/assessment_storage_test.cpp)
     add_storage_test(data-import tests/data_import_test.cpp)
     target_link_libraries(data-import-test PRIVATE ad-scale-reports)
+    add_test(NAME simulation-data COMMAND data-import-test --simulation-data
+        "${CMAKE_CURRENT_SOURCE_DIR}/sample-data/mocab-v1")
 
     add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
     target_sources(record-report-integration-test PRIVATE
