@@ -42,6 +42,7 @@ add_executable(ad-scale-system WIN32
     src/storage/recordservice.cpp
     src/storage/recordservice.h
     src/storage/assessmentvalidation.cpp
+    src/storage/dataimport.cpp
     src/storage/assessmentvalidation.h
     src/demo/demorecordservice.cpp
     src/demo/demorecordservice.h
@@ -76,6 +77,7 @@ if(AD_SCALE_BUILD_TESTS)
             src/storage/database.cpp
             src/storage/recordservice.cpp
             src/storage/assessmentvalidation.cpp
+            src/storage/dataimport.cpp
         )
         target_include_directories(${test_target} PRIVATE src)
         target_link_libraries(${test_target} PRIVATE Qt6::Core Qt6::Sql)
@@ -95,6 +97,20 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(patient-storage tests/patient_storage_test.cpp)
     add_storage_test(assessment-query tests/assessment_query_test.cpp)
     add_storage_test(assessment-storage tests/assessment_storage_test.cpp)
+    add_storage_test(data-import tests/data_import_test.cpp)
+    target_link_libraries(data-import-test PRIVATE ad-scale-reports)
+
+    add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
+    target_sources(record-report-integration-test PRIVATE
+        src/mainwindow.cpp
+        src/pages/patientpage.cpp
+        src/pages/assessmentpage.cpp
+        src/pages/searchpage.cpp
+    )
+    target_link_libraries(record-report-integration-test PRIVATE
+        Qt6::Widgets ad-scale-reports QXlsx::QXlsx)
+    set_tests_properties(record-report-integration PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
     add_executable(excel-export-test
         tests/excel_export_test.cpp

@@ -670,13 +670,4 @@ Result<QList<Assessment>> RecordService::findAssessments(const AssessmentFilter&
     return result;
 }
 
-// 导入合并尚未实现。
-Result<TransferSummary> RecordService::importData(const QString&)
-{
-    Result<TransferSummary> result;
-    result.code = ErrorCode::StorageError;
-    result.message = QStringLiteral("数据导入功能尚未实现");
-    return result;
-}
-
 } // namespace AdScale
