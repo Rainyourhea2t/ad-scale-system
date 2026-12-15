@@ -1,8 +1,28 @@
 #pragma once
 #include <QWidget>
+#include <QJsonObject>
+#include <QVector>
+#include <QPair>
 
-// A 负责量表页面及输入提示；B 负责最终校验和保存。
+class QFormLayout;
+
+struct QuestionDef {
+    QString no;                                  // 题号，如 A6
+    QString text;                                // 题目文字
+    QString type;                                // 数字 / 单选 / 文本 / 日期
+    QVector<QPair<QString, QString>> options;    // 显示文字, 编码
+    bool required = false;
+    double min = 0.0;
+    double max = 0.0;
+    int decimals = 0;                            // 小数位，0=整数
+};
+
 class AssessmentPage final : public QWidget {
 public:
     explicit AssessmentPage(QWidget* parent = nullptr);
+private:
+    QJsonObject collectAnswers() const;
+
+    QVector<QuestionDef> defs_;
+    QVector<QWidget*> widgets_;
 };
