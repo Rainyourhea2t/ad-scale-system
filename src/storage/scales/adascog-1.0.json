@@ -1,0 +1,128 @@
+{
+  "scaleCode": "ADASCOG",
+  "scaleVersion": "1.0",
+  "title": "ADAS-cog",
+  "source": "6.ADAS-cog.pdf 第 1 页；评分规范行 20",
+  "fields": [
+    {
+      "id": "1",
+      "label": "第 1 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "2",
+      "label": "第 2 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "3",
+      "label": "第 3 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "4",
+      "label": "第 4 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "5",
+      "label": "第 5 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "6",
+      "label": "第 6 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 8
+    },
+    {
+      "id": "7",
+      "label": "第 7 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "8",
+      "label": "第 8 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "9",
+      "label": "第 9 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "10",
+      "label": "第 10 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "11",
+      "label": "第 11 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "12",
+      "label": "第 12 项人工评分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 5
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 70
+    }
+  ],
+  "notes": [
+    "第 1、7 项均涉及线下求平均，接受范围内小数；不进行平均运算。总分范围按小组 Excel 的 0–70 单独校验，原表条目上限相加不作为总分校验依据。"
+  ]
+}

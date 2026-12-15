@@ -1,0 +1,290 @@
+{
+  "scaleCode": "BNT",
+  "scaleVersion": "1.0",
+  "title": "波士顿命名测验",
+  "source": "评分规范行 8（30 个条目，0/1/2；人工总分 0–30）",
+  "fields": [
+    {
+      "id": "1",
+      "label": "条目 1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "2",
+      "label": "条目 2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "3",
+      "label": "条目 3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "4",
+      "label": "条目 4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5",
+      "label": "条目 5 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "6",
+      "label": "条目 6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "7",
+      "label": "条目 7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "8",
+      "label": "条目 8 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "9",
+      "label": "条目 9 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "10",
+      "label": "条目 10 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "11",
+      "label": "条目 11 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "12",
+      "label": "条目 12 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "13",
+      "label": "条目 13 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "14",
+      "label": "条目 14 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "15",
+      "label": "条目 15 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "16",
+      "label": "条目 16 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "17",
+      "label": "条目 17 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "18",
+      "label": "条目 18 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "19",
+      "label": "条目 19 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "20",
+      "label": "条目 20 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "21",
+      "label": "条目 21 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "22",
+      "label": "条目 22 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "23",
+      "label": "条目 23 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "24",
+      "label": "条目 24 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "25",
+      "label": "条目 25 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "26",
+      "label": "条目 26 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "27",
+      "label": "条目 27 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "28",
+      "label": "条目 28 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "29",
+      "label": "条目 29 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "30",
+      "label": "条目 30 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 30
+    }
+  ],
+  "notes": [
+    "条目代码按 30 个题目的顺序，图片序号不是字段编号。依小组规范分别校验条目 0–2 与人工总分 0–30，不校验总分与条目和。"
+  ]
+}

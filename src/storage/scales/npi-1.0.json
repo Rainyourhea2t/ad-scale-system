@@ -1,0 +1,935 @@
+{
+  "scaleCode": "NPI",
+  "scaleVersion": "1.0",
+  "title": "神经精神量表",
+  "source": "原始 SCD PDF 第 25–26 页 H10；评分规范行 13",
+  "fields": [
+    {
+      "id": "1.present",
+      "label": "症状 1 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "1.frequency",
+      "label": "症状 1 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "1.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "1.severity",
+      "label": "症状 1 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "1.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "1.product",
+      "label": "症状 1 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "1.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "1.distress",
+      "label": "症状 1 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "1.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "2.present",
+      "label": "症状 2 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.frequency",
+      "label": "症状 2 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "2.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "2.severity",
+      "label": "症状 2 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "2.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "2.product",
+      "label": "症状 2 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "2.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "2.distress",
+      "label": "症状 2 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "2.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "3.present",
+      "label": "症状 3 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "3.frequency",
+      "label": "症状 3 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "3.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "3.severity",
+      "label": "症状 3 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "3.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "3.product",
+      "label": "症状 3 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "3.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "3.distress",
+      "label": "症状 3 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "3.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "4.present",
+      "label": "症状 4 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "4.frequency",
+      "label": "症状 4 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "4.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "4.severity",
+      "label": "症状 4 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "4.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "4.product",
+      "label": "症状 4 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "4.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "4.distress",
+      "label": "症状 4 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "4.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "5.present",
+      "label": "症状 5 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "5.frequency",
+      "label": "症状 5 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "5.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "5.severity",
+      "label": "症状 5 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "5.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "5.product",
+      "label": "症状 5 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "5.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "5.distress",
+      "label": "症状 5 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "5.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "6.present",
+      "label": "症状 6 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "6.frequency",
+      "label": "症状 6 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "6.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "6.severity",
+      "label": "症状 6 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "6.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "6.product",
+      "label": "症状 6 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "6.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "6.distress",
+      "label": "症状 6 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "6.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "7.present",
+      "label": "症状 7 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "7.frequency",
+      "label": "症状 7 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "7.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "7.severity",
+      "label": "症状 7 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "7.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "7.product",
+      "label": "症状 7 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "7.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "7.distress",
+      "label": "症状 7 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "7.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "8.present",
+      "label": "症状 8 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "8.frequency",
+      "label": "症状 8 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "8.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "8.severity",
+      "label": "症状 8 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "8.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "8.product",
+      "label": "症状 8 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "8.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "8.distress",
+      "label": "症状 8 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "8.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "9.present",
+      "label": "症状 9 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "9.frequency",
+      "label": "症状 9 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "9.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "9.severity",
+      "label": "症状 9 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "9.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "9.product",
+      "label": "症状 9 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "9.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "9.distress",
+      "label": "症状 9 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "9.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "10.present",
+      "label": "症状 10 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "10.frequency",
+      "label": "症状 10 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "10.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "10.severity",
+      "label": "症状 10 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "10.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "10.product",
+      "label": "症状 10 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "10.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "10.distress",
+      "label": "症状 10 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "10.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "11.present",
+      "label": "症状 11 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "11.frequency",
+      "label": "症状 11 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "11.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "11.severity",
+      "label": "症状 11 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "11.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "11.product",
+      "label": "症状 11 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "11.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "11.distress",
+      "label": "症状 11 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "11.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    },
+    {
+      "id": "12.present",
+      "label": "症状 12 有无",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "12.frequency",
+      "label": "症状 12 频率",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "12.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 4
+    },
+    {
+      "id": "12.severity",
+      "label": "症状 12 严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "12.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "12.product",
+      "label": "症状 12 人工录入频率乘严重度",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "12.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 12
+    },
+    {
+      "id": "12.distress",
+      "label": "症状 12 照料苦恼",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "applicableWhen": [
+        {
+          "field": "12.present",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "maximum": 5
+    }
+  ],
+  "notes": [
+    "有无存数字 0/1。无症状时四个子字段为 null；有症状时正式提交必填。乘积人工录入，不运算或比较乘积。"
+  ]
+}

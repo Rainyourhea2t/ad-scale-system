@@ -1,0 +1,111 @@
+{
+  "scaleCode": "PSQI",
+  "scaleVersion": "1.0",
+  "title": "匹茨堡睡眠质量（结果录入）",
+  "source": "评分规范行 15；原始 SCD PDF 第 27–28 页",
+  "fields": [
+    {
+      "id": "1",
+      "label": "上床时间",
+      "type": "time",
+      "required": true
+    },
+    {
+      "id": "2",
+      "label": "入睡耗时（分钟）",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true
+    },
+    {
+      "id": "3",
+      "label": "起床时间",
+      "type": "time",
+      "required": true
+    },
+    {
+      "id": "4",
+      "label": "实际睡眠时长（小时）",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true
+    },
+    {
+      "id": "FACTOR_A",
+      "label": "睡眠质量",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "FACTOR_B",
+      "label": "入睡时间",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "FACTOR_C",
+      "label": "睡眠时间",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "FACTOR_D",
+      "label": "睡眠效率",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "FACTOR_E",
+      "label": "睡眠障碍",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "FACTOR_F",
+      "label": "催眠药物",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "FACTOR_G",
+      "label": "日间功能障碍",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 21
+    }
+  ],
+  "notes": [
+    "按结果录入范围保存四项原始时间/时长与七因子，不宣称录入完整原问卷。不校验跨午夜先后、不计算效率或因子。"
+  ]
+}

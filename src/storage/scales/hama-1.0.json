@@ -1,0 +1,143 @@
+{
+  "scaleCode": "HAMA",
+  "scaleVersion": "1.0",
+  "title": "汉密尔顿焦虑量表",
+  "source": "原始 SCD PDF 第 11–12 页 F10；评分规范行 3",
+  "fields": [
+    {
+      "id": "F10.1",
+      "label": "条目 F10.1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.2",
+      "label": "条目 F10.2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.3",
+      "label": "条目 F10.3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.4",
+      "label": "条目 F10.4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.5",
+      "label": "条目 F10.5 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.6",
+      "label": "条目 F10.6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.7",
+      "label": "条目 F10.7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.8",
+      "label": "条目 F10.8 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.9",
+      "label": "条目 F10.9 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.10",
+      "label": "条目 F10.10 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.11",
+      "label": "条目 F10.11 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.12",
+      "label": "条目 F10.12 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.13",
+      "label": "条目 F10.13 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "F10.14",
+      "label": "条目 F10.14 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 4
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 56
+    }
+  ]
+}

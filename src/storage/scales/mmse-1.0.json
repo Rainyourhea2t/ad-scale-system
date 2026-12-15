@@ -1,0 +1,287 @@
+{
+  "scaleCode": "MMSE",
+  "scaleVersion": "1.0",
+  "title": "简明精神状态检查",
+  "source": "原始 SCD PDF 第 14–15 页 2.1–2.30；评分规范行 5",
+  "fields": [
+    {
+      "id": "2.1",
+      "label": "条目 2.1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.2",
+      "label": "条目 2.2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.3",
+      "label": "条目 2.3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.4",
+      "label": "条目 2.4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.5",
+      "label": "条目 2.5 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.6",
+      "label": "条目 2.6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.7",
+      "label": "条目 2.7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.8",
+      "label": "条目 2.8 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.9",
+      "label": "条目 2.9 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.10",
+      "label": "条目 2.10 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.11",
+      "label": "条目 2.11 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.12",
+      "label": "条目 2.12 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.13",
+      "label": "条目 2.13 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.14",
+      "label": "条目 2.14 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.15",
+      "label": "条目 2.15 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.16",
+      "label": "条目 2.16 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.17",
+      "label": "条目 2.17 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.18",
+      "label": "条目 2.18 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.19",
+      "label": "条目 2.19 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.20",
+      "label": "条目 2.20 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.21",
+      "label": "条目 2.21 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.22",
+      "label": "条目 2.22 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.23",
+      "label": "条目 2.23 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.24",
+      "label": "条目 2.24 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.25",
+      "label": "条目 2.25 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.26",
+      "label": "条目 2.26 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.27",
+      "label": "条目 2.27 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.28",
+      "label": "条目 2.28 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.29",
+      "label": "条目 2.29 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2.30",
+      "label": "条目 2.30 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 30
+    }
+  ]
+}

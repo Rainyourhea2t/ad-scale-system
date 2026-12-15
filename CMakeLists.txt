@@ -27,6 +27,30 @@ add_library(ad-scale-reports STATIC
 target_include_directories(ad-scale-reports PUBLIC src)
 target_link_libraries(ad-scale-reports PUBLIC Qt6::Core PRIVATE QXlsx::QXlsx)
 
+set(AD_SCALE_RULES
+    src/storage/scales/mocab-1.0.json
+    src/storage/scales/adascog-1.0.json
+    src/storage/scales/avlth-1.0.json
+    src/storage/scales/bnt-1.0.json
+    src/storage/scales/cdr-1.0.json
+    src/storage/scales/ecog-1.0.json
+    src/storage/scales/ehi-1.0.json
+    src/storage/scales/ess-1.0.json
+    src/storage/scales/faq-1.0.json
+    src/storage/scales/gds-1.0.json
+    src/storage/scales/hama-1.0.json
+    src/storage/scales/hamd17-1.0.json
+    src/storage/scales/mes-1.0.json
+    src/storage/scales/mmse-1.0.json
+    src/storage/scales/npi-1.0.json
+    src/storage/scales/psqi-1.0.json
+    src/storage/scales/rbdsq-1.0.json
+    src/storage/scales/scd-1.0.json
+    src/storage/scales/scdq9-1.0.json
+    src/storage/scales/stt-1.0.json
+    src/storage/scales/vft-1.0.json
+)
+
 add_executable(ad-scale-system WIN32
     src/main.cpp
     src/mainwindow.cpp
@@ -55,7 +79,7 @@ target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql ad-scale-rep
 qt_add_resources(ad-scale-system "storage_schema"
     PREFIX "/storage"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-    FILES src/storage/schema.sql src/storage/scales/mocab-1.0.json
+    FILES src/storage/schema.sql ${AD_SCALE_RULES}
 )
 
 foreach(target IN ITEMS ad-scale-system ad-scale-reports)
@@ -85,7 +109,7 @@ if(AD_SCALE_BUILD_TESTS)
         qt_add_resources(${test_target} "${resource_name}"
             PREFIX "/storage"
             BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-            FILES src/storage/schema.sql src/storage/scales/mocab-1.0.json
+            FILES src/storage/schema.sql ${AD_SCALE_RULES}
         )
         if(MSVC)
             target_compile_options(${test_target} PRIVATE /utf-8 /W4)
@@ -97,6 +121,8 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(patient-storage tests/patient_storage_test.cpp)
     add_storage_test(assessment-query tests/assessment_query_test.cpp)
     add_storage_test(assessment-storage tests/assessment_storage_test.cpp)
+    add_storage_test(multi-scale tests/multi_scale_test.cpp)
+    target_link_libraries(multi-scale-test PRIVATE ad-scale-reports)
     add_storage_test(data-import tests/data_import_test.cpp)
     target_link_libraries(data-import-test PRIVATE ad-scale-reports)
     add_test(NAME simulation-data COMMAND data-import-test --simulation-data

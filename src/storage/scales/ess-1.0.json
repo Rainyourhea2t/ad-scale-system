@@ -1,0 +1,89 @@
+{
+  "scaleCode": "ESS",
+  "scaleVersion": "1.0",
+  "title": "爱泼沃斯嗜睡量表",
+  "source": "原始 SCD PDF 第 29 页 H14；评分规范行 17",
+  "fields": [
+    {
+      "id": "1",
+      "label": "条目 1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "2",
+      "label": "条目 2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "3",
+      "label": "条目 3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "4",
+      "label": "条目 4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "5",
+      "label": "条目 5 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "6",
+      "label": "条目 6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "7",
+      "label": "条目 7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "8",
+      "label": "条目 8 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 3
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 24
+    }
+  ]
+}

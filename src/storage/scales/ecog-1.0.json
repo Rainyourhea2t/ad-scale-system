@@ -1,0 +1,137 @@
+{
+  "scaleCode": "ECOG",
+  "scaleVersion": "1.0",
+  "title": "日常认知量表",
+  "source": "原始 SCD PDF 第 26 页 H11；评分规范行 14",
+  "fields": [
+    {
+      "id": "1",
+      "label": "条目 1 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "2",
+      "label": "条目 2 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "3",
+      "label": "条目 3 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "4",
+      "label": "条目 4 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "5",
+      "label": "条目 5 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "6",
+      "label": "条目 6 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "7",
+      "label": "条目 7 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "8",
+      "label": "条目 8 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "9",
+      "label": "条目 9 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "10",
+      "label": "条目 10 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "11",
+      "label": "条目 11 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "12",
+      "label": "条目 12 得分",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 4
+    },
+    {
+      "id": "MEAN",
+      "label": "人工录入平均分",
+      "type": "number",
+      "minimum": 1,
+      "integer": false,
+      "required": false,
+      "maximum": 4
+    }
+  ]
+}
