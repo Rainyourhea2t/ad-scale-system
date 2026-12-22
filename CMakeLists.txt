@@ -54,6 +54,7 @@ set(AD_SCALE_RULES
 add_executable(ad-scale-system WIN32
     src/main.cpp
     src/mainwindow.cpp
+    src/pages/entry.cpp
     src/mainwindow.h
     src/pages/patientpage.cpp
     src/pages/patientpage.h
@@ -62,6 +63,7 @@ add_executable(ad-scale-system WIN32
     src/pages/searchpage.cpp
     src/pages/searchpage.h
     src/storage/database.cpp
+    src/storage/unified/writer.cpp
     src/storage/database.h
     src/storage/recordservice.cpp
     src/storage/recordservice.h
@@ -79,7 +81,7 @@ target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql ad-scale-rep
 qt_add_resources(ad-scale-system "storage_schema"
     PREFIX "/storage"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-    FILES src/storage/schema.sql ${AD_SCALE_RULES}
+    FILES src/storage/unified/spec/sqlite.sql src/storage/unified/rules.json src/storage/schema.sql ${AD_SCALE_RULES}
 )
 
 foreach(target IN ITEMS ad-scale-system ad-scale-reports)
@@ -99,6 +101,7 @@ if(AD_SCALE_BUILD_TESTS)
         add_executable(${test_target}
             ${test_source}
             src/storage/database.cpp
+    src/storage/unified/writer.cpp
             src/storage/recordservice.cpp
             src/storage/assessmentvalidation.cpp
             src/storage/dataimport.cpp
@@ -109,7 +112,7 @@ if(AD_SCALE_BUILD_TESTS)
         qt_add_resources(${test_target} "${resource_name}"
             PREFIX "/storage"
             BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-            FILES src/storage/schema.sql ${AD_SCALE_RULES}
+            FILES src/storage/unified/spec/sqlite.sql src/storage/unified/rules.json src/storage/schema.sql ${AD_SCALE_RULES}
         )
         if(MSVC)
             target_compile_options(${test_target} PRIVATE /utf-8 /W4)
@@ -131,12 +134,15 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
     target_sources(record-report-integration-test PRIVATE
         src/mainwindow.cpp
+    src/pages/entry.cpp
         src/pages/patientpage.cpp
         src/pages/assessmentpage.cpp
         src/pages/searchpage.cpp
     )
     target_link_libraries(record-report-integration-test PRIVATE
         Qt6::Widgets ad-scale-reports QXlsx::QXlsx)
+    add_test(NAME entry-flow COMMAND record-report-integration-test --entry)
+    set_tests_properties(entry-flow PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     set_tests_properties(record-report-integration PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 

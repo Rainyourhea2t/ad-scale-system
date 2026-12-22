@@ -11,11 +11,35 @@
 #include <cmath>
 
 namespace AdScale {
+QJsonObject normalizeResidents(QJsonObject answers)
+{
+    auto numeric = [](QJsonValue value) {
+        const auto text = value.toString();
+        if (text.size()==1 && text[0].unicode()>=0x2460 && text[0].unicode()<=0x2465)
+            return QJsonValue(QString::number(text[0].unicode()-0x245f));
+        return value;
+    };
+    for (const auto &key : {"A9.1","A9.3","A9.4","A9.5"})
+        if (answers.contains(key)) answers[key] = numeric(answers.value(key));
+    if (answers.value("A9.2").isArray()) {
+        QJsonArray sorted;
+        for (auto value : answers.value("A9.2").toArray()) {
+            auto code = numeric(value);
+            int pos = 0;
+            while (pos<sorted.size() && sorted.at(pos).toString()<code.toString()) ++pos;
+            sorted.insert(pos,code);
+        }
+        answers["A9.2"] = sorted;
+    }
+    return answers;
+}
+
 
 Result<QJsonObject> validateAssessmentAnswers(
     const QString& scaleCode, const QString& scaleVersion,
-    const QJsonObject& answers, SaveMode mode)
+    const QJsonObject& raw, SaveMode mode)
 {
+    const auto answers = scaleCode=="SCD" ? normalizeResidents(raw) : raw;
     Result<QJsonObject> result;
     if (mode != SaveMode::Draft && mode != SaveMode::Submit) {
         result.code = ErrorCode::ValidationError;
@@ -93,6 +117,15 @@ Result<QJsonObject> validateAssessmentAnswers(
             continue;
         }
         normalized.insert(id, value);
+        if (value.isObject() && value.toObject().contains("answer_state")) {
+            static const QSet<QString> states={"blank","unknown","not_tested","not_checked","not_obtained",
+                "not_applicable","na","skipped","refused","unable","no_informant","informant_refused"};
+            if (value.toObject().size()!=1 || !states.contains(value.toObject().value("answer_state").toString())
+                || field.contains("parts") || type=="multiChoice" || (scaleCode=="MOCAB" &&
+                (id.startsWith("4-") || id.startsWith("6-") || id.startsWith("9-"))))
+                error(QStringLiteral("缺失原因或字段不适用"));
+            continue;
+        }
         // A typed NA marker is distinct from the numeric zero and JSON null.
         if (field.value("allowNA").toBool() && value.isString() && value.toString() == QStringLiteral("NA"))
             continue;
@@ -118,6 +151,15 @@ Result<QJsonObject> validateAssessmentAnswers(
             const auto date = QDate::fromString(text, QStringLiteral("yyyy-MM-dd"));
             if (!value.isString() || !date.isValid() || date.toString(QStringLiteral("yyyy-MM-dd")) != text)
                 error(QStringLiteral("须填写合法的 YYYY-MM-DD 日期"));
+        } else if (field.contains("parts") && value.isObject()) {
+            auto parts=value.toObject();
+            bool valid=!parts.isEmpty();
+            for (auto it=parts.begin();it!=parts.end();++it) {
+                const auto n=it.value().toDouble();
+                valid &= field["parts"].toObject().contains(it.key()) && it.value().isDouble()
+                    && std::isfinite(n) && n>=0 && (id=="C2.1" || std::trunc(n)==n);
+            }
+            if (!valid) error(QStringLiteral("请检查分项数值及单位，血压须为非负整数"));
         } else if (type == "text") {
             const auto text = value.toString();
             bool valid = value.isString() && !text.trimmed().isEmpty();
@@ -135,6 +177,7 @@ Result<QJsonObject> validateAssessmentAnswers(
             const auto choices = value.toArray();
             QSet<QString> selected;
             bool valid = value.isArray() && !choices.isEmpty();
+            if (id=="A9.2" && choices.contains("6") && choices.size()>1) valid=false;
             for (const auto& choice : choices) {
                 valid = valid && choice.isString() && field.value("options").toArray().contains(choice)
                     && !selected.contains(choice.toString());

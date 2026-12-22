@@ -1,3 +1,4 @@
+#include "unified/writer.h"
 #include "recordservice.h"
 #include "assessmentvalidation.h"
 
@@ -94,6 +95,11 @@ Result<Assessment> readAssessmentRow(const QSqlQuery& query)
         return result;
     }
     assessment.answers = document.object();
+    if (assessment.scaleCode=="SCD") assessment.answers=normalizeResidents(assessment.answers);
+    QSqlQuery revision(QSqlDatabase::database("adscale",false));
+    revision.prepare("SELECT revision FROM unified_history WHERE assessment=?");
+    revision.addBindValue(assessment.assessmentId);
+    if (revision.exec() && revision.next()) assessment.revision=revision.value(0).toInt();
     result.code = ErrorCode::Ok;
     result.message = QStringLiteral("读取量表记录成功");
     result.data = assessment;
@@ -471,6 +477,7 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
             return previous;
         }
         assessment = *previous.data;
+
         if (assessment.patientId != patientId) {
             return fail(ErrorCode::ValidationError, QStringLiteral("已有量表记录不能更换患者"), QStringLiteral("patientId"));
         }
@@ -545,10 +552,19 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
         return fail(ErrorCode::StorageError, QStringLiteral("保存量表记录失败：") + query.lastError().text());
     }
     query.finish();
+    if (mode == SaveMode::Submit) {
+        const auto error = Unified::changeState(db, assessment.assessmentId, input.expectedRevision, true);
+        if (!error.isEmpty()) return fail(ErrorCode::StorageError, error);
+    }
     if (!db.commit()) {
         return fail(ErrorCode::StorageError, QStringLiteral("提交量表保存事务失败：") + db.lastError().text());
     }
     result.code = ErrorCode::Ok;
+    if (mode==SaveMode::Submit) {
+        auto saved=getAssessment(assessment.assessmentId);
+        if (saved.ok()) saved.message=QStringLiteral("量表已正式提交");
+        return saved;
+    }
     result.message = mode == SaveMode::Draft ? QStringLiteral("量表草稿已保存") : QStringLiteral("量表已正式提交");
     result.data = assessment;
     return result;

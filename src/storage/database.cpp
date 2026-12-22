@@ -1,7 +1,9 @@
+#include "unified/writer.h"
 #include "database.h"
 #include <QStringList>
 #include <QDebug>
 #include <QDir>
+#include <QDateTime>
 #include <QFile>
 #include <QSqlDatabase>
 #include <QSqlError>
@@ -49,6 +51,15 @@ bool initializeDatabase()
     }
 
     // 建表语句作为 Qt 资源打包进程序，当前文件仅包含一条语句。
+    if (db.tables().contains("assessments") && !db.tables().contains("unified_version")) {
+        QSqlQuery backup(db);
+        if (!backup.prepare("VACUUM INTO ?")) return false;
+        backup.addBindValue(databasePath+".pre-unified-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddhhmmsszzz")+".bak");
+        if (!backup.exec()) {
+            qWarning() << backup.lastError();
+            return false;
+        }
+    }
     QFile schemaFile(QStringLiteral(":/storage/schema.sql"));
     if (!schemaFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
         qWarning() << "无法读取建表语句：" << schemaFile.errorString();
@@ -84,6 +95,12 @@ bool initializeDatabase()
         }
     }
 
+    const auto migration = Unified::install(db);
+    if (!migration.isEmpty()) {
+        qWarning() << migration;
+        db.rollback();
+        return false;
+    }
     if (!db.commit()) {
         qWarning() << "提交建表事务失败：" << db.lastError().text();
         db.rollback();

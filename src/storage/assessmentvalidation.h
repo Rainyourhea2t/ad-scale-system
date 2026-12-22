@@ -3,6 +3,7 @@
 #include "shared/service_contract.h"
 
 namespace AdScale {
+QJsonObject normalizeResidents(QJsonObject answers);
 
 // 校验答案并补齐未填写的题号为 null，不自动计算或修改分数。
 Result<QJsonObject> validateAssessmentAnswers(

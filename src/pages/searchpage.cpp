@@ -16,7 +16,47 @@
 #include <QTextEdit>
 #include <QVBoxLayout>
 
+#include <QSqlQuery>
+#include <QSqlDatabase>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QSaveFile>
 using namespace AdScale;
+
+static QJsonArray publicResults(const QList<Assessment> &records,int &details)
+{
+    QJsonArray forms;
+    QSqlQuery query(QSqlDatabase::database("adscale",false));
+    if (!query.prepare("SELECT r.hospital_id,r.response_id,r.patient_id,r.scale_code,r.assessment_date,r.revision,"
+                       "d.field_code,d.occurrence_key,d.purpose,d.value_type,d.value,d.answer_state,d.option_code "
+                       "FROM assessment_response_map m JOIN unified_history h ON h.assessment=m.assessment "
+                       "JOIN scale_response r ON r.hospital_id=h.hospital AND r.response_id=m.response "
+                       "JOIN scale_result d USING(hospital_id,response_id) WHERE m.assessment=? AND m.live=1 "
+                       "ORDER BY r.response_id,d.field_code,d.occurrence_key")) { details=-1; return {}; }
+    for (const auto &record:records) {
+        if (record.status!=AssessmentStatus::Submitted) continue;
+        query.bindValue(0,record.assessmentId);
+        if (!query.exec()) { details=-1; return {}; }
+        QJsonObject form;
+        QJsonArray results;
+        while (query.next()) {
+            if (form["response_id"].toString()!=query.value(1).toString()) {
+                if (!results.isEmpty()) { form["results"]=results; forms.append(form); }
+                results=QJsonArray();
+                for (auto key:{"hospital_id","response_id","patient_id","scale_code","assessment_date","revision"})
+                    form[key]=QJsonValue::fromVariant(query.value(key));
+            }
+            QJsonObject row;
+            for (auto key:{"field_code","occurrence_key","purpose","value_type","answer_state","option_code"})
+                row[key]=query.isNull(key)?QJsonValue():QJsonValue::fromVariant(query.value(key));
+            row["value"]=query.isNull(10)?QJsonValue():QJsonDocument::fromJson("["+query.value(10).toByteArray()+"]").array().at(0);
+            results.append(row);
+            ++details;
+        }
+        if (!results.isEmpty()) { form["results"]=results; forms.append(form); }
+    }
+    return forms;
+}
 
 namespace {
 
@@ -79,6 +119,25 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     titleRow->addWidget(importButton_);
     titleRow->addWidget(exportJsonButton_);
     titleRow->addWidget(exportExcelButton_);
+    if (!demo) {
+        auto button=new QPushButton("导出脱敏结果…",this);
+        titleRow->addWidget(button);
+        connect(button,&QPushButton::clicked,this,[this] {
+            if (!appliedFilter_) { showMessage("请先查询"); return; }
+            auto records=records_->findAssessments(*appliedFilter_);
+            if (!records.data) { showMessage(records.message); return; }
+            int count=0;
+            auto forms=publicResults(*records.data,count);
+            if (count<0) { showMessage("公共查询失败"); return; }
+            auto path=QFileDialog::getSaveFileName(this,"导出公共结果","public.json","JSON (*.json)");
+            if (path.isEmpty()) return;
+            QSaveFile file(path);
+            auto data=QJsonDocument(QJsonObject{{"version","1.0.0"},{"responses",forms}}).toJson();
+            if (!file.open(QIODevice::WriteOnly) || file.write(data)!=data.size() || !file.commit())
+                showMessage("导出失败");
+            else showMessage(QString("已导出 %1 份公共答卷").arg(forms.size()));
+        });
+    }
     layout->addLayout(titleRow);
 
     if (demo) {
@@ -331,6 +390,11 @@ void SearchPage::showResults(const QList<Assessment>& records, const Statistics&
         .arg(statistics.patientCount).arg(statistics.assessmentCount)
         .arg(statistics.draftCount).arg(statistics.submittedCount));
 
+    if (QSqlDatabase::contains("adscale") && QSqlDatabase::database("adscale",false).isOpen()) {
+        int count=0;
+        auto forms=publicResults(records,count);
+        if (count>=0) statistics_->setText(statistics_->text()+QString("　公共答卷 %1 份　明细 %2 条").arg(forms.size()).arg(count));
+    }
     QStringList byScale;
     for (auto it = statistics.countByScale.cbegin(); it != statistics.countByScale.cend(); ++it) {
         byScale.append(QStringLiteral("%1 %2 份").arg(it.key()).arg(it.value()));

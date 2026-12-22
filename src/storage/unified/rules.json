@@ -1,0 +1,7497 @@
+{
+  "ADASCOG": [
+    {
+      "field_code": "q1_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "10",
+      "decimals": "2",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q2_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q3_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q4_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q5_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q6_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "8",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "6",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q7_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "2",
+      "core": "0",
+      "part": "",
+      "key": "7",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q8_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q9_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "9",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q10_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q11_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "11",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q12_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "12",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "75",
+      "decimals": "2",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "adas_cog",
+      "member": "",
+      "options": []
+    }
+  ],
+  "AVLTH": [
+    {
+      "field_code": "n1_correct",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "N1",
+      "scale": "avlt",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n2_correct",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N2",
+      "scale": "avlt",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n3_correct",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N3",
+      "scale": "avlt",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n4_correct",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N4",
+      "scale": "avlt",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n5_correct",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N5",
+      "scale": "avlt",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n6_correct",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N6",
+      "scale": "avlt",
+      "member": "",
+      "options": []
+    }
+  ],
+  "BNT": [
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "30",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "bnt",
+      "member": "",
+      "options": []
+    }
+  ],
+  "CDR": [
+    {
+      "field_code": "memory_level",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "orientation_level",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "2",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "judgment_level",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "community_level",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "home_level",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "care_level",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "global_cdr",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "GLOBAL",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "cdr_sb",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "18",
+      "decimals": "1",
+      "core": "1",
+      "part": "",
+      "key": "SB",
+      "scale": "cdr",
+      "member": "",
+      "options": []
+    }
+  ],
+  "ECOG": [
+    {
+      "field_code": "q1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "2",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q6",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q7",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "7",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q8",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "8",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q9",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q10",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "10",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q11",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "11",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q12",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "12",
+      "scale": "ecog",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "比 10 年前的状况要好，或跟 10 年前差不多",
+          null
+        ],
+        [
+          "2",
+          "好像差一点，或偶尔差一点",
+          null
+        ],
+        [
+          "3",
+          "肯定差一点",
+          null
+        ],
+        [
+          "4",
+          "差多了，或明显减退",
+          null
+        ],
+        [
+          "NA",
+          "不知道，无法判断，或患者从不做该事",
+          "na"
+        ]
+      ]
+    }
+  ],
+  "EHI": [
+    {
+      "field_code": "laterality_index",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "-100",
+      "maximum": "100",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "handedness",
+      "member": "",
+      "options": []
+    }
+  ],
+  "ESS": [
+    {
+      "field_code": "situations[q1].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q2].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "2",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q3].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q4].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q5].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q6].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q7].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "7",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "situations[q8].response",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "8",
+      "scale": "ess",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "不会打瞌睡",
+          null
+        ],
+        [
+          "1",
+          "打瞌睡的可能性很小",
+          null
+        ],
+        [
+          "2",
+          "打瞌睡的可能性中等",
+          null
+        ],
+        [
+          "3",
+          "很可能打瞌睡",
+          null
+        ]
+      ]
+    }
+  ],
+  "FAQ": [
+    {
+      "field_code": "q1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "2",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q6",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q7",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "7",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q8",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "8",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q9",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "q10",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "10",
+      "scale": "faq",
+      "member": "",
+      "options": [
+        [
+          "0",
+          "没有任何困难，能独立完成，不需他人帮助",
+          null
+        ],
+        [
+          "1",
+          "有些困难，需要他人指导或监督",
+          null
+        ],
+        [
+          "2",
+          "需要帮助才能完成，部分依赖",
+          null
+        ],
+        [
+          "3",
+          "本人无法完成，或完全由他人代替完成",
+          null
+        ],
+        [
+          "NA",
+          "不适合或从来不做",
+          "na"
+        ]
+      ]
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "30",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "faq",
+      "member": "",
+      "options": []
+    }
+  ],
+  "GDS": [
+    {
+      "field_code": "q1_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q2_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q3_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q4_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q5_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q6_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "6",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q7_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "7",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q8_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q9_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "9",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q10_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q11_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "11",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q12_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "12",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q13_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "13",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q14_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "14",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q15_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "15",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "15",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "gds15",
+      "member": "",
+      "options": []
+    }
+  ],
+  "HAMA": [
+    {
+      "field_code": "score_01",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "F10.1",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_02",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.2",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_03",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.3",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_04",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.4",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_05",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.5",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_06",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.6",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_07",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.7",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_08",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.8",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_09",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.9",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_10",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.10",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_11",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.11",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_12",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.12",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_13",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.13",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_14",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F10.14",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "56",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "hama14",
+      "member": "",
+      "options": []
+    }
+  ],
+  "HAMD17": [
+    {
+      "field_code": "score_01",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "F9.1",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_02",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.2",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_03",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.3",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_04",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.4",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_05",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.5",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_06",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.6",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_07",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.7",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_08",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.8",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_09",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.9",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_10",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.10",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_11",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.11",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_12",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.12",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_13",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.13",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_14",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.14",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_15",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.15",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_16",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.16",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_17",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.17",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "52",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "F9_SCORE",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    }
+  ],
+  "MES": [
+    {
+      "field_code": "n1_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "10",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "N1",
+      "scale": "mes",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n2_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "10",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N2",
+      "scale": "mes",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "n3_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "10",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "N3",
+      "scale": "mes",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "100",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "mes",
+      "member": "",
+      "options": []
+    }
+  ],
+  "MMSE": [
+    {
+      "field_code": "score_01",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "2.1",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_02",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.2",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_03",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.3",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_04",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.4",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_05",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.5",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_06",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.6",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_07",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.7",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_08",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.8",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_09",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.9",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_10",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.10",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_11",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.11",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_12",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.12",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_13",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.13",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_14",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.14",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_15",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.15",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_16",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.16",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_17",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.17",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_18",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.18",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_19",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.19",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_20",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.20",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_21",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.21",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_22",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.22",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_23",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.23",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_24",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.24",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_25",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.25",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_26",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.26",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_27",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.27",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_28",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.28",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_29",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.29",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_30",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.30",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "30",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "mmse",
+      "member": "",
+      "options": []
+    }
+  ],
+  "MOCAB": [
+    {
+      "field_code": "executive_score",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "fluency_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3-2",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "orientation_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4-1",
+      "scale": "mocab",
+      "member": "time",
+      "options": [
+        [
+          "time",
+          "时间（±2 小时）",
+          null
+        ],
+        [
+          "weekday",
+          "星期几",
+          null
+        ],
+        [
+          "month",
+          "月份",
+          null
+        ],
+        [
+          "year",
+          "年份",
+          null
+        ],
+        [
+          "place",
+          "地点",
+          null
+        ],
+        [
+          "city",
+          "城市",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "orientation_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4-2",
+      "scale": "mocab",
+      "member": "year",
+      "options": [
+        [
+          "time",
+          "时间（±2 小时）",
+          null
+        ],
+        [
+          "weekday",
+          "星期几",
+          null
+        ],
+        [
+          "month",
+          "月份",
+          null
+        ],
+        [
+          "year",
+          "年份",
+          null
+        ],
+        [
+          "place",
+          "地点",
+          null
+        ],
+        [
+          "city",
+          "城市",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "orientation_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4-3",
+      "scale": "mocab",
+      "member": "month",
+      "options": [
+        [
+          "time",
+          "时间（±2 小时）",
+          null
+        ],
+        [
+          "weekday",
+          "星期几",
+          null
+        ],
+        [
+          "month",
+          "月份",
+          null
+        ],
+        [
+          "year",
+          "年份",
+          null
+        ],
+        [
+          "place",
+          "地点",
+          null
+        ],
+        [
+          "city",
+          "城市",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "orientation_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4-4",
+      "scale": "mocab",
+      "member": "weekday",
+      "options": [
+        [
+          "time",
+          "时间（±2 小时）",
+          null
+        ],
+        [
+          "weekday",
+          "星期几",
+          null
+        ],
+        [
+          "month",
+          "月份",
+          null
+        ],
+        [
+          "year",
+          "年份",
+          null
+        ],
+        [
+          "place",
+          "地点",
+          null
+        ],
+        [
+          "city",
+          "城市",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "orientation_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4-5",
+      "scale": "mocab",
+      "member": "place",
+      "options": [
+        [
+          "time",
+          "时间（±2 小时）",
+          null
+        ],
+        [
+          "weekday",
+          "星期几",
+          null
+        ],
+        [
+          "month",
+          "月份",
+          null
+        ],
+        [
+          "year",
+          "年份",
+          null
+        ],
+        [
+          "place",
+          "地点",
+          null
+        ],
+        [
+          "city",
+          "城市",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "orientation_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4-6",
+      "scale": "mocab",
+      "member": "city",
+      "options": [
+        [
+          "time",
+          "时间（±2 小时）",
+          null
+        ],
+        [
+          "weekday",
+          "星期几",
+          null
+        ],
+        [
+          "month",
+          "月份",
+          null
+        ],
+        [
+          "year",
+          "年份",
+          null
+        ],
+        [
+          "place",
+          "地点",
+          null
+        ],
+        [
+          "city",
+          "城市",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "calculation_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "abstraction_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6-1",
+      "scale": "mocab",
+      "member": "transport",
+      "options": [
+        [
+          "transport",
+          "火车和轮船",
+          null
+        ],
+        [
+          "instruments",
+          "锣鼓和笛子",
+          null
+        ],
+        [
+          "direction",
+          "北方和南方",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "abstraction_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6-2",
+      "scale": "mocab",
+      "member": "instruments",
+      "options": [
+        [
+          "transport",
+          "火车和轮船",
+          null
+        ],
+        [
+          "instruments",
+          "锣鼓和笛子",
+          null
+        ],
+        [
+          "direction",
+          "北方和南方",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "abstraction_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6-3",
+      "scale": "mocab",
+      "member": "direction",
+      "options": [
+        [
+          "transport",
+          "火车和轮船",
+          null
+        ],
+        [
+          "instruments",
+          "锣鼓和笛子",
+          null
+        ],
+        [
+          "direction",
+          "北方和南方",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "delayed_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "7-1",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "visual_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8-2",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "naming_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9-1",
+      "scale": "mocab",
+      "member": "zebra",
+      "options": [
+        [
+          "zebra",
+          "斑马",
+          null
+        ],
+        [
+          "peacock",
+          "孔雀",
+          null
+        ],
+        [
+          "tiger",
+          "老虎",
+          null
+        ],
+        [
+          "butterfly",
+          "蝴蝶",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "naming_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9-2",
+      "scale": "mocab",
+      "member": "peacock",
+      "options": [
+        [
+          "zebra",
+          "斑马",
+          null
+        ],
+        [
+          "peacock",
+          "孔雀",
+          null
+        ],
+        [
+          "tiger",
+          "老虎",
+          null
+        ],
+        [
+          "butterfly",
+          "蝴蝶",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "naming_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9-3",
+      "scale": "mocab",
+      "member": "tiger",
+      "options": [
+        [
+          "zebra",
+          "斑马",
+          null
+        ],
+        [
+          "peacock",
+          "孔雀",
+          null
+        ],
+        [
+          "tiger",
+          "老虎",
+          null
+        ],
+        [
+          "butterfly",
+          "蝴蝶",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "naming_correct",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9-4",
+      "scale": "mocab",
+      "member": "butterfly",
+      "options": [
+        [
+          "zebra",
+          "斑马",
+          null
+        ],
+        [
+          "peacock",
+          "孔雀",
+          null
+        ],
+        [
+          "tiger",
+          "老虎",
+          null
+        ],
+        [
+          "butterfly",
+          "蝴蝶",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "attention_white_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10-1",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "attention_black_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10-2",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "timing.started_at",
+      "purpose": "response",
+      "value_type": "time",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "T01",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "timing.ended_at",
+      "purpose": "response",
+      "value_type": "time",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "T02",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total_score",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "30",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "mocab",
+      "member": "",
+      "options": []
+    }
+  ],
+  "NPI": [
+    {
+      "field_code": "symptoms[q1].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "1.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q1].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "1.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q1].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "1.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q1].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "1.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q1].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "1.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q2].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "2.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q2].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q2].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q2].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q2].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "2.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q3].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "3.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q3].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q3].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q3].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q3].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "3.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q4].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q4].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "4.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q4].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "4.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q4].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "4.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q4].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "4.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q5].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "5.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q5].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q5].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q5].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q5].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "5.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q6].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "6.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q6].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "6.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q6].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "6.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q6].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "6.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q6].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "6.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q7].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "7.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q7].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "7.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q7].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "7.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q7].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "7.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q7].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "7.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q8].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "8.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q8].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q8].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q8].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q8].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "8.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q9].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "9.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q9].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "9.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q9].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "9.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q9].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "9.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q9].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "9.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q10].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "10.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q10].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q10].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q10].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q10].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "10.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q11].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "11.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q11].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "11.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q11].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "11.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q11].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "11.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q11].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "11.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q12].present",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "12.present",
+      "scale": "npi",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "有",
+          null
+        ],
+        [
+          "0",
+          "无",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "symptoms[q12].frequency",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "12.frequency",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q12].severity",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "12.severity",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q12].product",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "1",
+      "maximum": "12",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "12.product",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "symptoms[q12].distress",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "5",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "12.distress",
+      "scale": "npi",
+      "member": "",
+      "options": []
+    }
+  ],
+  "PSQI": [
+    {
+      "field_code": "q1",
+      "purpose": "response",
+      "value_type": "time",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "1",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q2",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "1440",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "2",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q3",
+      "purpose": "response",
+      "value_type": "time",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "3",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "q4",
+      "purpose": "response",
+      "value_type": "duration",
+      "minimum": "",
+      "maximum": "86400",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "4",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "sleep_quality_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_A",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "sleep_latency_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_B",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "sleep_duration_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_C",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "sleep_efficiency_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_D",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "sleep_disturbances_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_E",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "sleeping_medication_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_F",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "daytime_dysfunction_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "3",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "FACTOR_G",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "21",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "psqi",
+      "member": "",
+      "options": []
+    }
+  ],
+  "RBDSQ": [
+    {
+      "field_code": "total_score",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "13",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "S01",
+      "scale": "rbdsq",
+      "member": "",
+      "options": []
+    }
+  ],
+  "SCD": [
+    {
+      "field_code": "a1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "A1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "男",
+          null
+        ],
+        [
+          "2",
+          "女",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a2",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "A2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "a4",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "a5",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A5",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "a6",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A6",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "a7",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A7",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "干部",
+          null
+        ],
+        [
+          "2",
+          "工人",
+          null
+        ],
+        [
+          "3",
+          "农民",
+          null
+        ],
+        [
+          "4",
+          "个体商业人员",
+          null
+        ],
+        [
+          "5",
+          "其他（请填写）",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a7_1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A7.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "脑力劳动者",
+          null
+        ],
+        [
+          "2",
+          "体力劳动者",
+          null
+        ],
+        [
+          "3",
+          "脑力+体力",
+          null
+        ],
+        [
+          "4",
+          "其他",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a8",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A8",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "已婚（配偶健在）",
+          null
+        ],
+        [
+          "2",
+          "未婚",
+          null
+        ],
+        [
+          "3",
+          "离异",
+          null
+        ],
+        [
+          "4",
+          "丧偶",
+          null
+        ],
+        [
+          "5",
+          "再婚",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a9_1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A9.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "一个人住",
+          null
+        ],
+        [
+          "2",
+          "和家人一起住",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a9_2",
+      "purpose": "response",
+      "value_type": "choices",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A9.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "配偶",
+          null
+        ],
+        [
+          "2",
+          "子女",
+          null
+        ],
+        [
+          "3",
+          "孙子女",
+          null
+        ],
+        [
+          "4",
+          "父母",
+          null
+        ],
+        [
+          "5",
+          "其他",
+          null
+        ],
+        [
+          "6",
+          "不适用（NA）",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a9_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A9.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "无",
+          null
+        ],
+        [
+          "2",
+          "有",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a9_4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A9.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "一个也没有",
+          null
+        ],
+        [
+          "2",
+          "1-2 个",
+          null
+        ],
+        [
+          "3",
+          "3-5 个",
+          null
+        ],
+        [
+          "4",
+          "6 个或 6 个以上",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a9_5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A9.5",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "相互之间从不关心，只是点头之交",
+          null
+        ],
+        [
+          "2",
+          "遇到困难可能稍微关心",
+          null
+        ],
+        [
+          "3",
+          "有些邻居很关心您",
+          null
+        ],
+        [
+          "4",
+          "大多数邻居都很关心",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "a10",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "A10",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "社区",
+          null
+        ],
+        [
+          "2",
+          "医院",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b1_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B1.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b1_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B1.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "多发脑梗死",
+          null
+        ],
+        [
+          "2",
+          "关键部位梗死",
+          null
+        ],
+        [
+          "3",
+          "腔隙性脑梗死、白质变性",
+          null
+        ],
+        [
+          "4",
+          "脑出血",
+          null
+        ],
+        [
+          "5",
+          "其他",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b1_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B1.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b1_4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B1.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b1_5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B1.5",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b2_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B2.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b2_2.systolic",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "systolic",
+      "key": "B2.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b2_2.diastolic",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "diastolic",
+      "key": "B2.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b2_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B2.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b2_4.systolic",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "systolic",
+      "key": "B2.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b2_4.diastolic",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "diastolic",
+      "key": "B2.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b2_5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B2.5",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b3_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B3.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b3_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B3.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b3_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B3.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b4_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B4.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b4_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B4.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b4_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B4.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b4_4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B4.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B5",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b5_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B5.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b5_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B5.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b5_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B5.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b6",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B6",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b6_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B6.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b6_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B6.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b6_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B6.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b7",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B7",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b7_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B7.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b7_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B7.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b7_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B7.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b8",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B8",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b8_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B8.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b8_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B8.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b8_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B8.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b9",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B9",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b9_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B9.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b9_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B9.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b9_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B9.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b9_4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B9.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b10",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B10",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b10_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B10.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b10_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B10.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b10_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B10.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b11",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B11",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "b11_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B11.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b11_2",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "B11.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b12",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "B12",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "无",
+          null
+        ],
+        [
+          "2",
+          "有",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c1_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "C1.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c1_2",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "C1.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c1_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C1.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c1_4",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "C1.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c2_1_wine",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "wine",
+      "key": "C2.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c2_1_spirit",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "spirit",
+      "key": "C2.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c2_1_beer",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "beer",
+      "key": "C2.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c2_2",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "C2.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c2_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C2.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c2_3_1",
+      "purpose": "response",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "C2.3.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "c3_1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "素食",
+          null
+        ],
+        [
+          "2",
+          "肉食",
+          null
+        ],
+        [
+          "3",
+          "普通饮食",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.2",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_2_freq",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.2.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "每天",
+          null
+        ],
+        [
+          "2",
+          "每周多次",
+          null
+        ],
+        [
+          "3",
+          "每周一次",
+          null
+        ],
+        [
+          "4",
+          "很少",
+          null
+        ],
+        [
+          "5",
+          "从不",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.3",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_3_freq",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.3.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "每天",
+          null
+        ],
+        [
+          "2",
+          "每周多次",
+          null
+        ],
+        [
+          "3",
+          "每周一次",
+          null
+        ],
+        [
+          "4",
+          "很少",
+          null
+        ],
+        [
+          "5",
+          "从不",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.4",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_4_freq",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.4.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "每天",
+          null
+        ],
+        [
+          "2",
+          "每周多次",
+          null
+        ],
+        [
+          "3",
+          "每周一次",
+          null
+        ],
+        [
+          "4",
+          "很少",
+          null
+        ],
+        [
+          "5",
+          "从不",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.5",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "c3_5_freq",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "C3.5.1",
+      "scale": "baseline_profile",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "每天",
+          null
+        ],
+        [
+          "2",
+          "每周多次",
+          null
+        ],
+        [
+          "3",
+          "每周一次",
+          null
+        ],
+        [
+          "4",
+          "很少",
+          null
+        ],
+        [
+          "5",
+          "从不",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "D01",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D02",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D03",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D04",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "经常",
+          null
+        ],
+        [
+          "2",
+          "偶尔",
+          null
+        ],
+        [
+          "3",
+          "从未",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D05",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "经常",
+          null
+        ],
+        [
+          "2",
+          "偶尔",
+          null
+        ],
+        [
+          "3",
+          "从未",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q6",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D06",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q7",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D07",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "经常",
+          null
+        ],
+        [
+          "2",
+          "偶尔",
+          null
+        ],
+        [
+          "3",
+          "从未",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q8",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D08",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q9",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D09",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "9",
+      "decimals": "1",
+      "core": "1",
+      "part": "",
+      "key": "D_SCORE",
+      "scale": "scd_q9",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_01",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "F9.1",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_02",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.2",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_03",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.3",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_04",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.4",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_05",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.5",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_06",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.6",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_07",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.7",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_08",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.8",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_09",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.9",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_10",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.10",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_11",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.11",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_12",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.12",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_13",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.13",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_14",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.14",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_15",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "4",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.15",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_16",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.16",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "score_17",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "2",
+      "decimals": "0",
+      "core": "0",
+      "part": "",
+      "key": "F9.17",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "52",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "F9_SCORE",
+      "scale": "hamd17",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "j",
+      "purpose": "diagnosis",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "J01",
+      "scale": "exam_diagnosis",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "SCD",
+          null
+        ],
+        [
+          "2",
+          "aMCI",
+          null
+        ],
+        [
+          "3",
+          "AD",
+          null
+        ],
+        [
+          "4",
+          "NC",
+          null
+        ],
+        [
+          "5",
+          "svMCI",
+          null
+        ],
+        [
+          "6",
+          "FTD",
+          null
+        ],
+        [
+          "7",
+          "Depression",
+          null
+        ],
+        [
+          "8",
+          "FAD",
+          null
+        ],
+        [
+          "9",
+          "DLB",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "k_date",
+      "purpose": "follow_up",
+      "value_type": "date",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "K01",
+      "scale": "exam_diagnosis",
+      "member": "",
+      "options": []
+    }
+  ],
+  "SCDQ9": [
+    {
+      "field_code": "q1",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "D01",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q2",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D02",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q3",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D03",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q4",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D04",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "经常",
+          null
+        ],
+        [
+          "2",
+          "偶尔",
+          null
+        ],
+        [
+          "3",
+          "从未",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q5",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D05",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "经常",
+          null
+        ],
+        [
+          "2",
+          "偶尔",
+          null
+        ],
+        [
+          "3",
+          "从未",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q6",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D06",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q7",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D07",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "经常",
+          null
+        ],
+        [
+          "2",
+          "偶尔",
+          null
+        ],
+        [
+          "3",
+          "从未",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q8",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D08",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "q9",
+      "purpose": "response",
+      "value_type": "choice",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "0",
+      "part": "",
+      "key": "D09",
+      "scale": "scd_q9",
+      "member": "",
+      "options": [
+        [
+          "1",
+          "是",
+          null
+        ],
+        [
+          "2",
+          "否",
+          null
+        ]
+      ]
+    },
+    {
+      "field_code": "total",
+      "purpose": "derived",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "9",
+      "decimals": "1",
+      "core": "1",
+      "part": "",
+      "key": "D_SCORE",
+      "scale": "scd_q9",
+      "member": "",
+      "options": []
+    }
+  ],
+  "STT": [
+    {
+      "field_code": "a_test_elapsed",
+      "purpose": "response",
+      "value_type": "duration",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "A_SECONDS",
+      "scale": "stt",
+      "member": "",
+      "options": []
+    },
+    {
+      "field_code": "b_test_elapsed",
+      "purpose": "response",
+      "value_type": "duration",
+      "minimum": "",
+      "maximum": "",
+      "decimals": "",
+      "core": "1",
+      "part": "",
+      "key": "B_SECONDS",
+      "scale": "stt",
+      "member": "",
+      "options": []
+    }
+  ],
+  "VFT": [
+    {
+      "field_code": "correct_count",
+      "purpose": "rating",
+      "value_type": "number",
+      "minimum": "0",
+      "maximum": "",
+      "decimals": "0",
+      "core": "1",
+      "part": "",
+      "key": "COUNT",
+      "scale": "vft",
+      "member": "",
+      "options": []
+    }
+  ]
+}

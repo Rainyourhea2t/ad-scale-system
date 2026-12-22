@@ -1,3 +1,5 @@
+> 集成分支以 [统一数据库接入说明](../../docs/统一数据库接入说明.md) 为准。A9 按普通数字字符串保存，读取时兼容圈号。
+
 # 数据存储模块
 
 B（徐小杰）在本目录实现 `AdScale::IRecordService`。公共声明位于 `src/shared/service_contract.h`，实现类为 `RecordService`。

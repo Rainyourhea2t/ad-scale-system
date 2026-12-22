@@ -10,6 +10,8 @@
 #include <QJsonDocument>
 #include <QSqlDatabase>
 #include <QTemporaryDir>
+#include <QSqlQuery>
+#include "storage/unified/writer.h"
 #include <stdexcept>
 using namespace AdScale;
 namespace {
@@ -65,11 +67,12 @@ void rules() {
     expect(validate("SCD",{{"A4",165.5}}).value("A4")==165.5,"decimal height lost");
     invalid("SCD",{{"A1",1}},"A1");
     invalid("SCD",{{"A1","3"}},"A1");
-    invalid("SCD",{{"A9.1","1"}},"A9.1");
-    invalid("SCD",{{"A9.2",QStringLiteral("①,②")}},"A9.2");
-    invalid("SCD",{{"A9.2",QJsonArray{QStringLiteral("①"),QStringLiteral("①")}}},"A9.2");
+    invalid("SCD",{{"A9.1",1}},"A9.1");
+    invalid("SCD",{{"A9.1","2"},{"A9.2",QStringLiteral("①,②")}},"A9.2");
+    invalid("SCD",{{"A9.1","2"},{"A9.2",QJsonArray{QStringLiteral("①"),QStringLiteral("①")}}},"A9.2");
+    invalid("SCD",{{"A9.1","2"},{"A9.2",QJsonArray{"1","6"}}},"A9.2");
     const QJsonArray choices{QStringLiteral("①"),QStringLiteral("②")};
-    expect(validate("SCD",{{"A9.2",choices}}).value("A9.2")==choices,"multiple choices lost");
+    expect(validate("SCD",{{"A9.1","2"},{"A9.2",choices}}).value("A9.2")==QJsonArray{"1","2"},"multiple choices lost");
     invalid("SCD",{{"P02","123"}},"P02");
     invalid("SCD",{{"PHONE1","1234567890x"}},"PHONE1");
     invalid("SCD",{{"P01","  "}},"P01");
@@ -130,9 +133,18 @@ void roundtrip(const QTemporaryDir& directory) {
         for(const auto& value:draft.answers)expect(value.isNull(),"empty draft changed into zero");
         input.assessmentId=draft.assessmentId;input.assessmentDate=QDate(2026,1,1);input.answers=validAnswers(code);
         if(code=="FAQ"||code=="ECOG")input.answers["1"]="NA";
-        if(code=="SCD")input.answers["A9.2"]=QJsonArray{QStringLiteral("①"),QStringLiteral("②")};
+        if(code=="SCD") {
+            input.answers["A9.1"]="2";
+            input.answers["A9.2"]=QJsonArray{QStringLiteral("②"),QStringLiteral("①")};
+            input.answers["B2"]="1";
+            input.answers["B2.2"]=QJsonObject{{"systolic",140},{"diastolic",90}};
+            input.answers["C2"]="1";
+            input.answers["C2.1"]=QJsonObject{{"beer",0.5}};
+        }
+        if(code=="BNT" || code=="EHI" || code=="RBDSQ") input.answers["S01"]=0;
         if(code=="CDR"){input.answers["1"]=0.5;input.answers["SB"]=1.5;}
         if(code=="MES")input.answers["S01"]=100;
+        if(code=="HAMA")input.answers["F10.2"]=QJsonObject{{"answer_state","refused"}};
         if(code=="STT")input.answers["A_SECONDS"]=120.5;
         if(code=="ADASCOG")input.answers["7"]=3.33;
         const auto submitted=require(records.saveAssessment(input,SaveMode::Submit));
@@ -142,6 +154,36 @@ void roundtrip(const QTemporaryDir& directory) {
         expect(records.saveAssessment(invalidInput,SaveMode::Submit).code==ErrorCode::ValidationError,"unknown field persisted");
         expect(require(records.getAssessment(submitted.assessmentId)).answers==submitted.answers,"failed update changed data");
     }
+    auto db = QSqlDatabase::database("adscale");
+    QSqlQuery query(db);
+    expect(query.exec("SELECT assessment FROM unified_history WHERE assessment IN (SELECT assessmentId FROM assessments WHERE scaleCode='MOCAB')") && query.next(),"missing history");
+    const auto id = query.value(0).toString();
+    query.finish();
+    expect(db.transaction(),"transaction");
+    expect(query.exec("UPDATE assessments SET answers=json_set(answers,'$.S01',20) WHERE scaleCode='MOCAB'"),"correction");
+    expect(Unified::changeState(db,id,1,true).isEmpty(),"revision");
+    expect(!Unified::changeState(db,id,1,true).isEmpty(),"stale correction");
+    expect(query.exec("UPDATE assessments SET answers=json_remove(answers,'$.S01') WHERE scaleCode='MOCAB'"),"remove");
+    expect(Unified::changeState(db,id,2,true).isEmpty(),"remove field");
+    expect(query.exec("SELECT count(*) FROM scale_result JOIN scale_response USING(hospital_id,response_id) WHERE scale_code='mocab' AND field_code='total_score'") && query.next() && query.value(0).toInt()==0,"stale score");
+    query.finish();
+    expect(db.rollback(),"rollback");
+    expect(db.transaction(),"begin void");
+    expect(Unified::sync(db,id).isEmpty(),"retry");
+    expect(Unified::changeState(db,id,1,false).isEmpty(),"void");
+    expect(!Unified::changeState(db,id,1,true).isEmpty(),"stale restore");
+    expect(Unified::changeState(db,id,2,true).isEmpty(),"restore");
+    expect(db.commit(),"commit");
+    expect(query.exec("CREATE TEMP TRIGGER reject_public BEFORE INSERT ON scale_result BEGIN SELECT RAISE(ABORT,'test'); END"),"trigger");
+    AssessmentInput extra;
+    extra.patientId=savedPatient.patientId;
+    extra.hospitalId="DEMO-H001";
+    extra.scaleCode="MOCAB";
+    extra.scaleVersion="1.0";
+    extra.assessmentDate=QDate(2026,1,1);
+    extra.answers=validAnswers("MOCAB");
+    expect(!records.saveAssessment(extra,SaveMode::Submit).ok(),"public failure ignored");
+    expect(query.exec("DROP TRIGGER reject_public"),"drop test trigger");
     ReportService reports(records);
     expect(require(reports.summarize({})).assessmentCount==21,"mixed counts wrong");
     const auto file=directory.filePath("mixed.json");require(reports.exportData({},file));
@@ -156,7 +198,10 @@ void roundtrip(const QTemporaryDir& directory) {
         expect(record.answers==original.answers&&record.scaleCode==original.scaleCode
             &&record.createdAt==original.createdAt&&record.updatedAt==original.updatedAt,"roundtrip/reopen changed data");
     }
+    const auto target=qEnvironmentVariable("AD_AUDIT_COPY");
+    const auto source=QSqlDatabase::database("adscale").databaseName();
     QSqlDatabase::database("adscale",false).close();
+    if (!target.isEmpty()) expect(QFile::copy(source,target),"audit copy failed");
 }
 }
 int main(int argc,char**argv) {

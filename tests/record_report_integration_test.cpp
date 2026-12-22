@@ -8,6 +8,11 @@
 #include <QComboBox>
 #include <QDebug>
 #include <QDialog>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QRadioButton>
+#include <QMessageBox>
+#include <QSqlQuery>
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
@@ -188,6 +193,71 @@ void verifyIntegration(RecordService& records, const QString& patientId,
 }
 } // namespace
 
+void testEntry(RecordService &records)
+{
+    MainWindow window(nullptr,&records,false);
+    window.show();
+    auto tabs=window.findChild<QTabWidget*>("mainTabs");
+    auto patients=tabs->widget(0);
+    patients->findChildren<QLineEdit*>().first()->setText("测试患者");
+    patients->findChild<QRadioButton*>()->setChecked(true);
+    patients->findChild<QComboBox*>()->setCurrentIndex(1);
+    button(*patients,"保存患者")->click();
+    expect(require(records.findPatients({})).size()==1,"patient UI");
+    tabs->setCurrentIndex(1);
+    auto page=tabs->widget(1);
+    auto scale=page->findChild<QComboBox*>("entryScale");
+    expect(scale && scale->count()==21,"missing scales");
+    for (const QString code:{"SCD","MOCAB"}) {
+        scale->setCurrentIndex(scale->findData(code));
+        for (bool submit:{false,true}) {
+            bool completed=false;
+            QTimer::singleShot(0,[&] {
+                auto dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                if (!dialog) return;
+                auto marker=dialog->findChild<QLineEdit*>(code=="SCD"?"A2":"1");
+                if (!marker || (submit && marker->text().isEmpty())) { dialog->reject(); return; }
+                marker->setText(code=="SCD"?"65":"0");
+                if (submit) {
+                    QFile file(":/storage/scales/"+code.toLower()+"-1.0.json");
+                    file.open(QIODevice::ReadOnly);
+                    const auto fields=QJsonDocument::fromJson(file.readAll()).object()["fields"].toArray();
+                    for (auto item:fields) {
+                        auto f=item.toObject();
+                        if (!f["required"].toBool()) continue;
+                        auto id=f["id"].toString();
+                        if (auto combo=dialog->findChild<QComboBox*>(id)) {
+                            combo->setCurrentIndex(1);
+                        } else if (auto line=dialog->findChild<QLineEdit*>(id)) {
+                            if (!line->text().isEmpty()) continue;
+                            if (f["type"]=="number") line->setText(f["minimum"].toVariant().toString());
+                            else if (f["type"]=="time") line->setText("09:00");
+                            else if (f["type"]=="date") line->setText("2020-01-01");
+                            else line->setText(id=="P02"?"000000000000000000":"测试");
+                        }
+                    }
+                }
+                QTimer::singleShot(2000,dialog,[dialog] {
+                    if (auto msg=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+                        qWarning()<<msg->text();
+                        msg->reject();
+                    }
+                    dialog->reject();
+                });
+                button(*dialog,submit?"正式提交":"保存草稿")->click();
+                completed=dialog->result()==QDialog::Accepted;
+            });
+            if (submit) page->findChild<QListWidget*>()->setCurrentRow(0);
+            button(*page,submit?"继续草稿 / 查看已提交记录":"开始新评估")->click();
+            expect(completed,"entry dialog failed");
+        }
+    }
+    tabs->setCurrentIndex(2);
+    QSqlQuery query(QSqlDatabase::database("adscale"));
+    expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()>=4,"missing public records");
+    expect(require(records.findAssessments({})).size()==2,"duplicate assessments");
+}
+
 int main(int argc, char* argv[])
 {
     qputenv("QT_FORCE_STDERR_LOGGING", "1");
@@ -206,6 +276,11 @@ int main(int argc, char* argv[])
         qputenv("AD_SCALE_DATA_DIR", QDir::current().relativeFilePath(database.path()).toUtf8());
         expect(initializeDatabase() && seedDemoHospitals(), "database/fixture initialization failed");
         RecordService records;
+        if (app.arguments().contains("--entry")) {
+            testEntry(records);
+            QSqlDatabase::database("adscale",false).close();
+            return 0;
+        }
         PatientInput patient;
         patient.hospitalId = QStringLiteral("DEMO-H001");
         patient.localPatientNo = QStringLiteral("0001");

@@ -1,3 +1,4 @@
+#include "unified/writer.h"
 #include "recordservice.h"
 #include "assessmentvalidation.h"
 
@@ -182,10 +183,14 @@ Package readPackage(const QString& filePath)
                 for (auto& field : fields) field.field = path + "." + field.field;
                 throw ImportFailure{checked.code, path + QStringLiteral("：") + checked.message, fields};
             }
-            check(checked.data && *checked.data == answers, path + ".answers",
+            check(checked.data && *checked.data == (code=="SCD" ? normalizeResidents(answers) : answers), path + ".answers",
                 QStringLiteral("完整数据包须保留全部题号，未答题使用 null"));
         }, package.duplicates);
 
+    for (auto it=package.assessments.begin();it!=package.assessments.end();++it) {
+        if (it->value("scaleCode")=="SCD")
+            it.value()["answers"]=normalizeResidents(it->value("answers").toObject());
+    }
     QMap<QPair<QString, QString>, QString> localNumbers;
     for (auto it = package.patients.cbegin(); it != package.patients.cend(); ++it) {
         const auto hospital = it->value("hospitalId").toString();
@@ -320,6 +325,11 @@ Result<TransferSummary> RecordService::importData(const QString& filePath)
         insertObjects(db, "hospitals", {"hospitalId", "name"}, newHospitals);
         insertObjects(db, "patients", {"patientId", "hospitalId", "localPatientNo", "name", "sex", "birthDate", "createdAt", "updatedAt"}, newPatients);
         insertObjects(db, "assessments", {"assessmentId", "patientId", "hospitalId", "scaleCode", "scaleVersion", "assessmentDate", "status", "answers", "createdAt", "updatedAt"}, newAssessments);
+        for (auto it = newAssessments.cbegin(); it != newAssessments.cend(); ++it) {
+            if (it->value("status") != "Submitted") continue;
+            const auto error = Unified::sync(db, it.key());
+            if (!error.isEmpty()) fail(ErrorCode::StorageError, {}, error);
+        }
         if (!db.commit()) fail(ErrorCode::StorageError, {}, QStringLiteral("导入事务提交失败：") + db.lastError().text());
         transaction.active = false;
         summary.hospitalCount = newHospitals.size();

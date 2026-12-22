@@ -1,0 +1,465 @@
+﻿本地量表,题号,原题,类型,原选项,公共表,公共字段,公共题目,公共类型,公共选项,单位,下限,上限,精度,用途,转换或数组成员,状态,原因,敏感
+ADASCOG,1,第 1 项人工评分,number,,adas_cog,q1_score,单词回忆,number,,,0,10,2,derived,按公共类型校验,已配置,,否
+ADASCOG,2,第 2 项人工评分,number,,adas_cog,q2_score,命名物体或手指,number,,,0,5,0,derived,按公共类型校验,已配置,,否
+ADASCOG,3,第 3 项人工评分,number,,adas_cog,q3_score,指令,number,,,0,5,0,derived,按公共类型校验,已配置,,否
+ADASCOG,4,第 4 项人工评分,number,,adas_cog,q4_score,结构性练习,number,,,0,5,0,rating,按公共类型校验,已配置,,否
+ADASCOG,5,第 5 项人工评分,number,,adas_cog,q5_score,意向性练习,number,,,0,5,0,derived,按公共类型校验,已配置,,否
+ADASCOG,6,第 6 项人工评分,number,,adas_cog,q6_score,定向力,number,,,0,8,0,derived,按公共类型校验,已配置,,否
+ADASCOG,7,第 7 项人工评分,number,,adas_cog,q7_score,单词辨认,number,,,0,12,2,derived,按公共类型校验,已配置,,否
+ADASCOG,8,第 8 项人工评分,number,,adas_cog,q8_score,回忆测验指令,number,,,0,5,0,rating,按公共类型校验,已配置,,否
+ADASCOG,9,第 9 项人工评分,number,,adas_cog,q9_score,口头语言表达能力,number,,,0,5,0,rating,按公共类型校验,已配置,,否
+ADASCOG,10,第 10 项人工评分,number,,adas_cog,q10_score,找词困难,number,,,0,5,0,rating,按公共类型校验,已配置,,否
+ADASCOG,11,第 11 项人工评分,number,,adas_cog,q11_score,语言理解能力,number,,,0,5,0,rating,按公共类型校验,已配置,,否
+ADASCOG,12,第 12 项人工评分,number,,adas_cog,q12_score,注意力,number,,,0,5,0,rating,按公共类型校验,已配置,,否
+ADASCOG,S01,人工录入总分,number,,adas_cog,total_score,总分,number,,,0,75,2,derived,按公共类型校验,已配置,,否
+AVLTH,N1,第 1 轮正确词数,number,,avlt,n1_correct,第一次学习后回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
+AVLTH,N2,第 2 轮正确词数,number,,avlt,n2_correct,第二次学习后回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
+AVLTH,N3,第 3 轮正确词数,number,,avlt,n3_correct,第三次学习后回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
+AVLTH,N4,第 4 轮正确词数,number,,avlt,n4_correct,5 分钟回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
+AVLTH,N5,第 5 轮正确词数,number,,avlt,n5_correct,20 分钟回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
+AVLTH,N6,第 6 轮正确词数,number,,avlt,n6_correct,分类提示回忆合计,number,,,0,12,0,derived,按公共类型校验,已配置,,否
+AVLTH,N7,第 7 轮正确词数,number,,avlt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,1,条目 1 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,2,条目 2 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,3,条目 3 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,4,条目 4 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,5,条目 5 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,6,条目 6 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,7,条目 7 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,8,条目 8 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,9,条目 9 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,10,条目 10 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,11,条目 11 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,12,条目 12 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,13,条目 13 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,14,条目 14 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,15,条目 15 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,16,条目 16 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,17,条目 17 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,18,条目 18 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,19,条目 19 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,20,条目 20 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,21,条目 21 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,22,条目 22 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,23,条目 23 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,24,条目 24 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,25,条目 25 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,26,条目 26 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,27,条目 27 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,28,条目 28 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,29,条目 29 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,30,条目 30 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+BNT,S01,人工录入总分,number,,bnt,total,命名总分,number,,,0,30,0,derived,按公共类型校验,已配置,,否
+CDR,1,记忆,number,,cdr,memory_level,记忆力,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,2,定向力,number,,cdr,orientation_level,定向力,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,3,判断与解决问题,number,,cdr,judgment_level,判断与解决问题的能力,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,4,社会事务,number,,cdr,community_level,社会事务,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,5,家务与爱好,number,,cdr,home_level,家务与业余爱好,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,6,个人自理,number,,cdr,care_level,个人自理能力,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,GLOBAL,人工录入全局 CDR,number,,cdr,global_cdr,整体 CDR,number,,,0,3,,rating,按公共类型校验,已配置,,否
+CDR,SB,人工录入总分,number,,cdr,cdr_sb,CDR-SB,number,,,0,18,1,rating,按公共类型校验,已配置,,否
+ECOG,1,条目 1 得分,number,,ecog,q1,记得自己把东西放在哪里,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,2,条目 2 得分,number,,ecog,q2,记得今天是几号或星期几,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,3,条目 3 得分,number,,ecog,q3,能听懂口头的指令,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,4,条目 4 得分,number,,ecog,q4,在与人交谈中能正确表达自己的想法,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,5,条目 5 得分,number,,ecog,q5,能看着地图找到一个新地方,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,6,条目 6 得分,number,,ecog,q6,到去过很多次的地方时，能认得路,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,7,条目 7 得分,number,,ecog,q7,能预计天气的变化，并根据变化调整自己的计划,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,8,条目 8 得分,number,,ecog,q8,对可能要发生的事情预先做好应对计划（未雨绸缪）,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,9,条目 9 得分,number,,ecog,q9,保持工作和生活环境的整洁,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,10,条目 10 得分,number,,ecog,q10,准确、有条不紊地记账而不出错,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,11,条目 11 得分,number,,ecog,q11,能同时做两件事（比如一边看电视一边打毛线）,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,12,条目 12 得分,number,,ecog,q12,烧饭或工作的同时能说话,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+ECOG,MEAN,人工录入平均分,number,,ecog,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.1.L,动作 1 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.1.R,动作 1 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.2.L,动作 2 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.2.R,动作 2 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.3.L,动作 3 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.3.R,动作 3 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.4.L,动作 4 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.4.R,动作 4 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.5.L,动作 5 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.5.R,动作 5 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.6.L,动作 6 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.6.R,动作 6 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.7.L,动作 7 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.7.R,动作 7 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.8.L,动作 8 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.8.R,动作 8 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.9.L,动作 9 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.9.R,动作 9 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.10.L,动作 10 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,F11.10.R,动作 10 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+EHI,S01,人工录入总分,number,,handedness,laterality_index,利手指数（量表得分）,number,,,-100,100,,derived,按公共类型校验,已配置,,否
+ESS,1,条目 1 得分,number,,ess,situations[q1].response,八种情境下打瞌睡的可能性 / 坐着阅读书刊时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,2,条目 2 得分,number,,ess,situations[q2].response,八种情境下打瞌睡的可能性 / 看电视时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,3,条目 3 得分,number,,ess,situations[q3].response,八种情境下打瞌睡的可能性 / 在沉闷公共场所坐着不动时(如剧场、开会),choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,4,条目 4 得分,number,,ess,situations[q4].response,八种情境下打瞌睡的可能性 / 连续乘坐汽车 1 小时无间断,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,5,条目 5 得分,number,,ess,situations[q5].response,八种情境下打瞌睡的可能性 / 条件允许情况下，下午躺下休息时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,6,条目 6 得分,number,,ess,situations[q6].response,八种情境下打瞌睡的可能性 / 坐着与人谈话时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,7,条目 7 得分,number,,ess,situations[q7].response,八种情境下打瞌睡的可能性 / 未饮酒午餐后安静地坐着,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,8,条目 8 得分,number,,ess,situations[q8].response,八种情境下打瞌睡的可能性 / 遇到堵车，在停车的几分钟里,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
+ESS,S01,人工录入总分,number,,ess,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+FAQ,1,条目 1 得分,number,,faq,q1,使用电话或手机,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,2,条目 2 得分,number,,faq,q2,整理家庭物品井井有条、不凌乱,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,3,条目 3 得分,number,,faq,q3,自行购物（如购买衣服、食品及家庭用品）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,4,条目 4 得分,number,,faq,q4,参加需技巧性的游戏或活动（如：打扑克、下棋、打麻将、绘画、摄影、集邮、书法、木工）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,5,条目 5 得分,number,,faq,q5,使用各种电器（如电视、空调、微波炉、电饭煲）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,6,条目 6 得分,number,,faq,q6,准备和烧一顿饭菜（包括加工蔬菜、使用炉子、调味品用量恰当）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,7,条目 7 得分,number,,faq,q7,关心和了解新鲜事物（国家大事或邻居中发生的重要事情）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,8,条目 8 得分,number,,faq,q8,持续一小时以上注意力集中地看电视或小说，或收听收音机并能理解、评论或讨论其内容,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,9,条目 9 得分,number,,faq,q9,记得重要的时间点（如领退休金日期、按时服药、接送幼儿等）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,10,条目 10 得分,number,,faq,q10,独自外出活动或走亲访友（指较远距离、如相当于三站公共车辆的距离）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
+FAQ,S01,人工录入总分,number,,faq,total,总分,number,,,0,30,0,derived,按公共类型校验,已配置,,否
+GDS,1,条目 1 得分,number,,gds15,q1_score,你对你的生活基本满意吗？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,2,条目 2 得分,number,,gds15,q2_score,你是否已经放弃了许多爱好与兴趣 · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,3,条目 3 得分,number,,gds15,q3_score,你是否觉得生活空虚？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,4,条目 4 得分,number,,gds15,q4_score,你是否感到厌倦？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,5,条目 5 得分,number,,gds15,q5_score,你是否大部分时间精力充沛？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,6,条目 6 得分,number,,gds15,q6_score,你是否害怕会有不幸的事落到你头上？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,7,条目 7 得分,number,,gds15,q7_score,你是否大部分时间感到幸福？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,8,条目 8 得分,number,,gds15,q8_score,你是否经常感到孤立无援？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,9,条目 9 得分,number,,gds15,q9_score,你是否愿意呆在家里而不愿去室外做些新鲜事？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,10,条目 10 得分,number,,gds15,q10_score,你是否觉得记忆力比以前差？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,11,条目 11 得分,number,,gds15,q11_score,你觉得现在活着很开心吗？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,12,条目 12 得分,number,,gds15,q12_score,你是否觉得像现在这样活着毫无意义？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,13,条目 13 得分,number,,gds15,q13_score,你觉得生活充满活力吗？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,14,条目 14 得分,number,,gds15,q14_score,你是否觉得你的处境已毫无希望？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,15,条目 15 得分,number,,gds15,q15_score,你是否觉得大多数人比你强得多？ · 评分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+GDS,S01,人工录入总分,number,,gds15,total,总分,number,,,0,15,0,derived,按公共类型校验,已配置,,否
+HAMA,F10.1,条目 F10.1 得分,number,,hama14,score_01,焦虑心境,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.2,条目 F10.2 得分,number,,hama14,score_02,紧张,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.3,条目 F10.3 得分,number,,hama14,score_03,害怕,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.4,条目 F10.4 得分,number,,hama14,score_04,失眠,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.5,条目 F10.5 得分,number,,hama14,score_05,认知功能,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.6,条目 F10.6 得分,number,,hama14,score_06,抑郁心境,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.7,条目 F10.7 得分,number,,hama14,score_07,躯体性焦虑（肌肉系统）,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.8,条目 F10.8 得分,number,,hama14,score_08,躯体性焦虑（感觉系统）,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.9,条目 F10.9 得分,number,,hama14,score_09,心血管系统症状,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.10,条目 F10.10 得分,number,,hama14,score_10,呼吸系统症状,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.11,条目 F10.11 得分,number,,hama14,score_11,胃肠道症状,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.12,条目 F10.12 得分,number,,hama14,score_12,生殖泌尿系统症状,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.13,条目 F10.13 得分,number,,hama14,score_13,植物神经系统症状,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,F10.14,条目 F10.14 得分,number,,hama14,score_14,会谈时行为表现,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMA,S01,人工录入总分,number,,hama14,total,总分,number,,,0,56,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.1,HAMD忧郁情绪,number,0‑4分,hamd17,score_01,忧郁情绪,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.2,HAMD有罪感,number,0‑4分,hamd17,score_02,有罪感,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.3,HAMD自杀,number,0‑4分,hamd17,score_03,自杀,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.4,HAMD入睡困难,number,0‑2分,hamd17,score_04,入睡困难,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.5,HAMD睡眠不深,number,0‑2分,hamd17,score_05,睡眠不深,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.6,HAMD早醒,number,0‑2分,hamd17,score_06,早醒,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.7,HAMD工作和兴趣,number,0‑4分,hamd17,score_07,工作和兴趣,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.8,HAMD阻滞(缓慢),number,0‑4分,hamd17,score_08,阻滞（缓慢）,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.9,HAMD激越,number,0‑4分,hamd17,score_09,激越,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.10,HAMD精神性焦虑,number,0‑4分,hamd17,score_10,精神性焦虑,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.11,HAMD躯体性焦虑,number,0‑4分,hamd17,score_11,躯体性焦虑,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.12,HAMD胃肠道症状,number,0‑2分,hamd17,score_12,胃肠道症状,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.13,HAMD全身症状,number,0‑2分,hamd17,score_13,全身症状,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.14,HAMD性症状,number,0‑2分,hamd17,score_14,性症状,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.15,HAMD疑病,number,0‑4分,hamd17,score_15,疑病,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.16,HAMD体重减轻,number,0‑2分,hamd17,score_16,体重减轻,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9.17,HAMD自知力,number,0‑2分,hamd17,score_17,自知力,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+HAMD17,F9_SCORE,HAMD抑郁量表总分,number,0‑52分,hamd17,total,总分,number,,,0,52,0,derived,按公共类型校验,已配置,,否
+MES,N1,条目 N1 得分,number,,mes,n1_score,第 1 轮学习得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
+MES,N2,条目 N2 得分,number,,mes,n2_score,第 2 轮学习得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
+MES,N3,条目 N3 得分,number,,mes,n3_score,第 3 轮学习得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
+MES,2,条目 2 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,3,条目 3 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,4,条目 4 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.1.R,手指动作 1 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.1.L,手指动作 1 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.2.R,手指动作 2 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.2.L,手指动作 2 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.3.R,手指动作 3 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.3.L,手指动作 3 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.4.R,手指动作 4 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.4.L,手指动作 4 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.5.R,手指动作 5 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,5.5.L,手指动作 5 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,6,条目 6 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,7,条目 7 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,S01,人工录入总分,number,,mes,total_score,MES 总分,number,,,0,100,0,derived,按公共类型校验,已配置,,否
+MMSE,2.1,条目 2.1 得分,number,,mmse,score_01,哪一年？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.2,条目 2.2 得分,number,,mmse,score_02,什么季节？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.3,条目 2.3 得分,number,,mmse,score_03,几月份？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.4,条目 2.4 得分,number,,mmse,score_04,几号？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.5,条目 2.5 得分,number,,mmse,score_05,星期几？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.6,条目 2.6 得分,number,,mmse,score_06,什么城市？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.7,条目 2.7 得分,number,,mmse,score_07,城区？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.8,条目 2.8 得分,number,,mmse,score_08,街道？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.9,条目 2.9 得分,number,,mmse,score_09,第几层楼？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.10,条目 2.10 得分,number,,mmse,score_10,什么地方？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.11,条目 2.11 得分,number,,mmse,score_11,学习（第一遍） · 皮球,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.12,条目 2.12 得分,number,,mmse,score_12,学习（第一遍） · 国旗,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.13,条目 2.13 得分,number,,mmse,score_13,学习（第一遍） · 树木,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.14,条目 2.14 得分,number,,mmse,score_14,连续减 7 · 第 1 次得分,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.15,条目 2.15 得分,number,,mmse,score_15,连续减 7 · 第 2 次得分,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.16,条目 2.16 得分,number,,mmse,score_16,连续减 7 · 第 3 次得分,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.17,条目 2.17 得分,number,,mmse,score_17,连续减 7 · 第 4 次得分,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.18,条目 2.18 得分,number,,mmse,score_18,连续减 7 · 第 5 次得分,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.19,条目 2.19 得分,number,,mmse,score_19,延迟回忆 · 皮球,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.20,条目 2.20 得分,number,,mmse,score_20,延迟回忆 · 国旗,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.21,条目 2.21 得分,number,,mmse,score_21,延迟回忆 · 树木,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.22,条目 2.22 得分,number,,mmse,score_22,（检查者出示手表）这叫什么？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.23,条目 2.23 得分,number,,mmse,score_23,（检查者出示铅笔）这叫什么？,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.24,条目 2.24 得分,number,,mmse,score_24,我说一句话，我说完以后您重复一遍，好吗？“大家齐心协力拉紧绳”,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.25,条目 2.25 得分,number,,mmse,score_25,请您念一念这句话，并按这句话的意思去做。,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.26,条目 2.26 得分,number,,mmse,score_26,右手拿纸,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.27,条目 2.27 得分,number,,mmse,score_27,双手对折,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.28,条目 2.28 得分,number,,mmse,score_28,放到左腿上,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.29,条目 2.29 得分,number,,mmse,score_29,（指着纸上空白处）请您写一个完整的句子，要表达一定意义,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,2.30,条目 2.30 得分,number,,mmse,score_30,（出示临摹图）请您照着这个样子把它画下来,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MMSE,S01,人工录入总分,number,,mmse,total,总分,number,,,0,30,0,derived,按公共类型校验,已配置,,否
+MOCAB,1,执行功能‑连线,number,,mocab,executive_score,连线,number,,,0,1,0,response,按公共类型校验,已配置,,否
+MOCAB,3-2,词语流畅性得分,number,,mocab,fluency_score,流畅性得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MOCAB,4-1,定向‑时间点,number,,mocab,orientation_correct,定向答对的项目,choices,"[[""time"",""时间（±2 小时）"",null],[""weekday"",""星期几"",null],[""month"",""月份"",null],[""year"",""年份"",null],[""place"",""地点"",null],[""city"",""城市"",null]]",,,,,response,time,已配置,,否
+MOCAB,4-2,定向‑年份,number,,mocab,orientation_correct,定向答对的项目,choices,"[[""time"",""时间（±2 小时）"",null],[""weekday"",""星期几"",null],[""month"",""月份"",null],[""year"",""年份"",null],[""place"",""地点"",null],[""city"",""城市"",null]]",,,,,response,year,已配置,,否
+MOCAB,4-3,定向‑月份,number,,mocab,orientation_correct,定向答对的项目,choices,"[[""time"",""时间（±2 小时）"",null],[""weekday"",""星期几"",null],[""month"",""月份"",null],[""year"",""年份"",null],[""place"",""地点"",null],[""city"",""城市"",null]]",,,,,response,month,已配置,,否
+MOCAB,4-4,定向‑星期,number,,mocab,orientation_correct,定向答对的项目,choices,"[[""time"",""时间（±2 小时）"",null],[""weekday"",""星期几"",null],[""month"",""月份"",null],[""year"",""年份"",null],[""place"",""地点"",null],[""city"",""城市"",null]]",,,,,response,weekday,已配置,,否
+MOCAB,4-5,定向‑地点名称,number,,mocab,orientation_correct,定向答对的项目,choices,"[[""time"",""时间（±2 小时）"",null],[""weekday"",""星期几"",null],[""month"",""月份"",null],[""year"",""年份"",null],[""place"",""地点"",null],[""city"",""城市"",null]]",,,,,response,place,已配置,,否
+MOCAB,4-6,定向‑城市,number,,mocab,orientation_correct,定向答对的项目,choices,"[[""time"",""时间（±2 小时）"",null],[""weekday"",""星期几"",null],[""month"",""月份"",null],[""year"",""年份"",null],[""place"",""地点"",null],[""city"",""城市"",null]]",,,,,response,city,已配置,,否
+MOCAB,5,计算（三种付款方式）,number,,mocab,calculation_score,计算得分,number,,,0,3,0,derived,按公共类型校验,已配置,,否
+MOCAB,6-1,抽象‑火车轮船,number,,mocab,abstraction_correct,抽象答对的组别,choices,"[[""transport"",""火车和轮船"",null],[""instruments"",""锣鼓和笛子"",null],[""direction"",""北方和南方"",null]]",,,,,response,transport,已配置,,否
+MOCAB,6-2,抽象‑锣鼓笛子,number,,mocab,abstraction_correct,抽象答对的组别,choices,"[[""transport"",""火车和轮船"",null],[""instruments"",""锣鼓和笛子"",null],[""direction"",""北方和南方"",null]]",,,,,response,instruments,已配置,,否
+MOCAB,6-3,抽象‑南方北方,number,,mocab,abstraction_correct,抽象答对的组别,choices,"[[""transport"",""火车和轮船"",null],[""instruments"",""锣鼓和笛子"",null],[""direction"",""北方和南方"",null]]",,,,,response,direction,已配置,,否
+MOCAB,7-1,延迟回忆自由回忆得分,number,,mocab,delayed_score,延迟回忆得分,number,,,0,5,0,derived,按公共类型校验,已配置,,否
+MOCAB,8-2,视知觉得分,number,,mocab,visual_score,视知觉得分,number,,,0,3,0,derived,按公共类型校验,已配置,,否
+MOCAB,9-1,命名‑斑马,number,,mocab,naming_correct,命名正确的动物,choices,"[[""zebra"",""斑马"",null],[""peacock"",""孔雀"",null],[""tiger"",""老虎"",null],[""butterfly"",""蝴蝶"",null]]",,,,,response,zebra,已配置,,否
+MOCAB,9-2,命名‑孔雀,number,,mocab,naming_correct,命名正确的动物,choices,"[[""zebra"",""斑马"",null],[""peacock"",""孔雀"",null],[""tiger"",""老虎"",null],[""butterfly"",""蝴蝶"",null]]",,,,,response,peacock,已配置,,否
+MOCAB,9-3,命名‑老虎,number,,mocab,naming_correct,命名正确的动物,choices,"[[""zebra"",""斑马"",null],[""peacock"",""孔雀"",null],[""tiger"",""老虎"",null],[""butterfly"",""蝴蝶"",null]]",,,,,response,tiger,已配置,,否
+MOCAB,9-4,命名‑蝴蝶,number,,mocab,naming_correct,命名正确的动物,choices,"[[""zebra"",""斑马"",null],[""peacock"",""孔雀"",null],[""tiger"",""老虎"",null],[""butterfly"",""蝴蝶"",null]]",,,,,response,butterfly,已配置,,否
+MOCAB,10-1,注意‑白底圆形数字朗读,number,,mocab,attention_white_score,白底注意得分,number,,,0,1,0,derived,按公共类型校验,已配置,,否
+MOCAB,10-2,注意‑黑底图形数字朗读,number,,mocab,attention_black_score,黑底注意得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MOCAB,T01,测试开始时间,time,,mocab,timing.started_at,施测时间 / 开始时间,time,,,,,,response,补秒,已配置,,否
+MOCAB,T02,测试结束时间,time,,mocab,timing.ended_at,施测时间 / 结束时间,time,,,,,,response,补秒,已配置,,否
+MOCAB,S01,MoCA‑B总分,number,,mocab,total_score,MoCA-B 总分（满分 30 分）,number,,,0,30,0,derived,按公共类型校验,已配置,,否
+NPI,1.present,症状 1 有无,number,,npi,symptoms[q1].present,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,1.frequency,症状 1 频率,number,,npi,symptoms[q1].frequency,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,1.severity,症状 1 严重度,number,,npi,symptoms[q1].severity,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,1.product,症状 1 人工录入频率乘严重度,number,,npi,symptoms[q1].product,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,1.distress,症状 1 照料苦恼,number,,npi,symptoms[q1].distress,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,2.present,症状 2 有无,number,,npi,symptoms[q2].present,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,2.frequency,症状 2 频率,number,,npi,symptoms[q2].frequency,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,2.severity,症状 2 严重度,number,,npi,symptoms[q2].severity,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,2.product,症状 2 人工录入频率乘严重度,number,,npi,symptoms[q2].product,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,2.distress,症状 2 照料苦恼,number,,npi,symptoms[q2].distress,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,3.present,症状 3 有无,number,,npi,symptoms[q3].present,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,3.frequency,症状 3 频率,number,,npi,symptoms[q3].frequency,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,3.severity,症状 3 严重度,number,,npi,symptoms[q3].severity,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,3.product,症状 3 人工录入频率乘严重度,number,,npi,symptoms[q3].product,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,3.distress,症状 3 照料苦恼,number,,npi,symptoms[q3].distress,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,4.present,症状 4 有无,number,,npi,symptoms[q4].present,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,4.frequency,症状 4 频率,number,,npi,symptoms[q4].frequency,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,4.severity,症状 4 严重度,number,,npi,symptoms[q4].severity,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,4.product,症状 4 人工录入频率乘严重度,number,,npi,symptoms[q4].product,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,4.distress,症状 4 照料苦恼,number,,npi,symptoms[q4].distress,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,5.present,症状 5 有无,number,,npi,symptoms[q5].present,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,5.frequency,症状 5 频率,number,,npi,symptoms[q5].frequency,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,5.severity,症状 5 严重度,number,,npi,symptoms[q5].severity,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,5.product,症状 5 人工录入频率乘严重度,number,,npi,symptoms[q5].product,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,5.distress,症状 5 照料苦恼,number,,npi,symptoms[q5].distress,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,6.present,症状 6 有无,number,,npi,symptoms[q6].present,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,6.frequency,症状 6 频率,number,,npi,symptoms[q6].frequency,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,6.severity,症状 6 严重度,number,,npi,symptoms[q6].severity,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,6.product,症状 6 人工录入频率乘严重度,number,,npi,symptoms[q6].product,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,6.distress,症状 6 照料苦恼,number,,npi,symptoms[q6].distress,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,7.present,症状 7 有无,number,,npi,symptoms[q7].present,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,7.frequency,症状 7 频率,number,,npi,symptoms[q7].frequency,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,7.severity,症状 7 严重度,number,,npi,symptoms[q7].severity,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,7.product,症状 7 人工录入频率乘严重度,number,,npi,symptoms[q7].product,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,7.distress,症状 7 照料苦恼,number,,npi,symptoms[q7].distress,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,8.present,症状 8 有无,number,,npi,symptoms[q8].present,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,8.frequency,症状 8 频率,number,,npi,symptoms[q8].frequency,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,8.severity,症状 8 严重度,number,,npi,symptoms[q8].severity,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,8.product,症状 8 人工录入频率乘严重度,number,,npi,symptoms[q8].product,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,8.distress,症状 8 照料苦恼,number,,npi,symptoms[q8].distress,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,9.present,症状 9 有无,number,,npi,symptoms[q9].present,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,9.frequency,症状 9 频率,number,,npi,symptoms[q9].frequency,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,9.severity,症状 9 严重度,number,,npi,symptoms[q9].severity,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,9.product,症状 9 人工录入频率乘严重度,number,,npi,symptoms[q9].product,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,9.distress,症状 9 照料苦恼,number,,npi,symptoms[q9].distress,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,10.present,症状 10 有无,number,,npi,symptoms[q10].present,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,10.frequency,症状 10 频率,number,,npi,symptoms[q10].frequency,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,10.severity,症状 10 严重度,number,,npi,symptoms[q10].severity,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,10.product,症状 10 人工录入频率乘严重度,number,,npi,symptoms[q10].product,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,10.distress,症状 10 照料苦恼,number,,npi,symptoms[q10].distress,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,11.present,症状 11 有无,number,,npi,symptoms[q11].present,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,11.frequency,症状 11 频率,number,,npi,symptoms[q11].frequency,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,11.severity,症状 11 严重度,number,,npi,symptoms[q11].severity,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,11.product,症状 11 人工录入频率乘严重度,number,,npi,symptoms[q11].product,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,11.distress,症状 11 照料苦恼,number,,npi,symptoms[q11].distress,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+NPI,12.present,症状 12 有无,number,,npi,symptoms[q12].present,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 有无,choice,"[[""1"",""有"",null],[""0"",""无"",null]]",,,,,response,按公共类型校验,已配置,,否
+NPI,12.frequency,症状 12 频率,number,,npi,symptoms[q12].frequency,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 发生频率,number,,,1,4,0,response,按公共类型校验,已配置,,否
+NPI,12.severity,症状 12 严重度,number,,npi,symptoms[q12].severity,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 严重度,number,,,1,3,0,response,按公共类型校验,已配置,,否
+NPI,12.product,症状 12 人工录入频率乘严重度,number,,npi,symptoms[q12].product,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 发生频率×严重度,number,,,1,12,0,derived,按公共类型校验,已配置,,否
+NPI,12.distress,症状 12 照料苦恼,number,,npi,symptoms[q12].distress,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 痛苦度,number,,,0,5,0,response,按公共类型校验,已配置,,否
+PSQI,1,上床时间,time,,psqi,q1,过去 1 个月，你晚上通常几点上床睡觉？,time,,,,,,response,补秒,已配置,,否
+PSQI,2,入睡耗时（分钟）,number,,psqi,q2,近 1 个月，从上床到睡着通常需要几分钟？,number,,分钟,0,1440,0,response,按公共类型校验,已配置,,否
+PSQI,3,起床时间,time,,psqi,q3,过去 1 个月，你早上通常几点起床？,time,,,,,,response,补秒,已配置,,否
+PSQI,4,实际睡眠时长（小时）,number,,psqi,q4,近 1 个月，每晚通常实际睡了几小时？不包括躺在床上没睡着的时间。,duration,,秒,,86400,,response,小时乘3600，非整秒保留本地,已配置,,否
+PSQI,FACTOR_A,睡眠质量,number,,psqi,sleep_quality_score,睡眠质量得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,FACTOR_B,入睡时间,number,,psqi,sleep_latency_score,入睡时间得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,FACTOR_C,睡眠时间,number,,psqi,sleep_duration_score,睡眠时间得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,FACTOR_D,睡眠效率,number,,psqi,sleep_efficiency_score,睡眠效率得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,FACTOR_E,睡眠障碍,number,,psqi,sleep_disturbances_score,睡眠障碍得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,FACTOR_F,催眠药物,number,,psqi,sleeping_medication_score,催眠药物得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,FACTOR_G,日间功能障碍,number,,psqi,daytime_dysfunction_score,日间功能障碍得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
+PSQI,S01,人工录入总分,number,,psqi,total_score,总分,number,,,0,21,0,rating,按公共类型校验,已配置,,否
+RBDSQ,1,条目 1 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,2,条目 2 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,3,条目 3 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,4,条目 4 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,5,条目 5 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,6.1,条目 6.1 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,6.2,条目 6.2 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,6.3,条目 6.3 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,6.4,条目 6.4 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,7,条目 7 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,8,条目 8 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,9,条目 9 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,10,条目 10 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,S01,人工录入总分,number,,rbdsq,total_score,总分（0–13 分）,number,,,0,13,0,rating,按公共类型校验,已配置,,否
+SCD,P01,患者姓名,text,中文,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P02,身份证号码,text,18位身份证,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P03,地址,text,住址文字描述,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P04,研究者姓名,text,中文,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P05,开始日期,date,YYYY‑MM‑DD,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P06,诊断(表头备注),text,文字描述,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P07,研究单位,text,机构名称,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,A1,性别,choice,1=男，2=女,baseline_profile,a1,性别,choice,"[[""1"",""男"",null],[""2"",""女"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A2,年龄,number,单位：岁,baseline_profile,a2,年龄,number,,岁,0,,0,response,按公共类型校验,已配置,,否
+SCD,A3,出生日期,date,YYYY‑MM‑DD,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,A4,身高,number,单位：cm,baseline_profile,a4,身高,number,,cm,0,,,response,按公共类型校验,已配置,,否
+SCD,A5,体重,number,单位：kg,baseline_profile,a5,体重,number,,kg,0,,,response,按公共类型校验,已配置,,否
+SCD,A6,受教育程度(含职业教育函授),number,单位：年,baseline_profile,a6,受教育程度（包括职业教育及函授等）,number,,年,0,,,response,按公共类型校验,已配置,,否
+SCD,A7,职业,choice,1.干部，2.工人，3.农民，4.个体商业人员，5.其他,baseline_profile,a7,职业,choice,"[[""1"",""干部"",null],[""2"",""工人"",null],[""3"",""农民"",null],[""4"",""个体商业人员"",null],[""5"",""其他（请填写）"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A7.1,工作性质,choice,1.脑力劳动者，2.体力劳动者，3.脑力+体力，4.其他,baseline_profile,a7_1,工作性质,choice,"[[""1"",""脑力劳动者"",null],[""2"",""体力劳动者"",null],[""3"",""脑力+体力"",null],[""4"",""其他"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A8,婚姻状况,choice,1.已婚(配偶健在)，2.未婚，3.离异，4.丧偶，5.再婚,baseline_profile,a8,婚姻状况,choice,"[[""1"",""已婚（配偶健在）"",null],[""2"",""未婚"",null],[""3"",""离异"",null],[""4"",""丧偶"",null],[""5"",""再婚"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A9.1,近一年和谁住在一起,choice,①一个人住，②和家人一起住,baseline_profile,a9_1,近一年来您和谁住在一起,choice,"[[""1"",""一个人住"",null],[""2"",""和家人一起住"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A9.2,共同居住人员,multiChoice,①配偶，②子女，③孙子女，④父母，⑤其他，⑥NA,baseline_profile,a9_2,和您一起居住的有以下哪些人,choices,"[[""1"",""配偶"",null],[""2"",""子女"",null],[""3"",""孙子女"",null],[""4"",""父母"",null],[""5"",""其他"",null],[""6"",""不适用（NA）"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A9.3,有无健在兄弟姐妹,choice,①无，②有,baseline_profile,a9_3,您有健在的兄弟姐妹吗,choice,"[[""1"",""无"",null],[""2"",""有"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A9.4,关系密切可获得帮助的朋友数量,choice,①一个也没有，②1‑2个，③3‑5个，④6个及以上,baseline_profile,a9_4,您有多少关系密切，可以得到支持和帮助的朋友？,choice,"[[""1"",""一个也没有"",null],[""2"",""1-2 个"",null],[""3"",""3-5 个"",null],[""4"",""6 个或 6 个以上"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A9.5,与邻居关系,choice,①互不关心点头之交，②遇困难稍微关心，③部分邻居关心，④大多数邻居关心,baseline_profile,a9_5,您与邻居,choice,"[[""1"",""相互之间从不关心，只是点头之交"",null],[""2"",""遇到困难可能稍微关心"",null],[""3"",""有些邻居很关心您"",null],[""4"",""大多数邻居都很关心"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,A10,病例来源,choice,1.社区，2.医院,baseline_profile,a10,病例来源,choice,"[[""1"",""社区"",null],[""2"",""医院"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,PHONE1,手机号码1,text,手机号,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,PHONE2,手机号码2,text,手机号,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,WX,微信号,text,账号文本,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,B1,是否有脑血管病史,choice,1=是，2=否,baseline_profile,b1,是否有脑血管病史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B1.1,脑血管病患病年限,number,单位：年,baseline_profile,b1_1,病程,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B1.2,脑血管病类型,choice,1.多发脑梗死，2.关键部位梗死，3.腔隙性脑梗死白质变性，4.脑出血，5.其他,baseline_profile,b1_2,属于哪种类型,choice,"[[""1"",""多发脑梗死"",null],[""2"",""关键部位梗死"",null],[""3"",""腔隙性脑梗死、白质变性"",null],[""4"",""脑出血"",null],[""5"",""其他"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B1.3,脑血管病是否规律服药,choice,1=是，2=否,baseline_profile,b1_3,脑血管病是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B1.4,脑血管病病情是否稳定,choice,1=是，2=否,baseline_profile,b1_4,脑血管病病情是否稳定,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B1.5,脑血管病是否导致急性认知障碍,choice,1=是，2=否,baseline_profile,b1_5,脑血管病是否导致急性认知障碍,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B2,是否高血压病史,choice,1=是，2=否,baseline_profile,b2,是否有高血压病史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B2.1,高血压患病年限,number,单位：年,baseline_profile,b2_1,患高血压,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B2.2,最高血压 / 收缩压 mmHg,text,收缩压/舒张压 mmHg,baseline_profile,b2_2.systolic,最高血压 / 收缩压,number,,mmHg,0,,0,response,systolic,已配置,,否
+SCD,B2.2,最高血压 / 舒张压 mmHg,text,收缩压/舒张压 mmHg,baseline_profile,b2_2.diastolic,最高血压 / 舒张压,number,,mmHg,0,,0,response,diastolic,已配置,,否
+SCD,B2.3,高血压是否规律服药,choice,1=是，2=否,baseline_profile,b2_3,高血压是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B2.4,平素血压水平 / 收缩压 mmHg,text,收缩压/舒张压 mmHg,baseline_profile,b2_4.systolic,平素血压水平 / 收缩压,number,,mmHg,0,,0,response,systolic,已配置,,否
+SCD,B2.4,平素血压水平 / 舒张压 mmHg,text,收缩压/舒张压 mmHg,baseline_profile,b2_4.diastolic,平素血压水平 / 舒张压,number,,mmHg,0,,0,response,diastolic,已配置,,否
+SCD,B2.5,血压是否稳定,choice,1=是，2=否,baseline_profile,b2_5,血压是否稳定,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B3,是否糖尿病病史,choice,1=是，2=否,baseline_profile,b3,是否有糖尿病病史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B3.1,糖尿病患病年限,number,单位：年,baseline_profile,b3_1,患糖尿病,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B3.2,糖尿病是否规律服药,choice,1=是，2=否,baseline_profile,b3_2,糖尿病是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B3.3,血糖是否稳定,choice,1=是，2=否,baseline_profile,b3_3,血糖是否稳定,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B4,是否冠心病病史,choice,1=是，2=否,baseline_profile,b4,是否有冠心病病史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B4.1,冠心病患病年限,number,单位：年,baseline_profile,b4_1,患冠心病,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B4.2,冠心病是否规律服药,choice,1=是，2=否,baseline_profile,b4_2,冠心病是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B4.3,冠心病病情是否稳定,choice,1=是，2=否,baseline_profile,b4_3,冠心病病情是否稳定,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B4.4,是否心功能不全,choice,1=是，2=否,baseline_profile,b4_4,是否有心功能不全,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B5,是否高脂血症史,choice,1=是，2=否,baseline_profile,b5,是否有高脂血症史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B5.1,高脂血症患病年限,number,单位：年,baseline_profile,b5_1,患高脂血症,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B5.2,高脂血症是否规律服药,choice,1=是，2=否,baseline_profile,b5_2,高脂血症是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B5.3,高脂血症病情是否稳定,choice,1=是，2=否,baseline_profile,b5_3,高脂血症病情是否稳定,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B6,是否贫血病史,choice,1=是，2=否,baseline_profile,b6,是否有贫血病史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B6.1,贫血患病年限,number,单位：年,baseline_profile,b6_1,患贫血,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B6.2,贫血是否规律服药,choice,1=是，2=否,baseline_profile,b6_2,贫血是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B6.3,贫血病情是否稳定,choice,1=是，2=否,baseline_profile,b6_3,贫血病情是否稳定,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B7,是否CO中毒史,choice,1=是，2=否,baseline_profile,b7,是否有CO中毒史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B7.1,CO中毒距今年限,number,单位：年,baseline_profile,b7_1,突发 CO 中毒（年）,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B7.2,CO中毒是否致急性认知障碍,choice,1=是，2=否,baseline_profile,b7_2,CO中毒是否导致急性认知障碍,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B7.3,CO中毒是否加重原有认知障碍,choice,1=是，2=否,baseline_profile,b7_3,CO中毒是否导致原有认知障碍加重,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B8,是否手术全身麻醉史,choice,1=是，2=否,baseline_profile,b8,是否有手术全身麻醉史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B8.1,全麻距今年限,number,单位：年,baseline_profile,b8_1,曾经有一次手术全麻（年）,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B8.2,全麻是否致急性认知障碍,choice,1=是，2=否,baseline_profile,b8_2,手术全身麻醉是否导致急性认知障碍,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B8.3,全麻是否加重原有认知障碍,choice,1=是，2=否,baseline_profile,b8_3,麻醉是否导致原有认知障碍加重,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B9,是否甲状腺功能异常史,choice,1=是，2=否,baseline_profile,b9,是否有甲状腺功能异常史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B9.1,甲状腺异常确诊年限,number,单位：年,baseline_profile,b9_1,诊断甲状腺功能异常,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B9.2,甲状腺病是否规律服药,choice,1=是，2=否,baseline_profile,b9_2,甲状腺功能异常是否规律服药,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B9.3,该病是否致急性认知障碍,choice,1=是，2=否,baseline_profile,b9_3,该病是否导致急性认知功能障碍,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B9.4,该病是否加重原有认知障碍,choice,1=是，2=否,baseline_profile,b9_4,该病是否导致原有认知障碍加重,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B10,是否脑外伤史,choice,1=是，2=否,baseline_profile,b10,是否有脑外伤史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B10.1,脑外伤距今年限,number,单位：年,baseline_profile,b10_1,患脑外伤（年）,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,B10.2,脑外伤是否致急性认知障碍,choice,1=是，2=否,baseline_profile,b10_2,脑外伤是否导致急性认知障碍,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B10.3,脑外伤是否加重原有认知障碍,choice,1=是，2=否,baseline_profile,b10_3,它是否导致原有认知障碍加重,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B11,是否痴呆家族史,choice,1=是，2=否,baseline_profile,b11,是否有痴呆家族史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B11.1,一级亲属患病人数,number,单位：人,baseline_profile,b11_1,一级亲属，几人患病,number,,人,0,,0,response,按公共类型校验,已配置,,否
+SCD,B11.2,二级亲属患病人数,number,单位：人,baseline_profile,b11_2,二级亲属，几人患病,number,,人,0,,0,response,按公共类型校验,已配置,,否
+SCD,B12,有无MRI禁忌(支架/假牙),choice,1=无，2=有,baseline_profile,b12,有无支架/假牙等不能做MRI的情况,choice,"[[""1"",""无"",null],[""2"",""有"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,B13,其他既往史补充,text,文字描述,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,C1,是否吸烟史,choice,1=是，2=否,baseline_profile,c1,是否有吸烟史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C1.1,吸烟年限,number,单位：年,baseline_profile,c1_1,吸烟年数,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,C1.2,每日吸烟支数,number,单位：支/天,baseline_profile,c1_2,每日吸烟支数,number,,支/d,0,,0,response,按公共类型校验,已配置,,否
+SCD,C1.3,是否戒烟,choice,1=是，2=否,baseline_profile,c1_3,是否已经戒烟,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C1.4,戒烟年限,number,单位：年,baseline_profile,c1_4,戒烟,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,C2,是否饮酒史,choice,1=是，2=否,baseline_profile,c2,是否有饮酒史,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C2.1,每日饮酒量 / 红酒 两/日,text,红酒两、白酒两、啤酒瓶,baseline_profile,c2_1_wine,每日饮酒量：红酒,number,,两/日,0,,,response,wine,已配置,,否
+SCD,C2.1,每日饮酒量 / 白酒 两/日,text,红酒两、白酒两、啤酒瓶,baseline_profile,c2_1_spirit,每日饮酒量：白酒,number,,两/日,0,,,response,spirit,已配置,,否
+SCD,C2.1,每日饮酒量 / 啤酒 瓶/日,text,红酒两、白酒两、啤酒瓶,baseline_profile,c2_1_beer,每日饮酒量：啤酒,number,,瓶/日,0,,,response,beer,已配置,,否
+SCD,C2.2,饮酒年限,number,单位：年,baseline_profile,c2_2,饮酒,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,C2.3,是否戒酒,choice,1=是，2=否,baseline_profile,c2_3,是否已经戒酒,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C2.3.1,戒酒年限,number,单位：年,baseline_profile,c2_3_1,戒酒,number,,年,0,,0,response,按公共类型校验,已配置,,否
+SCD,C3.1,饮食偏向,choice,1.素食，2.肉食，3.普通饮食,baseline_profile,c3_1,平时的饮食偏向下列哪一种,choice,"[[""1"",""素食"",null],[""2"",""肉食"",null],[""3"",""普通饮食"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.2,平时是否饮酒,choice,1=是，2=否,baseline_profile,c3_2,平时是否饮酒,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.2.1,饮酒频率,choice,1每天，2每周多次，3每周一次，4很少，5从不,baseline_profile,c3_2_freq,平时饮酒频率,choice,"[[""1"",""每天"",null],[""2"",""每周多次"",null],[""3"",""每周一次"",null],[""4"",""很少"",null],[""5"",""从不"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.3,平时是否喝茶,choice,1=是，2=否,baseline_profile,c3_3,平时是否喝茶,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.3.1,喝茶频率,choice,1每天，2每周多次，3每周一次，4很少，5从不,baseline_profile,c3_3_freq,平时喝茶频率,choice,"[[""1"",""每天"",null],[""2"",""每周多次"",null],[""3"",""每周一次"",null],[""4"",""很少"",null],[""5"",""从不"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.4,平时是否喝咖啡,choice,1=是，2=否,baseline_profile,c3_4,平时是否喝咖啡,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.4.1,喝咖啡频率,choice,1每天，2每周多次，3每周一次，4很少，5从不,baseline_profile,c3_4_freq,平时喝咖啡频率,choice,"[[""1"",""每天"",null],[""2"",""每周多次"",null],[""3"",""每周一次"",null],[""4"",""很少"",null],[""5"",""从不"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.5,平时是否吃鱼,choice,1=是，2=否,baseline_profile,c3_5,平时是否吃鱼,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,C3.5.1,吃鱼频率,choice,1每天，2每周多次，3每周一次，4很少，5从不,baseline_profile,c3_5_freq,平时吃鱼频率,choice,"[[""1"",""每天"",null],[""2"",""每周多次"",null],[""3"",""每周一次"",null],[""4"",""很少"",null],[""5"",""从不"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D01,[SCD‑Q9]你认为自己有记忆问题吗,choice,1=是，2=否,scd_q9,q1,你认为自己有记忆问题吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D02,[SCD‑Q9]回忆3‑5天前对话有困难吗,choice,1=是，2=否,scd_q9,q2,你回忆 3-5 天前的对话有困难吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D03,[SCD‑Q9]近两年觉得自己存在记忆问题吗,choice,1=是，2=否,scd_q9,q3,你觉得自己近两年有记忆问题吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D04,[SCD‑Q9]忘记重要日期发生频率,choice,1经常，2偶尔，3从未,scd_q9,q4,下列问题经常发生吗：忘记对个人来说重要的日期（如生日等）,choice,"[[""1"",""经常"",null],[""2"",""偶尔"",null],[""3"",""从未"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D05,[SCD‑Q9]忘记常用号码发生频率,choice,1经常，2偶尔，3从未,scd_q9,q5,下列问题经常发生吗：忘记常用号码,choice,"[[""1"",""经常"",null],[""2"",""偶尔"",null],[""3"",""从未"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D06,[SCD‑Q9]容易忘记要做要说的事情吗,choice,1=是，2=否,scd_q9,q6,总的来说，你是否认为自己对要做的事或要说的话容易忘记？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D07,[SCD‑Q9]到商店忘记想买物品频率,choice,1经常，2偶尔，3从未,scd_q9,q7,下列问题经常发生吗：到了商店忘记要买什么,choice,"[[""1"",""经常"",null],[""2"",""偶尔"",null],[""3"",""从未"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D08,[SCD‑Q9]记忆力比5年前差吗,choice,1=是，2=否,scd_q9,q8,你认为自己的记忆力比 5 年前要差吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D09,[SCD‑Q9]越来越记不住东西放哪吗,choice,1=是，2=否,scd_q9,q9,你认为自己越来越记不住东西放哪儿了吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCD,D_SCORE,SCD‑Q9总分,number,0‑9分,scd_q9,total,总分（0–9 分）,number,,,0,9,1,derived,按公共类型校验,已配置,,否
+SCD,F9.1,HAMD忧郁情绪,number,0‑4分,hamd17,score_01,忧郁情绪,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.2,HAMD有罪感,number,0‑4分,hamd17,score_02,有罪感,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.3,HAMD自杀,number,0‑4分,hamd17,score_03,自杀,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.4,HAMD入睡困难,number,0‑2分,hamd17,score_04,入睡困难,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.5,HAMD睡眠不深,number,0‑2分,hamd17,score_05,睡眠不深,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.6,HAMD早醒,number,0‑2分,hamd17,score_06,早醒,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.7,HAMD工作和兴趣,number,0‑4分,hamd17,score_07,工作和兴趣,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.8,HAMD阻滞(缓慢),number,0‑4分,hamd17,score_08,阻滞（缓慢）,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.9,HAMD激越,number,0‑4分,hamd17,score_09,激越,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.10,HAMD精神性焦虑,number,0‑4分,hamd17,score_10,精神性焦虑,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.11,HAMD躯体性焦虑,number,0‑4分,hamd17,score_11,躯体性焦虑,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.12,HAMD胃肠道症状,number,0‑2分,hamd17,score_12,胃肠道症状,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.13,HAMD全身症状,number,0‑2分,hamd17,score_13,全身症状,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.14,HAMD性症状,number,0‑2分,hamd17,score_14,性症状,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.15,HAMD疑病,number,0‑4分,hamd17,score_15,疑病,number,,,0,4,0,rating,按公共类型校验,已配置,,否
+SCD,F9.16,HAMD体重减轻,number,0‑2分,hamd17,score_16,体重减轻,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9.17,HAMD自知力,number,0‑2分,hamd17,score_17,自知力,number,,,0,2,0,rating,按公共类型校验,已配置,,否
+SCD,F9_SCORE,HAMD抑郁量表总分,number,0‑52分,hamd17,total,总分,number,,,0,52,0,derived,按公共类型校验,已配置,,否
+SCD,J01,最终诊断分类,choice,1.SCD，2.aMCI，3.AD，4.NC，5.svMCI，6.FTD，7.Depression，8.FAD，9.DLB,exam_diagnosis,j,诊断,choice,"[[""1"",""SCD"",null],[""2"",""aMCI"",null],[""3"",""AD"",null],[""4"",""NC"",null],[""5"",""svMCI"",null],[""6"",""FTD"",null],[""7"",""Depression"",null],[""8"",""FAD"",null],[""9"",""DLB"",null]]",,,,,diagnosis,按公共类型校验,已配置,,否
+SCD,K01,预计随访时间,date,YYYY‑MM‑DD,exam_diagnosis,k_date,预计随访时间,date,,,,,,follow_up,按公共类型校验,已配置,,否
+SCD,SIGN,做量表者签字,text,姓名,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCDQ9,D01,[SCD‑Q9]你认为自己有记忆问题吗,choice,1=是，2=否,scd_q9,q1,你认为自己有记忆问题吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D02,[SCD‑Q9]回忆3‑5天前对话有困难吗,choice,1=是，2=否,scd_q9,q2,你回忆 3-5 天前的对话有困难吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D03,[SCD‑Q9]近两年觉得自己存在记忆问题吗,choice,1=是，2=否,scd_q9,q3,你觉得自己近两年有记忆问题吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D04,[SCD‑Q9]忘记重要日期发生频率,choice,1经常，2偶尔，3从未,scd_q9,q4,下列问题经常发生吗：忘记对个人来说重要的日期（如生日等）,choice,"[[""1"",""经常"",null],[""2"",""偶尔"",null],[""3"",""从未"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D05,[SCD‑Q9]忘记常用号码发生频率,choice,1经常，2偶尔，3从未,scd_q9,q5,下列问题经常发生吗：忘记常用号码,choice,"[[""1"",""经常"",null],[""2"",""偶尔"",null],[""3"",""从未"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D06,[SCD‑Q9]容易忘记要做要说的事情吗,choice,1=是，2=否,scd_q9,q6,总的来说，你是否认为自己对要做的事或要说的话容易忘记？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D07,[SCD‑Q9]到商店忘记想买物品频率,choice,1经常，2偶尔，3从未,scd_q9,q7,下列问题经常发生吗：到了商店忘记要买什么,choice,"[[""1"",""经常"",null],[""2"",""偶尔"",null],[""3"",""从未"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D08,[SCD‑Q9]记忆力比5年前差吗,choice,1=是，2=否,scd_q9,q8,你认为自己的记忆力比 5 年前要差吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D09,[SCD‑Q9]越来越记不住东西放哪吗,choice,1=是，2=否,scd_q9,q9,你认为自己越来越记不住东西放哪儿了吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+SCDQ9,D_SCORE,SCD‑Q9总分,number,0‑9分,scd_q9,total,总分（0–9 分）,number,,,0,9,1,derived,按公共类型校验,已配置,,否
+STT,A_SECONDS,STT-A 耗时（秒）,number,,stt,a_test_elapsed,A 正式耗时,duration,,秒,,,,response,按公共类型校验,已配置,,否
+STT,B_SECONDS,STT-B 耗时（秒）,number,,stt,b_test_elapsed,B 正式耗时,duration,,秒,,,,response,按公共类型校验,已配置,,否
+VFT,COUNT,一分钟正确动物名词数量,number,,vft,correct_count,词语流畅性得分（正确数量）,number,,,0,,0,rating,按公共类型校验,已配置,,否

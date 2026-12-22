@@ -70,6 +70,7 @@ struct AssessmentInput {
     QString scaleVersion;
     QDate assessmentDate;
     QJsonObject answers;       // 固定题号映射到答案；未答为 JSON null。
+    int expectedRevision = -1;
 };
 
 struct Assessment {
@@ -83,6 +84,7 @@ struct Assessment {
     QJsonObject answers;
     QDateTime createdAt;
     QDateTime updatedAt;
+    int revision = 0;
 };
 
 struct PatientFilter {

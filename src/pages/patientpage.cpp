@@ -13,7 +13,8 @@
 #include <QTableWidget>
 #include <QVBoxLayout>
 
-PatientPage::PatientPage(QWidget* parent) : QWidget(parent)
+using namespace AdScale;
+PatientPage::PatientPage(QWidget* parent, IRecordService *service) : QWidget(parent)
 {
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(24, 24, 24, 24);
@@ -56,7 +57,14 @@ PatientPage::PatientPage(QWidget* parent) : QWidget(parent)
 
     hospitalCombo = new QComboBox(this);
     hospitalCombo->addItem(QStringLiteral("请选择医院"), QString());
-    hospitalCombo->addItem(QStringLiteral("演示医院一"), QStringLiteral("H001"));
+    if (service) {
+        auto hospitals=service->listHospitals();
+        if (hospitals.data) for (const auto &h:*hospitals.data) hospitalCombo->addItem(h.name,h.hospitalId);
+    }
+    birthEdit->setMinimumDate(QDate(1800,1,1));
+    birthEdit->setMaximumDate(QDate::currentDate());
+    birthEdit->setSpecialValueText("未知");
+    birthEdit->setDate(birthEdit->minimumDate());
     form->addRow(QStringLiteral("登记医院 *"), hospitalCombo);
 
     layout->addLayout(form);
@@ -69,34 +77,6 @@ PatientPage::PatientPage(QWidget* parent) : QWidget(parent)
     buttons->addStretch();
     layout->addLayout(buttons);
 
-    connect(draftBtn, &QPushButton::clicked, this, [this]() {
-        QMessageBox::information(this, QStringLiteral("暂存"),
-            QStringLiteral("草稿保存将在存储模块完成后接入。"));
-    });
-
-        connect(submitBtn, &QPushButton::clicked, this, [this]() {
-        if (nameEdit->text().trimmed().isEmpty()) {
-            QMessageBox::warning(this, QStringLiteral("填写错误"),
-                QStringLiteral("请填写患者姓名"));
-            nameEdit->setFocus();
-            return;
-        }
-        if (!maleRadio->isChecked() && !femaleRadio->isChecked()) {
-            QMessageBox::warning(this, QStringLiteral("填写错误"),
-                QStringLiteral("请选择性别"));
-            maleRadio->setFocus();
-            return;
-        }
-        if (hospitalCombo->currentIndex() <= 0) {
-            QMessageBox::warning(this, QStringLiteral("填写错误"),
-                QStringLiteral("请选择登记医院"));
-            hospitalCombo->setFocus();
-            return;
-        }
-        QMessageBox::information(this, QStringLiteral("提交成功"),
-            QStringLiteral("姓名：%1，必填项已检查通过").arg(nameEdit->text()));
-    });
-
     auto* table = new QTableWidget(0, 5, this);
     table->setObjectName(QStringLiteral("patientTable"));
     table->setHorizontalHeaderLabels({QStringLiteral("患者编号"), QStringLiteral("姓名"),
@@ -108,5 +88,71 @@ PatientPage::PatientPage(QWidget* parent) : QWidget(parent)
     table->setAccessibleName(QStringLiteral("患者档案列表"));
     layout->addWidget(table, 1);
 
-    layout->addWidget(new QLabel(QStringLiteral("暂无患者记录。"), this));
+    draftBtn->setText("新建 / 清空表单");
+    submitBtn->setText("保存患者");
+    if (!service) { submitBtn->setEnabled(false); return; }
+    auto refresh=[=] {
+        auto patients=service->findPatients({});
+        table->setRowCount(0);
+        if (!patients.data) return;
+        for (const auto &p:*patients.data) {
+            const auto row=table->rowCount();
+            table->insertRow(row);
+            QStringList values={p.localPatientNo,p.name,p.sex==Sex::Male?"男":p.sex==Sex::Female?"女":"未知",
+                p.birthDate.toString(Qt::ISODate),p.hospitalId};
+            for (int i=0;i<values.size();++i) table->setItem(row,i,new QTableWidgetItem(values[i]));
+            table->item(row,0)->setData(Qt::UserRole,p.patientId);
+        }
+    };
+    connect(table,&QTableWidget::cellDoubleClicked,this,[=](int row,int){
+        const auto id=table->item(row,0)->data(Qt::UserRole).toString();
+        auto result=service->getPatient(id);
+        if (!result.data) return;
+        const auto &p=*result.data;
+        nameEdit->setProperty("id",id);
+        nameEdit->setText(p.name);
+        noEdit->setText(p.localPatientNo);
+        for (auto radio:{maleRadio,femaleRadio}) {
+            radio->setAutoExclusive(false);
+            radio->setChecked(false);
+            radio->setAutoExclusive(true);
+        }
+        if(p.sex!=Sex::Unknown) (p.sex==Sex::Male?maleRadio:femaleRadio)->setChecked(true);
+        birthEdit->setDate(p.birthDate.isValid()?p.birthDate:birthEdit->minimumDate());
+        hospitalCombo->setCurrentIndex(hospitalCombo->findData(p.hospitalId));
+        hospitalCombo->setEnabled(false);
+        submitBtn->setText("保存修改");
+    });
+    connect(draftBtn,&QPushButton::clicked,this,[=] {
+        nameEdit->setProperty("id",QVariant());
+        nameEdit->clear();
+        noEdit->clear();
+        for (auto radio:{maleRadio,femaleRadio}) {
+            radio->setAutoExclusive(false);
+            radio->setChecked(false);
+            radio->setAutoExclusive(true);
+        }
+        birthEdit->setDate(birthEdit->minimumDate());
+        hospitalCombo->setEnabled(true);
+        hospitalCombo->setCurrentIndex(0);
+        submitBtn->setText("保存患者");
+    });
+    connect(submitBtn,&QPushButton::clicked,this,[=] {
+        if (!maleRadio->isChecked() && !femaleRadio->isChecked()) {
+            QMessageBox::warning(this,"患者档案","请选择性别");
+            return;
+        }
+        PatientInput input;
+        input.patientId=nameEdit->property("id").toString();
+        input.hospitalId=hospitalCombo->currentData().toString();
+        input.name=nameEdit->text().trimmed();
+        input.localPatientNo=noEdit->text().trimmed();
+        input.sex=maleRadio->isChecked()?Sex::Male:Sex::Female;
+        if (birthEdit->date()!=birthEdit->minimumDate()) input.birthDate=birthEdit->date();
+        auto result=service->savePatient(input);
+        if (!result.ok()) { QMessageBox::warning(this,"保存失败",result.message); return; }
+        refresh();
+        draftBtn->click();
+    });
+    refresh();
 }
