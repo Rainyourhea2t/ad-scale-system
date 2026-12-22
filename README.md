@@ -1,62 +1,79 @@
-# ad-scale-system
+# AD 量表评估系统
 
-26秋软件工程课程项目：老年痴呆症量表输入系统。使用 C++17、Qt 6 Widgets 和 CMake，在 VS Code 中开发。
+2026 年秋季软件工程课程项目。医护人员在线下完成测评后，用本系统录入结果、管理患者档案、查询历史评估并导出数据。图片题使用纸质材料，总分由测评人员填写，系统不自动诊断。
 
-## 当前完成情况
+**当前阶段为三人联合验收。** [集成版 9d3c420](https://github.com/Rainyourhea2t/ad-scale-system/commit/9d3c420) 已合入 `main`。21 套量表都能从填写页选择，SCD 基线筛查和 MoCA-B 已通过窗口流程测试，其余 19 套待逐页人工验收。
 
-本地集成版已接入患者建档、21 套动态表单、SQLite 保存、公共结果转换、导入、查询及导出。SCD、MoCA-B 已通过窗口流程测试。运行步骤、字段边界和待验事项见 [统一数据库接入说明](docs/统一数据库接入说明.md)。
+## 当前进度
 
-## 成员与文件位置
+建档 → 选择医院、患者和量表 → 保存草稿 → 继续填写 → 正式提交 → 查询、统计与导出。
 
-| 成员 | 主要文件 | 工作 |
-|---|---|---|
-| A 田欢欢 | `src/pages/patientpage.*`、`src/pages/assessmentpage.*` | 患者资料与量表填写页面 |
-| B 徐小杰 | `src/storage/` | 实现公共接口中的数据校验、存储、查询、导入 |
-| C 吴虹霖 | `src/mainwindow.*`、`src/pages/searchpage.*`、`src/reports/` | 主窗口、查询统计、导出和整合 |
+| 模块 | 已实现 | 仍需验证或补齐 |
+| --- | --- | --- |
+| 患者与量表 | 新建、修改、回显患者资料。根据共享 JSON 生成表单，支持条件题、多选、缺失原因、草稿和更正 | 特殊组合题、各量表题干及单位、漏填定位 |
+| 本地存储 | SQLite 保存和读取、旧库备份升级、历史圈号兼容、JSON 导入及冲突回滚 | 旧数据边界情况、医院维护与账号权限隔离 |
+| 统一数据库 | 正式提交和导入在同一事务内写入公共表，支持答卷拆分、脱敏编号、修订检查、作废与恢复接口 | 作废恢复页面、跨表重复录入识别、多人并发更正 |
+| 查询与导出 | 按患者、医院、量表、日期和状态筛选，查看详情，导出 Excel、本地 JSON 和脱敏公共结果 | 跨院同号场景、脱敏导出逐字段复核、其他电脑部署验证 |
 
-`src/shared/service_contract.h` 是公共数据与函数声明，三人共同遵守。`docs/数据与调用标准-v1.0.md` 解释详细规则。
+**统计口径**　一次完整 SCD 评估可生成基线资料、SCD-Q9、HAMD-17、诊断与随访四份公共答卷。此时患者人数为 1，实际评估次数为 1，公共答卷数为 4。草稿只保存在本地。
 
-## 在当前C成员电脑运行
+**字段覆盖**　老师发布的 v1.0.0 字典覆盖 26 份公共表单、943 个结果字段。本组 21 套本地定义共 460 个字段，拆分血压和饮酒量后形成 464 行对照。其中 370 行已配置转换，13 行属于隐私或内部管理信息，81 行仍待核对原答、评分含义或单位。详见[字段映射清单](docs/量表字段映射清单.csv)和[SCD 新旧页面对照](docs/SCD界面对照.csv)。
 
-本机项目目录：`D:/project/ad-scale-system`。在VS Code打开此文件夹，后续在这个目录开发。
+## 下一阶段分工
 
-1. 在 VS Code 中打开本项目根文件夹（能看到 `CMakeLists.txt` 的这一层）。
-2. 按 `Ctrl+Shift+B` 配置并编译，或在“运行和调试”中选择“运行量表系统（C++ / Qt）”。
-3. 按 `F5` 调试运行，或按 `Ctrl+F5` 运行。若安装了 `C/C++ Compile Run` 插件，先在扩展页对本项目选择“禁用（工作区）”，并按提示重启扩展；该插件会占用F5并只编译当前文件，不适用于本Qt工程。
+| 负责人 | 优先任务 | 验收方式 |
+| --- | --- | --- |
+| A · 田欢欢 | 以 [entry.cpp](src/pages/entry.cpp) 为主，逐套复核其余 19 套量表的题序、选项、单位和纸质图片题对应关系，完善组合题、条件联动及缺失原因控件 | 每套用虚构患者完成一次填写、暂存、重新打开、提交和详情核对，记录题号与差异 |
+| B · 徐小杰 | 维护[共享量表定义](src/storage/scales)与[存储服务](src/storage)，复核历史 A9 编码、血压和饮酒量分项、精度与条件规则，补充旧库迁移和导入冲突测试 | 对照升级前后记录，验证重复导入、异常回滚、重启回显。与 A 确认页面和存储共用同一套规则 |
+| C · 吴虹霖（组长） | 维护[公共结果转换](src/storage/unified)和[查询统计](src/pages/searchpage.cpp)，组织复核 81 行待确认映射，协调访视编号、跨表去重、作废恢复和跨院权限，负责合并与部署 | 复核脱敏导出与统计数量，补测跨院同号、同日复测及并发更正，在其他电脑运行并复跑官方脚本 |
 
-已为当前电脑准备本地配置：Qt `D:/qt/6.12.0/mingw_64`，MinGW 13.1 `D:/qt/Tools/mingw1310_64`，CMake和Ninja均使用Qt安装目录下的版本。本机路径配置不上传GitHub。
+发现字段差异时，A 提供题号和原表依据，B 更新本地定义及校验，C 核对公共映射并复跑验收。涉及接口变更时同步更新 [service_contract.h](src/shared/service_contract.h)。
 
-## 任务三演示与联调
+## 本地运行
 
-在 VS Code 左侧打开“运行和调试”，选择“任务三演示（含示例数据）”，点绿色运行按钮。也可以按 `Ctrl+Shift+B` 编译后，在项目根目录用 PowerShell 运行以下命令：
+项目使用 C++17、Qt 6 Widgets、CMake、Ninja、SQLite 和 QXlsx。已验证的 Windows 环境为 Qt 6.12.0、MinGW 13.1、SQLite 3.53.4。
+
+1. 在 VS Code 打开包含 `CMakeLists.txt` 的仓库根目录。参照[预设模板](docs/CMakeUserPresets.example.json)创建本机 `CMakeUserPresets.json`，按安装位置修改路径，选择 `local-debug`。详见 [VS Code 配置说明](docs/VSCode配置说明.md)。
+2. 将 Qt、MinGW、CMake 和 Ninja 的可执行文件目录加入当前终端的 PATH。首次配置需联网下载固定版本的 QXlsx。
+3. 在仓库根目录执行以下 PowerShell 命令。这里使用独立的课程演示数据目录，首次运行时添加两家虚构医院。
 
 ```powershell
-$env:PATH = 'D:/qt/6.12.0/mingw_64/bin;D:/qt/Tools/mingw1310_64/bin;' + $env:PATH
-.\build\local-debug\ad-scale-system.exe --demo
+cmake --preset local-debug -DAD_SCALE_BUILD_TESTS=ON
+cmake --build --preset local-debug -j 6
+$env:AD_SCALE_DATA_DIR = Join-Path $PWD 'build/course-demo'
+.\build\local-debug\ad-scale-system.exe --seed-demo
+.\build\local-debug\ad-scale-system.exe
 ```
 
-演示数据共 2 位患者、3 份记录，其中 1 份草稿、2 份已提交。选择“演示医院二”和量表“DEMO-01”后点击“查询”，应显示 1 位患者、1 份已提交记录。导出的 JSON 包包含 2 家医院（登记医院和评估医院）、1 位患者和 1 份评估。
+在“患者管理”保存患者，双击已有档案可修改。进入“量表填写”选择医院和患者，展开量表下拉框后上下滚动即可查看全部 21 项。选择历史草稿可继续填写。
 
-点击“导出 Excel…”，在生成的 .xlsx 中检查“查询明细”只有 1 条已提交记录，“统计汇总”的记录数和已提交数均为 1。CMake 首次配置时会下载固定版本的 QXlsx 到构建目录，之后可复用该目录中的依赖。
+### 两种演示方式
 
-B 的实现交付后，在 `src/main.cpp` 的正常启动路径中创建实际的 `IRecordService` 实例并传给 `MainWindow`，然后用正式录入的数据验证查询、导出和导入。导入入口调用同一个数据服务的 `importData()`，由 B 的实现处理校验与合并。
+- **验证真实存储**　在正常启动的“查询统计”页选择“导入数据…”，打开 [MoCA-B 仿真包](sample-data/mocab-v1/mocab-demo-v1.json)。包含 2 家虚构医院、10 名患者和 20 条记录，其中 15 条已提交、5 条草稿。重复导入会跳过相同对象。详见[仿真数据说明](sample-data/mocab-v1/README.md)。
+- **快速演示查询**　运行 `.\build\local-debug\ad-scale-system.exe --demo`。固定样例含 2 位患者、3 份记录。选择“演示医院二”和“DEMO-01”，应查到 1 位患者、1 份已提交记录。导出的 Excel 明细和统计应与查询结果一致。
 
-## A、B首次配置
+本地 JSON 交换包包含患者档案，Excel 用于业务报表。需要公共结果时使用“导出脱敏结果…”。跨组使用前复核字段授权和脱敏范围。
 
-1. 安装与小组一致的Qt和配套编译器，以及CMake和Ninja；在VS Code安装仓库推荐的扩展。
-2. 参照 `docs/CMakeUserPresets.example.json`，在项目根目录新建 `CMakeUserPresets.json`，填写自己电脑的安装路径。模板路径仅为C成员电脑的示例，不能不经检查直接照用。
-3. 在VS Code的CMake设置里指定自己电脑的CMake位置；运行 `CMake: Select Configure Preset` 选择 `local-debug`，再配置和构建。运行程序时，Qt与对应编译器的 `bin` 目录都应在该进程的PATH中。
+## 测试与验收
 
-具体本地文件用途见 `docs/VSCode配置说明.md`。
+```powershell
+ctest --test-dir build/local-debug --output-on-failure
+```
 
-## 协作规则
+集成版 9 项自动化测试全部通过。窗口测试覆盖建档、SCD 和 MoCA-B 草稿回显与提交，存储及查询测试另行覆盖独立进程重启。官方 SQLite 脚本在独立连接中检查了 Qt 生成的虚构样本，含 1 位患者、21 次评估、24 份公共答卷和 243 条明细，9 类问题均返回零行。字段临床含义和未采集项目仍需人工复核。
 
-从最新 `main` 建立功能分支，提交修改后通过PR合并。当前基础工程位于 `feature/qt-starter` 分支。新增 `.cpp` 文件时，要把它加入根目录的 `CMakeLists.txt`。
+运行官方验收需要 Python 3。先运行上面的构建命令，再在同一个 PowerShell 终端执行：
 
-`build/` 是编译产物，`CMakeUserPresets.json` 和 `.vscode` 内的本机路径配置已忽略。代码在 `src/` 中，运行说明与约定在 `docs/` 中。
+```powershell
+$env:AD_AUDIT_COPY = Join-Path $PWD ("build/audit-" + [guid]::NewGuid() + ".db")
+.\build\local-debug\multi-scale-test.exe
+python tests/verify_unified.py $env:AD_AUDIT_COPY
+```
 
-## 可导入的仿真数据
+[统一数据库接入与验收说明](docs/统一数据库接入说明.md) · [老师发布的原始规范](src/storage/unified/spec/README.md) · [数据导入与合并](docs/数据导入与合并.md)
 
-B 的真实存储服务已接入正常启动路径。课堂演示与跨电脑交换可使用 [MoCA-B 仿真数据包](sample-data/mocab-v1/README.md)：2 家虚构医院、10 名患者、20 条记录（15 条正式提交、5 条草稿）。以正常模式启动，在“查询统计”→“导入数据…”选择 `sample-data/mocab-v1/mocab-demo-v1.json`，导入后数据保存在本地；重复导入跳过相同对象。文件和操作说明随仓库提供，无需修改本机路径。
+## 协作约定
 
-此包与 `--demo` 模式的固定演示数据分开，另附冲突和非法分值案例供验收。完整说明、预期数量及测试命令见上述链接。
+从最新 `main` 创建功能分支，完成测试后通过合并请求（PR）提交，说明改动范围、测试结果和待确认项。新增 C++ 源文件时同步更新 `CMakeLists.txt`。修改映射后运行 `python src/storage/unified/generate.py` 重建规则和对照表，再编译并验收。
+
+仓库只提交源码、共享配置、文档和虚构样例。本机预设、构建产物、业务数据库和真实患者资料留在本地。
