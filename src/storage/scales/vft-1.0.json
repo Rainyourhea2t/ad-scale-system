@@ -1,0 +1,16 @@
+{
+  "scaleCode": "VFT",
+  "scaleVersion": "1.0",
+  "title": "词语流畅性",
+  "source": "原始 SCD PDF 第 16 页 H4；评分规范行 7",
+  "fields": [
+    {
+      "id": "COUNT",
+      "label": "一分钟正确动物名词数量",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true
+    }
+  ]
+}

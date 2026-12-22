@@ -331,6 +331,71 @@ void runTests(const QTemporaryDir& directory)
     qInfo().noquote() << QString::fromUtf8(restarted.readAllStandardError());
     expect(restarted.exitStatus() == QProcess::NormalExit && restarted.exitCode() == 0, "restart verification failed");
 }
+QJsonObject indexedPackage(QJsonObject root)
+{
+    for (const auto& entry : {qMakePair("hospitals", "hospitalId"),
+                              qMakePair("patients", "patientId"),
+                              qMakePair("assessments", "assessmentId")}) {
+        QJsonObject objects;
+        for (const auto& value : root.value(entry.first).toArray()) {
+            const auto object = value.toObject();
+            objects.insert(object.value(entry.second).toString(), object);
+        }
+        root.insert(entry.first, objects);
+    }
+    return root;
+}
+
+void verifySimulationData(const QString& sourceDirectory, const QTemporaryDir& temporary)
+{
+    useDatabase(temporary.filePath("simulation"));
+    RecordService service;
+    const QDir files(sourceDirectory);
+    const auto path = files.filePath("mocab-demo-v1.json");
+    const auto counts = require(service.importData(path));
+    expect(counts.hospitalCount == 2 && counts.patientCount == 10 && counts.assessmentCount == 20
+        && counts.skippedObjectCount == 0, "simulation initial counts wrong");
+    const auto patients = require(service.findPatients({}));
+    const auto records = require(service.findAssessments({}));
+    expect(patients.size() == 10 && records.size() == 20, "simulation records missing");
+    int drafts = 0, submitted = 0, crossHospital = 0, unknownBirth = 0;
+    QMap<QString, int> visits;
+    for (const auto& patient : patients) {
+        if (!patient.birthDate.isValid()) ++unknownBirth;
+        expect(patient.localPatientNo.startsWith("000"), "leading zeros lost");
+    }
+    for (const auto& record : records) {
+        ++visits[record.patientId];
+        const auto patient = require(service.getPatient(record.patientId));
+        if (patient.hospitalId != record.hospitalId) ++crossHospital;
+        expect(record.answers.size() == 23 && record.answers.value("S01").isNull(), "answer fields changed");
+        if (record.status == AssessmentStatus::Draft) {
+            ++drafts;
+            expect(!record.assessmentDate.isValid() && record.answers.value("1").isDouble()
+                && record.answers.value("1").toInt(-1) == 0 && record.answers.value("3-2").isNull(),
+                "draft zero/null/date changed");
+        } else ++submitted;
+    }
+    expect(drafts == 5 && submitted == 15 && crossHospital == 10 && unknownBirth == 1,
+        "simulation coverage counts wrong");
+    for (int count : visits) expect(count == 2, "expected two visits per patient");
+    const auto before = snapshot();
+    const auto duplicate = require(service.importData(path));
+    expect(duplicate.hospitalCount == 0 && duplicate.patientCount == 0 && duplicate.assessmentCount == 0
+        && duplicate.skippedObjectCount == 32 && snapshot() == before, "simulation duplicate changed data");
+    expectFailure(service, files.filePath("negative-cases/conflicting-patient.json"), ErrorCode::Conflict);
+    expectFailure(service, files.filePath("negative-cases/invalid-score.json"), ErrorCode::ValidationError);
+    ReportService reports(service);
+    const auto exported = temporary.filePath("simulation-export.json");
+    require(reports.exportData({}, exported));
+    expect(indexedPackage(read(exported)) == indexedPackage(read(path)), "simulation export changed content");
+    QSqlDatabase::database("adscale", false).close();
+    expect(initializeDatabase() && snapshot() == before, "simulation did not persist after reopen");
+    expect(require(service.importData(path)).skippedObjectCount == 32, "reopened database lost IDs");
+    QSqlDatabase::database("adscale", false).close();
+    qInfo() << "PASS: simulation package, 2/10/20 counts, duplicate=32, conflicts, invalid scores, roundtrip and reopen";
+}
+
 } // namespace
 
 int main(int argc, char* argv[])
@@ -338,6 +403,12 @@ int main(int argc, char* argv[])
     qputenv("QT_FORCE_STDERR_LOGGING", "1");
     QCoreApplication app(argc, argv);
     try {
+        if (app.arguments().size() == 3 && app.arguments()[1] == "--simulation-data") {
+            QTemporaryDir directory(QDir::current().filePath("simulation-data-test-XXXXXX"));
+            expect(directory.isValid(), "simulation temporary directory failed");
+            verifySimulationData(app.arguments()[2], directory);
+            return 0;
+        }
         if (app.arguments().size() == 3 && app.arguments()[1] == "--verify-restart") {
             expect(initializeDatabase(), "reopen database failed");
             RecordService service;

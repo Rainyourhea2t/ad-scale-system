@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "hospitals": [
+    {
+      "hospitalId": "SIM-H001",
+      "name": "星禾康宁医院"
+    }
+  ],
+  "patients": [
+    {
+      "patientId": "8673f2a5-ff08-5a9c-9e67-e82f0a08d489",
+      "hospitalId": "SIM-H001",
+      "localPatientNo": "0001",
+      "name": "陈建国",
+      "sex": "Male",
+      "birthDate": "1944-05-12",
+      "createdAt": "2026-10-01T00:00:00.000Z",
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    }
+  ],
+  "assessments": [
+    {
+      "assessmentId": "b68ac596-ac1b-5589-a1a9-7de30cd06e2f",
+      "patientId": "8673f2a5-ff08-5a9c-9e67-e82f0a08d489",
+      "hospitalId": "SIM-H001",
+      "scaleCode": "MOCAB",
+      "scaleVersion": "1.0",
+      "assessmentDate": "2026-11-01",
+      "status": "Submitted",
+      "answers": {
+        "1": 99,
+        "3-2": 1,
+        "4-1": 0,
+        "4-2": 1,
+        "4-3": 0,
+        "4-4": 1,
+        "4-5": 0,
+        "4-6": 1,
+        "5": 0,
+        "6-1": 1,
+        "6-2": 0,
+        "6-3": 1,
+        "7-1": 0,
+        "8-2": 1,
+        "9-1": 0,
+        "9-2": 1,
+        "9-3": 0,
+        "9-4": 1,
+        "10-1": 0,
+        "10-2": 1,
+        "T01": "09:00",
+        "T02": "09:20",
+        "S01": null
+      },
+      "createdAt": "2026-11-01T01:00:00.000Z",
+      "updatedAt": "2026-11-01T01:30:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,2102 @@
+{
+  "scaleCode": "SCD",
+  "scaleVersion": "1.0",
+  "title": "SCD 基线筛查（小组字段字典）",
+  "source": "AD临床前期SCD筛查量表.xlsx / 量表清单 / A3:H128",
+  "fields": [
+    {
+      "id": "P01",
+      "sourceId": "P01",
+      "sourceRow": 3,
+      "label": "患者姓名",
+      "required": true,
+      "sourceOptions": "中文",
+      "sourceRule": "非空",
+      "type": "text"
+    },
+    {
+      "id": "P02",
+      "sourceId": "P02",
+      "sourceRow": 4,
+      "label": "身份证号码",
+      "required": true,
+      "sourceOptions": "18位身份证",
+      "sourceRule": "18位字符校验",
+      "type": "text",
+      "minLength": 18,
+      "maxLength": 18
+    },
+    {
+      "id": "P03",
+      "sourceId": "P03",
+      "sourceRow": 5,
+      "label": "地址",
+      "required": false,
+      "sourceOptions": "住址文字描述",
+      "sourceRule": "最大200字符",
+      "type": "text",
+      "maxLength": 200
+    },
+    {
+      "id": "P04",
+      "sourceId": "P04",
+      "sourceRow": 6,
+      "label": "研究者姓名",
+      "required": true,
+      "sourceOptions": "中文",
+      "sourceRule": "非空",
+      "type": "text"
+    },
+    {
+      "id": "P05",
+      "sourceId": "P05",
+      "sourceRow": 7,
+      "label": "开始日期",
+      "required": true,
+      "sourceOptions": "YYYY‑MM‑DD",
+      "sourceRule": "合法日期格式",
+      "type": "date"
+    },
+    {
+      "id": "P06",
+      "sourceId": "P06",
+      "sourceRow": 8,
+      "label": "诊断(表头备注)",
+      "required": false,
+      "sourceOptions": "文字描述",
+      "sourceRule": "无",
+      "type": "text"
+    },
+    {
+      "id": "P07",
+      "sourceId": "P07",
+      "sourceRow": 9,
+      "label": "研究单位",
+      "required": false,
+      "sourceOptions": "机构名称",
+      "sourceRule": "无",
+      "type": "text"
+    },
+    {
+      "id": "A1",
+      "sourceId": "A1",
+      "sourceRow": 10,
+      "label": "性别",
+      "required": true,
+      "sourceOptions": "1=男，2=女",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "A2",
+      "sourceId": "A2",
+      "sourceRow": 11,
+      "label": "年龄",
+      "required": true,
+      "sourceOptions": "单位：岁",
+      "sourceRule": "0‑120整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 120
+    },
+    {
+      "id": "A3",
+      "sourceId": "A3",
+      "sourceRow": 12,
+      "label": "出生日期",
+      "required": true,
+      "sourceOptions": "YYYY‑MM‑DD",
+      "sourceRule": "合法日期",
+      "type": "date"
+    },
+    {
+      "id": "A4",
+      "sourceId": "A4",
+      "sourceRow": 13,
+      "label": "身高",
+      "required": false,
+      "sourceOptions": "单位：cm",
+      "sourceRule": "30‑250，保留1位小数",
+      "type": "number",
+      "integer": false,
+      "minimum": 30,
+      "maximum": 250,
+      "decimals": 1
+    },
+    {
+      "id": "A5",
+      "sourceId": "A5",
+      "sourceRow": 14,
+      "label": "体重",
+      "required": false,
+      "sourceOptions": "单位：kg",
+      "sourceRule": "10‑300，保留1位小数",
+      "type": "number",
+      "integer": false,
+      "minimum": 10,
+      "maximum": 300,
+      "decimals": 1
+    },
+    {
+      "id": "A6",
+      "sourceId": "A6",
+      "sourceRow": 15,
+      "label": "受教育程度(含职业教育函授)",
+      "required": true,
+      "sourceOptions": "单位：年",
+      "sourceRule": "0‑30整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 30
+    },
+    {
+      "id": "A7",
+      "sourceId": "A7",
+      "sourceRow": 16,
+      "label": "职业",
+      "required": false,
+      "sourceOptions": "1.干部，2.工人，3.农民，4.个体商业人员，5.其他",
+      "sourceRule": "只能选1‑5",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "A7.1",
+      "sourceId": "A7.1",
+      "sourceRow": 17,
+      "label": "工作性质",
+      "required": false,
+      "sourceOptions": "1.脑力劳动者，2.体力劳动者，3.脑力+体力，4.其他",
+      "sourceRule": "只能选1‑4",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "A8",
+      "sourceId": "A8",
+      "sourceRow": 18,
+      "label": "婚姻状况",
+      "required": true,
+      "sourceOptions": "1.已婚(配偶健在)，2.未婚，3.离异，4.丧偶，5.再婚",
+      "sourceRule": "只能选1‑5",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "A9.1",
+      "sourceId": "A9.1",
+      "sourceRow": 19,
+      "label": "近一年和谁住在一起",
+      "required": true,
+      "sourceOptions": "①一个人住，②和家人一起住",
+      "sourceRule": "只能选①、②",
+      "type": "choice",
+      "options": [
+        "①",
+        "②"
+      ]
+    },
+    {
+      "id": "A9.2",
+      "sourceId": "A9.2",
+      "sourceRow": 20,
+      "label": "共同居住人员",
+      "required": false,
+      "sourceOptions": "①配偶，②子女，③孙子女，④父母，⑤其他，⑥NA",
+      "sourceRule": "多选，逗号分隔存储",
+      "type": "multiChoice",
+      "options": [
+        "①",
+        "②",
+        "③",
+        "④",
+        "⑤",
+        "⑥"
+      ]
+    },
+    {
+      "id": "A9.3",
+      "sourceId": "A9.3",
+      "sourceRow": 21,
+      "label": "有无健在兄弟姐妹",
+      "required": true,
+      "sourceOptions": "①无，②有",
+      "sourceRule": "只能选①、②",
+      "type": "choice",
+      "options": [
+        "①",
+        "②"
+      ]
+    },
+    {
+      "id": "A9.4",
+      "sourceId": "A9.4",
+      "sourceRow": 22,
+      "label": "关系密切可获得帮助的朋友数量",
+      "required": true,
+      "sourceOptions": "①一个也没有，②1‑2个，③3‑5个，④6个及以上",
+      "sourceRule": "只能选①‑④",
+      "type": "choice",
+      "options": [
+        "①",
+        "②",
+        "③",
+        "④"
+      ]
+    },
+    {
+      "id": "A9.5",
+      "sourceId": "A9.5",
+      "sourceRow": 23,
+      "label": "与邻居关系",
+      "required": true,
+      "sourceOptions": "①互不关心点头之交，②遇困难稍微关心，③部分邻居关心，④大多数邻居关心",
+      "sourceRule": "只能选①‑④",
+      "type": "choice",
+      "options": [
+        "①",
+        "②",
+        "③",
+        "④"
+      ]
+    },
+    {
+      "id": "A10",
+      "sourceId": "A10",
+      "sourceRow": 24,
+      "label": "病例来源",
+      "required": true,
+      "sourceOptions": "1.社区，2.医院",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "PHONE1",
+      "sourceId": "PHONE1",
+      "sourceRow": 25,
+      "label": "手机号码1",
+      "required": false,
+      "sourceOptions": "手机号",
+      "sourceRule": "11位数字",
+      "type": "text",
+      "pattern": "^[0-9]{11}$"
+    },
+    {
+      "id": "PHONE2",
+      "sourceId": "PHONE2",
+      "sourceRow": 26,
+      "label": "手机号码2",
+      "required": false,
+      "sourceOptions": "手机号",
+      "sourceRule": "11位数字",
+      "type": "text",
+      "pattern": "^[0-9]{11}$"
+    },
+    {
+      "id": "WX",
+      "sourceId": "WX",
+      "sourceRow": 27,
+      "label": "微信号",
+      "required": false,
+      "sourceOptions": "账号文本",
+      "sourceRule": "最大50字符",
+      "type": "text",
+      "maxLength": 50
+    },
+    {
+      "id": "B1",
+      "sourceId": "B1",
+      "sourceRow": 28,
+      "label": "是否有脑血管病史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B1.1",
+      "sourceId": "B1.1",
+      "sourceRow": 29,
+      "label": "脑血管病患病年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B1选“是”时启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1.2",
+      "sourceId": "B1.2",
+      "sourceRow": 30,
+      "label": "脑血管病类型",
+      "required": false,
+      "sourceOptions": "1.多发脑梗死，2.关键部位梗死，3.腔隙性脑梗死白质变性，4.脑出血，5.其他",
+      "sourceRule": "B1选“是”时启用，只能选1‑5",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1.3",
+      "sourceId": "B1.3",
+      "sourceRow": 31,
+      "label": "脑血管病是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B1选“是”时启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1.4",
+      "sourceId": "B1.4",
+      "sourceRow": 32,
+      "label": "脑血管病病情是否稳定",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B1选“是”时启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1.5",
+      "sourceId": "B1.5",
+      "sourceRow": 33,
+      "label": "脑血管病是否导致急性认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B1选“是”时启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "sourceId": "B2",
+      "sourceRow": 34,
+      "label": "是否高血压病史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B2.1",
+      "sourceId": "B2.1",
+      "sourceRow": 35,
+      "label": "高血压患病年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B2选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2.2",
+      "sourceId": "B2.2",
+      "sourceRow": 36,
+      "label": "最高血压",
+      "required": false,
+      "sourceOptions": "收缩压/舒张压 mmHg",
+      "sourceRule": "B2选“是”启用",
+      "type": "text",
+      "applicableWhen": [
+        {
+          "field": "B2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2.3",
+      "sourceId": "B2.3",
+      "sourceRow": 37,
+      "label": "高血压是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B2选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2.4",
+      "sourceId": "B2.4",
+      "sourceRow": 38,
+      "label": "平素血压水平",
+      "required": false,
+      "sourceOptions": "收缩压/舒张压 mmHg",
+      "sourceRule": "B2选“是”启用",
+      "type": "text",
+      "applicableWhen": [
+        {
+          "field": "B2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2.5",
+      "sourceId": "B2.5",
+      "sourceRow": 39,
+      "label": "血压是否稳定",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B2选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "sourceId": "B3",
+      "sourceRow": 40,
+      "label": "是否糖尿病病史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B3.1",
+      "sourceId": "B3.1",
+      "sourceRow": 41,
+      "label": "糖尿病患病年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B3选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B3",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3.2",
+      "sourceId": "B3.2",
+      "sourceRow": 42,
+      "label": "糖尿病是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B3选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B3",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3.3",
+      "sourceId": "B3.3",
+      "sourceRow": 43,
+      "label": "血糖是否稳定",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B3选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B3",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "sourceId": "B4",
+      "sourceRow": 44,
+      "label": "是否冠心病病史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B4.1",
+      "sourceId": "B4.1",
+      "sourceRow": 45,
+      "label": "冠心病患病年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B4选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B4",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4.2",
+      "sourceId": "B4.2",
+      "sourceRow": 46,
+      "label": "冠心病是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B4选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B4",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4.3",
+      "sourceId": "B4.3",
+      "sourceRow": 47,
+      "label": "冠心病病情是否稳定",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B4选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B4",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4.4",
+      "sourceId": "B4.4",
+      "sourceRow": 48,
+      "label": "是否心功能不全",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B4选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B4",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "sourceId": "B5",
+      "sourceRow": 49,
+      "label": "是否高脂血症史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B5.1",
+      "sourceId": "B5.1",
+      "sourceRow": 50,
+      "label": "高脂血症患病年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B5选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B5",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B5.2",
+      "sourceId": "B5.2",
+      "sourceRow": 51,
+      "label": "高脂血症是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B5选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B5",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B5.3",
+      "sourceId": "B5.3",
+      "sourceRow": 52,
+      "label": "高脂血症病情是否稳定",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B5选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B5",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "sourceId": "B6",
+      "sourceRow": 53,
+      "label": "是否贫血病史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B6.1",
+      "sourceId": "B6.1",
+      "sourceRow": 54,
+      "label": "贫血患病年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B6选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B6",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6.2",
+      "sourceId": "B6.2",
+      "sourceRow": 55,
+      "label": "贫血是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B6选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B6",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6.3",
+      "sourceId": "B6.3",
+      "sourceRow": 56,
+      "label": "贫血病情是否稳定",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B6选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B6",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "sourceId": "B7",
+      "sourceRow": 57,
+      "label": "是否CO中毒史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B7.1",
+      "sourceId": "B7.1",
+      "sourceRow": 58,
+      "label": "CO中毒距今年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B7选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B7",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B7.2",
+      "sourceId": "B7.2",
+      "sourceRow": 59,
+      "label": "CO中毒是否致急性认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B7选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B7",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B7.3",
+      "sourceId": "B7.3",
+      "sourceRow": 60,
+      "label": "CO中毒是否加重原有认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B7选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B7",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "sourceId": "B8",
+      "sourceRow": 61,
+      "label": "是否手术全身麻醉史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B8.1",
+      "sourceId": "B8.1",
+      "sourceRow": 62,
+      "label": "全麻距今年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B8选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B8",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B8.2",
+      "sourceId": "B8.2",
+      "sourceRow": 63,
+      "label": "全麻是否致急性认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B8选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B8",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B8.3",
+      "sourceId": "B8.3",
+      "sourceRow": 64,
+      "label": "全麻是否加重原有认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B8选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B8",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "sourceId": "B9",
+      "sourceRow": 65,
+      "label": "是否甲状腺功能异常史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B9.1",
+      "sourceId": "B9.1",
+      "sourceRow": 66,
+      "label": "甲状腺异常确诊年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B9选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B9",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9.2",
+      "sourceId": "B9.2",
+      "sourceRow": 67,
+      "label": "甲状腺病是否规律服药",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B9选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B9",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9.3",
+      "sourceId": "B9.3",
+      "sourceRow": 68,
+      "label": "该病是否致急性认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B9选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B9",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9.4",
+      "sourceId": "B9.4",
+      "sourceRow": 69,
+      "label": "该病是否加重原有认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B9选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B9",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "sourceId": "B10",
+      "sourceRow": 70,
+      "label": "是否脑外伤史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B10.1",
+      "sourceId": "B10.1",
+      "sourceRow": 71,
+      "label": "脑外伤距今年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "B10选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B10",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10.2",
+      "sourceId": "B10.2",
+      "sourceRow": 72,
+      "label": "脑外伤是否致急性认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B10选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B10",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10.3",
+      "sourceId": "B10.3",
+      "sourceRow": 73,
+      "label": "脑外伤是否加重原有认知障碍",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "B10选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "B10",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "sourceId": "B11",
+      "sourceRow": 74,
+      "label": "是否痴呆家族史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B11.1",
+      "sourceId": "B11.1",
+      "sourceRow": 75,
+      "label": "一级亲属患病人数",
+      "required": false,
+      "sourceOptions": "单位：人",
+      "sourceRule": "B11选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B11",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11.2",
+      "sourceId": "B11.2",
+      "sourceRow": 76,
+      "label": "二级亲属患病人数",
+      "required": false,
+      "sourceOptions": "单位：人",
+      "sourceRule": "B11选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "B11",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "sourceId": "B12",
+      "sourceRow": 77,
+      "label": "有无MRI禁忌(支架/假牙)",
+      "required": true,
+      "sourceOptions": "1=无，2=有",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B13",
+      "sourceId": "B13",
+      "sourceRow": 78,
+      "label": "其他既往史补充",
+      "required": false,
+      "sourceOptions": "文字描述",
+      "sourceRule": "最大500字符",
+      "type": "text",
+      "maxLength": 500
+    },
+    {
+      "id": "C1",
+      "sourceId": "C1",
+      "sourceRow": 79,
+      "label": "是否吸烟史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "C1.1",
+      "sourceId": "C1.1",
+      "sourceRow": 80,
+      "label": "吸烟年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "C1选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "C1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1.2",
+      "sourceId": "C1.2",
+      "sourceRow": 81,
+      "label": "每日吸烟支数",
+      "required": false,
+      "sourceOptions": "单位：支/天",
+      "sourceRule": "C1选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "C1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1.3",
+      "sourceId": "C1.3",
+      "sourceRow": 82,
+      "label": "是否戒烟",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "C1选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "C1",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1.4",
+      "sourceId": "C1.4",
+      "sourceRow": 83,
+      "label": "戒烟年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "C1.3选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "C1.3",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "sourceId": "C2",
+      "sourceRow": 84,
+      "label": "是否饮酒史",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "C2.1",
+      "sourceId": "C2.1",
+      "sourceRow": 85,
+      "label": "每日饮酒量",
+      "required": false,
+      "sourceOptions": "红酒两、白酒两、啤酒瓶",
+      "sourceRule": "C2选“是”启用",
+      "type": "text",
+      "applicableWhen": [
+        {
+          "field": "C2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2.2",
+      "sourceId": "C2.2",
+      "sourceRow": 86,
+      "label": "饮酒年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "C2选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "C2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2.3",
+      "sourceId": "C2.3",
+      "sourceRow": 87,
+      "label": "是否戒酒",
+      "required": false,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "C2选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ],
+      "applicableWhen": [
+        {
+          "field": "C2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2.3.1",
+      "sourceId": "C2.3.1",
+      "sourceRow": 88,
+      "label": "戒酒年限",
+      "required": false,
+      "sourceOptions": "单位：年",
+      "sourceRule": "C2.3选“是”启用，≥0整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "applicableWhen": [
+        {
+          "field": "C2.3",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3.1",
+      "sourceId": "C3.1",
+      "sourceRow": 89,
+      "label": "饮食偏向",
+      "required": true,
+      "sourceOptions": "1.素食，2.肉食，3.普通饮食",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "C3.2",
+      "sourceId": "C3.2",
+      "sourceRow": 90,
+      "label": "平时是否饮酒",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "C3.2.1",
+      "sourceId": "C3.2.1",
+      "sourceRow": 91,
+      "label": "饮酒频率",
+      "required": false,
+      "sourceOptions": "1每天，2每周多次，3每周一次，4很少，5从不",
+      "sourceRule": "C3.2选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "applicableWhen": [
+        {
+          "field": "C3.2",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3.3",
+      "sourceId": "C3.3",
+      "sourceRow": 92,
+      "label": "平时是否喝茶",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "C3.3.1",
+      "sourceId": "C3.3.1",
+      "sourceRow": 93,
+      "label": "喝茶频率",
+      "required": false,
+      "sourceOptions": "1每天，2每周多次，3每周一次，4很少，5从不",
+      "sourceRule": "C3.3选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "applicableWhen": [
+        {
+          "field": "C3.3",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3.4",
+      "sourceId": "C3.4",
+      "sourceRow": 94,
+      "label": "平时是否喝咖啡",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "C3.4.1",
+      "sourceId": "C3.4.1",
+      "sourceRow": 95,
+      "label": "喝咖啡频率",
+      "required": false,
+      "sourceOptions": "1每天，2每周多次，3每周一次，4很少，5从不",
+      "sourceRule": "C3.4选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "applicableWhen": [
+        {
+          "field": "C3.4",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3.5",
+      "sourceId": "C3.5",
+      "sourceRow": 96,
+      "label": "平时是否吃鱼",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "C3.5.1",
+      "sourceId": "C3.5.1",
+      "sourceRow": 97,
+      "label": "吃鱼频率",
+      "required": false,
+      "sourceOptions": "1每天，2每周多次，3每周一次，4很少，5从不",
+      "sourceRule": "C3.5选“是”启用",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "applicableWhen": [
+        {
+          "field": "C3.5",
+          "values": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "sourceId": "D01",
+      "sourceRow": 98,
+      "label": "[SCD‑Q9]你认为自己有记忆问题吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D02",
+      "sourceId": "D02",
+      "sourceRow": 99,
+      "label": "[SCD‑Q9]回忆3‑5天前对话有困难吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D03",
+      "sourceId": "D03",
+      "sourceRow": 100,
+      "label": "[SCD‑Q9]近两年觉得自己存在记忆问题吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D04",
+      "sourceId": "D04",
+      "sourceRow": 101,
+      "label": "[SCD‑Q9]忘记重要日期发生频率",
+      "required": true,
+      "sourceOptions": "1经常，2偶尔，3从未",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "D05",
+      "sourceId": "D05",
+      "sourceRow": 102,
+      "label": "[SCD‑Q9]忘记常用号码发生频率",
+      "required": true,
+      "sourceOptions": "1经常，2偶尔，3从未",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "D06",
+      "sourceId": "D06",
+      "sourceRow": 103,
+      "label": "[SCD‑Q9]容易忘记要做要说的事情吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D07",
+      "sourceId": "D07",
+      "sourceRow": 104,
+      "label": "[SCD‑Q9]到商店忘记想买物品频率",
+      "required": true,
+      "sourceOptions": "1经常，2偶尔，3从未",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "D08",
+      "sourceId": "D08",
+      "sourceRow": 105,
+      "label": "[SCD‑Q9]记忆力比5年前差吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D09",
+      "sourceId": "D09",
+      "sourceRow": 106,
+      "label": "[SCD‑Q9]越来越记不住东西放哪吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D_SCORE",
+      "sourceId": "D_SCORE",
+      "sourceRow": 107,
+      "label": "SCD‑Q9总分",
+      "required": false,
+      "sourceOptions": "0‑9分",
+      "sourceRule": "0‑9小数，仅存储录入值，系统不自动计算",
+      "type": "number",
+      "integer": false,
+      "minimum": 0,
+      "maximum": 9
+    },
+    {
+      "id": "F9.1",
+      "sourceId": "F9.1",
+      "sourceRow": 108,
+      "label": "HAMD忧郁情绪",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.2",
+      "sourceId": "F9.2",
+      "sourceRow": 109,
+      "label": "HAMD有罪感",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.3",
+      "sourceId": "F9.3",
+      "sourceRow": 110,
+      "label": "HAMD自杀",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.4",
+      "sourceId": "F9.4",
+      "sourceRow": 111,
+      "label": "HAMD入睡困难",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.5",
+      "sourceId": "F9.5",
+      "sourceRow": 112,
+      "label": "HAMD睡眠不深",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.6",
+      "sourceId": "F9.6",
+      "sourceRow": 113,
+      "label": "HAMD早醒",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.7",
+      "sourceId": "F9.7",
+      "sourceRow": 114,
+      "label": "HAMD工作和兴趣",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.8",
+      "sourceId": "F9.8",
+      "sourceRow": 115,
+      "label": "HAMD阻滞(缓慢)",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.9",
+      "sourceId": "F9.9",
+      "sourceRow": 116,
+      "label": "HAMD激越",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.10",
+      "sourceId": "F9.10",
+      "sourceRow": 117,
+      "label": "HAMD精神性焦虑",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.11",
+      "sourceId": "F9.11",
+      "sourceRow": 118,
+      "label": "HAMD躯体性焦虑",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.12",
+      "sourceId": "F9.12",
+      "sourceRow": 119,
+      "label": "HAMD胃肠道症状",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.13",
+      "sourceId": "F9.13",
+      "sourceRow": 120,
+      "label": "HAMD全身症状",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.14",
+      "sourceId": "F9.14",
+      "sourceRow": 121,
+      "label": "HAMD性症状",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.15",
+      "sourceId": "F9.15",
+      "sourceRow": 122,
+      "label": "HAMD疑病",
+      "required": true,
+      "sourceOptions": "0‑4分",
+      "sourceRule": "0‑4整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    {
+      "id": "F9.16",
+      "sourceId": "F9.16",
+      "sourceRow": 123,
+      "label": "HAMD体重减轻",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9.17",
+      "sourceId": "F9.17",
+      "sourceRow": 124,
+      "label": "HAMD自知力",
+      "required": true,
+      "sourceOptions": "0‑2分",
+      "sourceRule": "0‑2整数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    {
+      "id": "F9_SCORE",
+      "sourceId": "F9_SCORE",
+      "sourceRow": 125,
+      "label": "HAMD抑郁量表总分",
+      "required": false,
+      "sourceOptions": "0‑52分",
+      "sourceRule": "仅存储录入值，不自动计算",
+      "type": "number",
+      "integer": false,
+      "minimum": 0,
+      "maximum": 52
+    },
+    {
+      "id": "J01",
+      "sourceId": "J01",
+      "sourceRow": 126,
+      "label": "最终诊断分类",
+      "required": true,
+      "sourceOptions": "1.SCD，2.aMCI，3.AD，4.NC，5.svMCI，6.FTD，7.Depression，8.FAD，9.DLB",
+      "sourceRule": "只能选1‑9",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "K01",
+      "sourceId": "K01",
+      "sourceRow": 127,
+      "label": "预计随访时间",
+      "required": false,
+      "sourceOptions": "YYYY‑MM‑DD",
+      "sourceRule": "合法日期",
+      "type": "date"
+    },
+    {
+      "id": "SIGN",
+      "sourceId": "SIGN",
+      "sourceRow": 128,
+      "label": "做量表者签字",
+      "required": false,
+      "sourceOptions": "姓名",
+      "sourceRule": "文本",
+      "type": "text"
+    }
+  ],
+  "notes": [
+    "按小组字典的 126 个字段实现，不宣称覆盖原 PDF 中尚未整理的全部章节。",
+    "A9 系列保留圈号选项；A9.2 按公共接口以数组保存，不采用字典中的逗号字符串。"
+  ]
+}

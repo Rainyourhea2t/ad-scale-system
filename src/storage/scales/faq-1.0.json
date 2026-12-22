@@ -1,0 +1,117 @@
+{
+  "scaleCode": "FAQ",
+  "scaleVersion": "1.0",
+  "title": "功能活动问卷",
+  "source": "原始 SCD PDF 第 24 页 H9；评分规范行 12",
+  "fields": [
+    {
+      "id": "1",
+      "label": "条目 1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "2",
+      "label": "条目 2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "3",
+      "label": "条目 3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "4",
+      "label": "条目 4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "5",
+      "label": "条目 5 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "6",
+      "label": "条目 6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "7",
+      "label": "条目 7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "8",
+      "label": "条目 8 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "9",
+      "label": "条目 9 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "10",
+      "label": "条目 10 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "allowNA": true,
+      "maximum": 3
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 30
+    }
+  ]
+}

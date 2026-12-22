@@ -1,0 +1,132 @@
+{
+  "scaleCode": "CDR",
+  "scaleVersion": "1.0",
+  "title": "临床痴呆评定",
+  "source": "5.CDR.pdf 第 8 页；评分规范行 19",
+  "fields": [
+    {
+      "id": "1",
+      "label": "记忆",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "2",
+      "label": "定向力",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "3",
+      "label": "判断与解决问题",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "4",
+      "label": "社会事务",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "5",
+      "label": "家务与爱好",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "6",
+      "label": "个人自理",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": true,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "GLOBAL",
+      "label": "人工录入全局 CDR",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "allowedValues": [
+        0,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "maximum": 3
+    },
+    {
+      "id": "SB",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 18
+    }
+  ],
+  "notes": [
+    "维度及全局值只允许 0/0.5/1/2/3；SB 可为小数。没有自动推导。"
+  ]
+}

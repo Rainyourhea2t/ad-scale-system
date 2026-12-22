@@ -1,0 +1,183 @@
+{
+  "scaleCode": "MES",
+  "scaleVersion": "1.0",
+  "title": "记忆与执行功能量表",
+  "source": "原始 SCD PDF 第 23–24 页 H8；操作说明第 5–6 页",
+  "fields": [
+    {
+      "id": "N1",
+      "label": "条目 N1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "N2",
+      "label": "条目 N2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "N3",
+      "label": "条目 N3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "2",
+      "label": "条目 2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "3",
+      "label": "条目 3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "4",
+      "label": "条目 4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "5.1.R",
+      "label": "手指动作 1 右手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.1.L",
+      "label": "手指动作 1 左手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.2.R",
+      "label": "手指动作 2 右手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.2.L",
+      "label": "手指动作 2 左手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.3.R",
+      "label": "手指动作 3 右手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.3.L",
+      "label": "手指动作 3 左手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.4.R",
+      "label": "手指动作 4 右手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.4.L",
+      "label": "手指动作 4 左手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.5.R",
+      "label": "手指动作 5 右手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "5.5.L",
+      "label": "手指动作 5 左手得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 2
+    },
+    {
+      "id": "6",
+      "label": "条目 6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "7",
+      "label": "条目 7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 10
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 100
+    }
+  ],
+  "notes": [
+    "2026-12-09 徐小杰确认：采用原始表格总分 0–100，不采用小组 Excel 的 0–75；75 是参考界值。",
+    "N1–N3 为三轮学习，2 流畅性，3 扣指一，4 短延迟，5.1.R/L 至 5.5.R/L 为双手动作，6 扣指二，7 长延迟。所有得分及总分人工录入。"
+  ]
+}

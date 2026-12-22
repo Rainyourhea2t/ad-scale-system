@@ -1,0 +1,71 @@
+{
+  "scaleCode": "AVLTH",
+  "scaleVersion": "1.0",
+  "title": "听觉词语学习测验",
+  "source": "原始 SCD PDF 第 16 页 H3；评分规范行 6",
+  "fields": [
+    {
+      "id": "N1",
+      "label": "第 1 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "N2",
+      "label": "第 2 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "N3",
+      "label": "第 3 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "N4",
+      "label": "第 4 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "N5",
+      "label": "第 5 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "N6",
+      "label": "第 6 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 12
+    },
+    {
+      "id": "N7",
+      "label": "第 7 轮正确词数",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 24
+    }
+  ]
+}

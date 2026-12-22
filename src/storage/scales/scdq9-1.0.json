@@ -1,0 +1,150 @@
+{
+  "scaleCode": "SCDQ9",
+  "scaleVersion": "1.0",
+  "title": "SCD-Q9",
+  "source": "SCD 字典行 98–107；原始 SCD PDF 的 SCD-Q9 部分",
+  "fields": [
+    {
+      "id": "D01",
+      "sourceId": "D01",
+      "sourceRow": 98,
+      "label": "[SCD‑Q9]你认为自己有记忆问题吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D02",
+      "sourceId": "D02",
+      "sourceRow": 99,
+      "label": "[SCD‑Q9]回忆3‑5天前对话有困难吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D03",
+      "sourceId": "D03",
+      "sourceRow": 100,
+      "label": "[SCD‑Q9]近两年觉得自己存在记忆问题吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D04",
+      "sourceId": "D04",
+      "sourceRow": 101,
+      "label": "[SCD‑Q9]忘记重要日期发生频率",
+      "required": true,
+      "sourceOptions": "1经常，2偶尔，3从未",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "D05",
+      "sourceId": "D05",
+      "sourceRow": 102,
+      "label": "[SCD‑Q9]忘记常用号码发生频率",
+      "required": true,
+      "sourceOptions": "1经常，2偶尔，3从未",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "D06",
+      "sourceId": "D06",
+      "sourceRow": 103,
+      "label": "[SCD‑Q9]容易忘记要做要说的事情吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D07",
+      "sourceId": "D07",
+      "sourceRow": 104,
+      "label": "[SCD‑Q9]到商店忘记想买物品频率",
+      "required": true,
+      "sourceOptions": "1经常，2偶尔，3从未",
+      "sourceRule": "只能选1‑3",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "D08",
+      "sourceId": "D08",
+      "sourceRow": 105,
+      "label": "[SCD‑Q9]记忆力比5年前差吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D09",
+      "sourceId": "D09",
+      "sourceRow": 106,
+      "label": "[SCD‑Q9]越来越记不住东西放哪吗",
+      "required": true,
+      "sourceOptions": "1=是，2=否",
+      "sourceRule": "只能选1、2",
+      "type": "choice",
+      "options": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "D_SCORE",
+      "sourceId": "D_SCORE",
+      "sourceRow": 107,
+      "label": "SCD‑Q9总分",
+      "required": false,
+      "sourceOptions": "0‑9分",
+      "sourceRule": "0‑9小数，仅存储录入值，系统不自动计算",
+      "type": "number",
+      "integer": false,
+      "minimum": 0,
+      "maximum": 9
+    }
+  ]
+}

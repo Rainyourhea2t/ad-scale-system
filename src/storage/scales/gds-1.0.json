@@ -1,0 +1,155 @@
+{
+  "scaleCode": "GDS",
+  "scaleVersion": "1.0",
+  "title": "老年抑郁量表",
+  "source": "原始 SCD PDF 第 23 页 H7；评分规范行 10",
+  "fields": [
+    {
+      "id": "1",
+      "label": "条目 1 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "2",
+      "label": "条目 2 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "3",
+      "label": "条目 3 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "4",
+      "label": "条目 4 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "5",
+      "label": "条目 5 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "6",
+      "label": "条目 6 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "7",
+      "label": "条目 7 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "8",
+      "label": "条目 8 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "9",
+      "label": "条目 9 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "10",
+      "label": "条目 10 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "11",
+      "label": "条目 11 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "12",
+      "label": "条目 12 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "13",
+      "label": "条目 13 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "14",
+      "label": "条目 14 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "15",
+      "label": "条目 15 得分",
+      "type": "number",
+      "minimum": 0,
+      "integer": true,
+      "required": true,
+      "maximum": 1
+    },
+    {
+      "id": "S01",
+      "label": "人工录入总分",
+      "type": "number",
+      "minimum": 0,
+      "integer": false,
+      "required": false,
+      "maximum": 15
+    }
+  ],
+  "notes": [
+    "保存人工录入的条目分，不做反向计分。"
+  ]
+}
