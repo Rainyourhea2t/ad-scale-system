@@ -14,7 +14,7 @@
 #include <QScrollArea>
 #include <QStringList>
 
-AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
+AssessmentPage::AssessmentPage(QWidget* parent, AdScale::IRecordService* service) : QWidget(parent), service_(service)
 {
     //按 Excel「量表清单」原文填写
     //注意：A1 性别、A3 出生日期属于 PatientInput，已放在患者页，这里不重复。
@@ -486,29 +486,16 @@ AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
         QMessageBox::information(this, QStringLiteral("answers 预览"), json);
     });
 
-    auto* submitBtn = new QPushButton(QStringLiteral("提交（检查必填）"), this);
+    auto* draftBtn = new QPushButton(QStringLiteral("暂存草稿"), this);
+    layout->addWidget(draftBtn);
+    connect(draftBtn, &QPushButton::clicked, this, [this]() {
+        saveCurrentAssessment(AdScale::SaveMode::Draft);
+    });
+
+    auto* submitBtn = new QPushButton(QStringLiteral("正式提交"), this);
     layout->addWidget(submitBtn);
-
     connect(submitBtn, &QPushButton::clicked, this, [this]() {
-        const QJsonObject answers = collectAnswers();
-        QStringList missing;
-
-        for (int i = 0; i < defs_.size(); ++i) {
-            const QuestionDef& q = defs_.at(i);
-            if (q.required && answers.value(q.no).isNull()) {
-                missing << QStringLiteral("%1 %2").arg(q.no, q.text);
-            }
-        }
-
-        if (!missing.isEmpty()) {
-            QMessageBox::warning(this, QStringLiteral("漏填必填项"),
-                QStringLiteral("以下必填项未填写，无法提交：\n\n%1")
-                    .arg(missing.join(QStringLiteral("\n"))));
-            return;
-        }
-
-        QMessageBox::information(this, QStringLiteral("校验通过"),
-            QStringLiteral("必填项已全部填写，可以提交。\n（存储接口联调后接入）"));
+        saveCurrentAssessment(AdScale::SaveMode::Submit);
     });
 
     auto* empty = new QLabel(QStringLiteral("尚未选择患者"), this);
@@ -519,6 +506,68 @@ AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
     help->setAlignment(Qt::AlignCenter);
     layout->addWidget(help);
     layout->addStretch();
+}
+
+bool AssessmentPage::saveCurrentAssessment(AdScale::SaveMode mode)
+{
+    const QJsonObject answers = collectAnswers();
+
+    // 正式提交才强制查必填；暂存草稿允许留空。
+    if (mode == AdScale::SaveMode::Submit) {
+        QStringList missing;
+        for (const QuestionDef& q : defs_) {
+            if (q.required && answers.value(q.no).isNull()) {
+                missing << QStringLiteral("%1 %2").arg(q.no, q.text);
+            }
+        }
+        if (!missing.isEmpty()) {
+            QMessageBox::warning(this, QStringLiteral("漏填必填项"),
+                QStringLiteral("以下必填项未填写，无法提交：\n\n%1")
+                    .arg(missing.join(QStringLiteral("\n"))));
+            return false;
+        }
+    }
+
+    // 主窗口还没把存储接口传进来时，给出提示。
+    if (!service_) {
+        QMessageBox::information(this, QStringLiteral("待接入存储"),
+            QStringLiteral("页面答案已整理好，等待主窗口接入数据存储接口。"));
+        return false;
+    }
+
+    AdScale::AssessmentInput input;
+    input.assessmentId   = currentAssessmentId_;
+    input.patientId      = QStringLiteral("TODO_当前患者ID");
+    input.hospitalId     = QStringLiteral("TODO_当前医院ID");
+    input.scaleCode      = QStringLiteral("TODO_量表编码");
+    input.scaleVersion   = QStringLiteral("TODO_字段版本");
+    input.assessmentDate = QDate::currentDate();
+    input.answers        = answers;
+
+    const AdScale::Result<AdScale::Assessment> result =
+        service_->saveAssessment(input, mode);
+
+    if (!result.ok()) {
+        QStringList lines;
+        for (const AdScale::FieldError& e : result.fieldErrors) {
+            lines << QStringLiteral("%1：%2").arg(e.field, e.message);
+        }
+        QMessageBox::warning(this, QStringLiteral("保存失败"),
+            result.message + (lines.isEmpty() ? QString()
+                : QStringLiteral("\n\n%1").arg(lines.join(QStringLiteral("\n")))));
+        return false;
+    }
+
+    // 首次保存成功后记下编号，继续保存时带回，避免重复新建。
+    if (result.data) {
+        currentAssessmentId_ = result.data->assessmentId;
+    }
+
+    QMessageBox::information(this, QStringLiteral("保存成功"),
+        mode == AdScale::SaveMode::Draft
+            ? QStringLiteral("草稿已保存。")
+            : QStringLiteral("量表已正式提交。"));
+    return true;
 }
 
 QJsonObject AssessmentPage::collectAnswers() const

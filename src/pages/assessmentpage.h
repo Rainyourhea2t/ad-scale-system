@@ -3,6 +3,7 @@
 #include <QJsonObject>
 #include <QVector>
 #include <QPair>
+#include "shared/service_contract.h"
 
 class QFormLayout;
 
@@ -19,10 +20,14 @@ struct QuestionDef {
 
 class AssessmentPage final : public QWidget {
 public:
-    explicit AssessmentPage(QWidget* parent = nullptr);
+    explicit AssessmentPage(QWidget* parent = nullptr,
+        AdScale::IRecordService* service = nullptr);
 private:
     QJsonObject collectAnswers() const;
+    bool saveCurrentAssessment(AdScale::SaveMode mode);
 
     QVector<QuestionDef> defs_;
     QVector<QWidget*> widgets_;
+    AdScale::IRecordService* service_ = nullptr;
+    QString currentAssessmentId_;   // 已保存记录编号：首次为空，保存后回填，下次带回更新
 };
