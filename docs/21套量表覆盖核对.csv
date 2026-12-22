@@ -1,0 +1,22 @@
+﻿量表,原路径数,补录路径数,覆盖路径数,对应字典路径数,公共编码,原表页码
+ADASCOG,13,143,156,156,adas_cog,"ADAS-Cog P1, ADAS-Cog P2, ADAS-Cog P3, ADAS-Cog P4"
+AVLTH,6,35,41,41,avlt,基线 P16
+BNT,1,90,91,91,bnt,"基线 P16, 基线 P17"
+CDR,8,116,124,124,cdr,"CDR P1, CDR P2, CDR P3, CDR P4, CDR P5, CDR P6, CDR P8"
+ECOG,12,4,16,16,ecog,基线 P26
+EHI,11,0,11,11,handedness,基线 P14
+ESS,8,0,8,8,ess,基线 P29
+FAQ,11,3,14,14,faq,基线 P24
+GDS,16,15,31,31,gds15,基线 P23
+HAMA,15,0,15,15,hama14,"基线 P11, 基线 P12"
+HAMD17,18,0,18,18,hamd17,"基线 P10, 基线 P11"
+MES,19,9,28,28,mes,"基线 P23, 基线 P24"
+MMSE,31,0,31,31,mmse,"基线 P14, 基线 P15"
+MOCAB,13,20,33,33,mocab,基线 P30
+NPI,60,4,64,64,npi,"基线 P25, 基线 P26"
+PSQI,12,22,34,34,psqi,"基线 P27, 基线 P28"
+RBDSQ,14,1,15,15,rbdsq,"基线 P28, 基线 P29"
+SCD,118,28,146,149,"baseline_profile, exam_diagnosis, hamd17, scd_q9","基线 P1, 基线 P10, 基线 P11, 基线 P13, 基线 P3, 基线 P33, 基线 P4, 基线 P5, 基线 P6, 基线 P7"
+SCDQ9,10,0,10,10,scd_q9,基线 P7
+STT,2,2,4,4,stt,基线 P18
+VFT,1,4,5,5,vft,基线 P16

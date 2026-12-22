@@ -3,11 +3,18 @@ import sqlite3
 import sys
 from pathlib import Path
 
-spec = Path(__file__).resolve().parents[1]/"src/storage/unified/spec"
+spec = Path(__file__).resolve().parent/"spec"
+if not spec.is_dir():
+    spec = Path(__file__).resolve().parents[1]/"src/storage/unified/spec"
 db = sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+"?mode=ro",uri=True)
 db.execute("PRAGMA foreign_keys=ON")
 assert db.execute("PRAGMA foreign_keys").fetchone()==(1,)
-for table in ("patients","assessments","scale_response","scale_result"):
+tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+public = {"scale_response","scale_result"}
+if "assessments" not in tables:
+    assert tables == public, tables
+    assert not db.execute("PRAGMA foreign_key_check").fetchall()
+for table in sorted(public if "assessments" not in tables else public | {"patients","assessments"}):
     count = db.execute("SELECT count(*) FROM "+table).fetchone()[0]
     print(table,count)
     assert count>0

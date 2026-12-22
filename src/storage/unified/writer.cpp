@@ -1,5 +1,7 @@
 #include "writer.h"
 #include <QFile>
+#include <QTemporaryDir>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -57,6 +59,12 @@ QMap<QString,Form> convert(const QString &code, const QJsonObject &answers)
         const auto scale = r["scale"].toString();
         auto value = answers.value(key);
         if (value.isUndefined() || value.isNull()) continue;
+        if (code=="EHI" && key.endsWith(".L")) {
+            auto right=answers.value(key.chopped(1)+"R");
+            if (!value.isDouble() || !right.isDouble() || value.toDouble()+right.toDouble()!=2)
+                continue; // Historical incomplete pairs have no equivalent public choice.
+            value=QString::number(value.toInt())+"/"+QString::number(right.toInt());
+        }
         const auto part = r["part"].toString();
         if (!part.isEmpty()) {
             if (value.isObject()) value=value.toObject().value(part);
@@ -72,6 +80,9 @@ QMap<QString,Form> convert(const QString &code, const QJsonObject &answers)
         QString state = "answered", missing;
         if (value.isObject() && value.toObject().contains("answer_state")) {
             state=value.toObject().value("answer_state").toString();
+        } else if (type=="text" || type=="texts") {
+            if (!value.toObject().value("reviewed").toBool()) continue;
+            value=value.toObject().value("raw");
         } else if (!r["member"].toString().isEmpty()) {
             if (grouped.contains(field)) continue;
             grouped.insert(field);
@@ -92,7 +103,7 @@ QMap<QString,Form> convert(const QString &code, const QJsonObject &answers)
             value = selected;
         } else if (type=="choice" || type=="choices") {
             auto selected = type=="choice" ? QJsonArray{value} : value.toArray();
-            if (selected.isEmpty()) throw key + " empty";
+            if (selected.isEmpty() && !r["extra"].toObject()["allowEmpty"].toBool()) throw key + " empty";
             QJsonArray ordered;
             for (const auto &o : options) {
                 auto opt = o.toArray();
@@ -115,7 +126,11 @@ QMap<QString,Form> convert(const QString &code, const QJsonObject &answers)
             value = value.toString()+":00";
         } else if (type=="number" || type=="duration") {
             if (!value.isDouble()) throw key + " invalid number";
-            if (scale=="psqi" && field=="q4") value=value.toDouble()*3600;
+            if (scale=="psqi" && field=="q4") {
+                const auto seconds=value.toDouble()*3600;
+                if (std::abs(seconds-std::round(seconds))>=1e-7) continue;
+                value=std::round(seconds);
+            }
             const double n = value.toDouble();
             if ((r["minimum"]!="" && n<r["minimum"].toString().toDouble()) ||
                 (r["maximum"]!="" && n>r["maximum"].toString().toDouble()))
@@ -209,6 +224,54 @@ QString sync(QSqlDatabase db,const QString &id)
     return changeState(db,id,-1,true);
 }
 
+QString exportDatabase(QSqlDatabase source, const QStringList &ids, const QString &path)
+{
+    if (ids.isEmpty() || !source.isOpen()) return QStringLiteral("没有可导出的评估");
+    if (source.databaseName()==":memory:") return QStringLiteral("请使用文件数据库");
+    if (QFileInfo::exists(path)) return QStringLiteral("请使用新的文件名，避免覆盖已有数据库");
+    QTemporaryDir staging(QFileInfo(path).absolutePath()+"/.scale-XXXXXX");
+    if (!staging.isValid()) return QStringLiteral("无法创建临时目录");
+    const auto temp=staging.filePath("public.sqlite");
+    const auto connection=uuid();
+    QString error;
+    {
+        auto db=QSqlDatabase::addDatabase("QSQLITE",connection);
+        db.setDatabaseName(temp);
+        try {
+            if (!db.open()) throw db.lastError().text();
+            for (const auto &statement:QString::fromUtf8(resource("spec/sqlite.sql")).split(';'))
+                if (!statement.trimmed().isEmpty()) run(db,statement);
+            auto fk=run(db,"PRAGMA foreign_keys");
+            if (!fk.next() || !fk.value(0).toBool()) throw QStringLiteral("导出库外键未启用");
+            fk.finish();
+            run(db,"ATTACH DATABASE ? AS localdb",{QFileInfo(source.databaseName()).absoluteFilePath()});
+            run(db,"BEGIN");
+            run(db,"CREATE TEMP TABLE selected(id TEXT PRIMARY KEY)");
+            for (const auto &id:ids) run(db,"INSERT OR IGNORE INTO selected VALUES(?)",{id});
+            run(db,"INSERT INTO main.scale_response "
+                "SELECT r.hospital_id,r.response_id,r.patient_id,r.scale_code,r.assessment_date,r.revision "
+                "FROM selected s JOIN localdb.assessment_response_map m ON m.assessment=s.id "
+                "JOIN localdb.unified_history h ON h.assessment=m.assessment "
+                "JOIN localdb.scale_response r ON r.hospital_id=h.hospital AND r.response_id=m.response "
+                "WHERE m.live=1 AND h.active=1");
+            if (!run(db,"SELECT 1 FROM main.scale_response LIMIT 1").next())
+                throw QStringLiteral("所选记录没有生效的公共答卷，请核对核心字段");
+            run(db,"INSERT INTO main.scale_result "
+                "SELECT d.hospital_id,d.response_id,d.field_code,d.occurrence_key,d.purpose,d.value_type,"
+                "d.value,d.answer_state,d.option_code FROM localdb.scale_result d "
+                "JOIN main.scale_response r USING(hospital_id,response_id)");
+            run(db,"COMMIT");
+        } catch (const QString &message) {
+            db.rollback();
+            error=message;
+        }
+        db.close();
+    }
+    QSqlDatabase::removeDatabase(connection);
+    if (error.isEmpty() && !QFile::rename(temp,path)) return QStringLiteral("保存共享数据库失败");
+    return error;
+}
+
 QString install(QSqlDatabase db)
 {
     try {
@@ -218,7 +281,19 @@ QString install(QSqlDatabase db)
         if (!info.next() || !info.value(1).toBool()) throw QStringLiteral("SQLite JSON 不可用");
         qInfo()<<"SQLite"<<info.value(0).toString();
         run(db,"CREATE TABLE IF NOT EXISTS unified_version(version TEXT PRIMARY KEY)");
-        if (run(db,"SELECT 1 FROM unified_version WHERE version='1.0.0'").next()) return {};
+        if (run(db,"SELECT 1 FROM unified_version WHERE version='1.0.0'").next()) {
+            if (!run(db,"SELECT 1 FROM unified_version WHERE version='bindings-3'").next()) {
+                auto pending=run(db,"SELECT a.assessmentId,h.revision FROM assessments a "
+                    "JOIN unified_history h ON a.assessmentId=h.assessment WHERE h.active=1 "
+                    "AND a.status='Submitted' AND a.scaleCode IN ('SCD','EHI','MES','RBDSQ')");
+                QList<QPair<QString,int>> updates;
+                while (pending.next()) updates.append({pending.value(0).toString(),pending.value(1).toInt()});
+                pending.finish();
+                for (const auto &update:updates) publish(db,update.first,true,update.second);
+                run(db,"INSERT INTO unified_version VALUES('bindings-3')");
+            }
+            return {};
+        }
         for (auto sql:QString::fromUtf8(resource("spec/sqlite.sql")).split(';')) {
             sql=sql.trimmed();
             if (!sql.isEmpty() && sql!="BEGIN" && sql!="COMMIT" && !sql.startsWith("PRAGMA")) run(db,sql);
@@ -228,7 +303,7 @@ QString install(QSqlDatabase db)
         run(db,"CREATE TABLE assessment_response_map(assessment TEXT,scale TEXT,response TEXT,revision INTEGER,live INTEGER,PRIMARY KEY(assessment,scale))");
         auto records=run(db,"SELECT assessmentId FROM assessments WHERE status='Submitted'");
         while (records.next()) publish(db,records.value(0).toString(),true,-1);
-        run(db,"INSERT INTO unified_version VALUES('1.0.0')");
+        run(db,"INSERT INTO unified_version VALUES('1.0.0'),('bindings-3')");
         return {};
     } catch (const QString &error) { return error; }
 }

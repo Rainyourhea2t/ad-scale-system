@@ -38,7 +38,7 @@ static QJsonObject completeAnswers()
     return {{"1", 0}, {"3-2", 0}, {"4-1", 0}, {"4-2", 0}, {"4-3", 0}, {"4-4", 0},
             {"4-5", 0}, {"4-6", 0}, {"5", 0}, {"6-1", 0}, {"6-2", 0}, {"6-3", 0},
             {"7-1", 0}, {"8-2", 0}, {"9-1", 0}, {"9-2", 0}, {"9-3", 0}, {"9-4", 0},
-            {"10-1", 0}, {"10-2", 0}, {"T01", "09:00"}, {"T02", "09:20"}, {"S01", 25.5}};
+            {"10-1", 0}, {"10-2", 0}, {"T01", "09:00"}, {"T02", "09:20"}, {"S01", 25.0}};
 }
 
 static void testAnswerRules()
@@ -72,8 +72,8 @@ static void testAnswerRules()
                         QStringLiteral("answers.") + it.key());
         }
     }
-    for (double score : {0.0, 25.5, 30.0}) expect(validate({{"S01", score}}).ok(), "valid manual total rejected");
-    for (const QJsonValue& bad : {QJsonValue(-0.1), QJsonValue(30.1), QJsonValue("30"), QJsonValue(false)}) {
+    for (double score : {0.0, 25.0, 30.0}) expect(validate({{"S01", score}}).ok(), "valid manual total rejected");
+    for (const QJsonValue& bad : {QJsonValue(-0.1), QJsonValue(30.1), QJsonValue(25.5), QJsonValue("30"), QJsonValue(false)}) {
         expectError(validate({{"S01", bad}}), ErrorCode::ValidationError, QStringLiteral("answers.S01"));
     }
     for (const QString& text : {QStringLiteral("24:00"), QStringLiteral("09:60"), QStringLiteral("9:00"),

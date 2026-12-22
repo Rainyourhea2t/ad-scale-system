@@ -18,37 +18,37 @@ AVLTH,N3,第 3 轮正确词数,number,,avlt,n3_correct,第三次学习后回忆 
 AVLTH,N4,第 4 轮正确词数,number,,avlt,n4_correct,5 分钟回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
 AVLTH,N5,第 5 轮正确词数,number,,avlt,n5_correct,20 分钟回忆 · 正确回忆数,number,,,0,12,0,derived,按公共类型校验,已配置,,否
 AVLTH,N6,第 6 轮正确词数,number,,avlt,n6_correct,分类提示回忆合计,number,,,0,12,0,derived,按公共类型校验,已配置,,否
-AVLTH,N7,第 7 轮正确词数,number,,avlt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,1,条目 1 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,2,条目 2 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,3,条目 3 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,4,条目 4 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,5,条目 5 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,6,条目 6 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,7,条目 7 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,8,条目 8 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,9,条目 9 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,10,条目 10 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,11,条目 11 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,12,条目 12 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,13,条目 13 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,14,条目 14 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,15,条目 15 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,16,条目 16 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,17,条目 17 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,18,条目 18 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,19,条目 19 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,20,条目 20 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,21,条目 21 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,22,条目 22 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,23,条目 23 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,24,条目 24 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,25,条目 25 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,26,条目 26 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,27,条目 27 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,28,条目 28 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,29,条目 29 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-BNT,30,条目 30 得分,number,,bnt,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+AVLTH,N7,第 7 轮正确词数,number,,avlt,,,,,,,,,,,仅本地,N7 合计无法分解成左右栏正确数,否
+BNT,1,条目 1 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,2,条目 2 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,3,条目 3 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,4,条目 4 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,5,条目 5 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,6,条目 6 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,7,条目 7 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,8,条目 8 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,9,条目 9 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,10,条目 10 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,11,条目 11 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,12,条目 12 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,13,条目 13 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,14,条目 14 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,15,条目 15 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,16,条目 16 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,17,条目 17 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,18,条目 18 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,19,条目 19 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,20,条目 20 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,21,条目 21 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,22,条目 22 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,23,条目 23 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,24,条目 24 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,25,条目 25 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,26,条目 26 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,27,条目 27 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,28,条目 28 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,29,条目 29 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
+BNT,30,条目 30 得分,number,,bnt,,,,,,,,,,,仅本地,条目分不能反推首次原答、提示后原答或再认,否
 BNT,S01,人工录入总分,number,,bnt,total,命名总分,number,,,0,30,0,derived,按公共类型校验,已配置,,否
 CDR,1,记忆,number,,cdr,memory_level,记忆力,number,,,0,3,,rating,按公共类型校验,已配置,,否
 CDR,2,定向力,number,,cdr,orientation_level,定向力,number,,,0,3,,rating,按公共类型校验,已配置,,否
@@ -70,27 +70,27 @@ ECOG,9,条目 9 得分,number,,ecog,q9,保持工作和生活环境的整洁,choi
 ECOG,10,条目 10 得分,number,,ecog,q10,准确、有条不紊地记账而不出错,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
 ECOG,11,条目 11 得分,number,,ecog,q11,能同时做两件事（比如一边看电视一边打毛线）,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
 ECOG,12,条目 12 得分,number,,ecog,q12,烧饭或工作的同时能说话,choice,"[[""1"",""比 10 年前的状况要好，或跟 10 年前差不多"",null],[""2"",""好像差一点，或偶尔差一点"",null],[""3"",""肯定差一点"",null],[""4"",""差多了，或明显减退"",null],[""NA"",""不知道，无法判断，或患者从不做该事"",""na""]]",,,,,response,按公共类型校验,已配置,,否
-ECOG,MEAN,人工录入平均分,number,,ecog,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.1.L,动作 1 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.1.R,动作 1 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.2.L,动作 2 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.2.R,动作 2 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.3.L,动作 3 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.3.R,动作 3 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.4.L,动作 4 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.4.R,动作 4 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.5.L,动作 5 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.5.R,动作 5 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.6.L,动作 6 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.6.R,动作 6 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.7.L,动作 7 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.7.R,动作 7 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.8.L,动作 8 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.8.R,动作 8 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.9.L,动作 9 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.9.R,动作 9 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.10.L,动作 10 左手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-EHI,F11.10.R,动作 10 右手得分,number,,handedness,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+ECOG,MEAN,人工录入平均分,number,,ecog,,,,,,,,,,,仅本地,平均分不能替代项目分之和,否
+EHI,F11.1.L,动作 1 左手得分,number,,handedness,movements[write].hand,各项动作的用手情况 / 写字 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.1.R,动作 1 右手得分,number,,handedness,movements[write].hand,各项动作的用手情况 / 写字 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.2.L,动作 2 左手得分,number,,handedness,movements[draw].hand,各项动作的用手情况 / 画画 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.2.R,动作 2 右手得分,number,,handedness,movements[draw].hand,各项动作的用手情况 / 画画 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.3.L,动作 3 左手得分,number,,handedness,movements[throw].hand,各项动作的用手情况 / 扔东西 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.3.R,动作 3 右手得分,number,,handedness,movements[throw].hand,各项动作的用手情况 / 扔东西 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.4.L,动作 4 左手得分,number,,handedness,movements[scissors].hand,各项动作的用手情况 / 用剪子 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.4.R,动作 4 右手得分,number,,handedness,movements[scissors].hand,各项动作的用手情况 / 用剪子 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.5.L,动作 5 左手得分,number,,handedness,movements[brush].hand,各项动作的用手情况 / 刷牙 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.5.R,动作 5 右手得分,number,,handedness,movements[brush].hand,各项动作的用手情况 / 刷牙 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.6.L,动作 6 左手得分,number,,handedness,movements[knife].hand,各项动作的用手情况 / 用刀子 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.6.R,动作 6 右手得分,number,,handedness,movements[knife].hand,各项动作的用手情况 / 用刀子 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.7.L,动作 7 左手得分,number,,handedness,movements[spoon].hand,各项动作的用手情况 / 用勺子 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.7.R,动作 7 右手得分,number,,handedness,movements[spoon].hand,各项动作的用手情况 / 用勺子 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.8.L,动作 8 左手得分,number,,handedness,movements[comb].hand,各项动作的用手情况 / 梳头 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.8.R,动作 8 右手得分,number,,handedness,movements[comb].hand,各项动作的用手情况 / 梳头 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.9.L,动作 9 左手得分,number,,handedness,movements[match].hand,各项动作的用手情况 / 划火柴 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.9.R,动作 9 右手得分,number,,handedness,movements[match].hand,各项动作的用手情况 / 划火柴 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.10.L,动作 10 左手得分,number,,handedness,movements[lid].hand,各项动作的用手情况 / 打开瓶盖 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
+EHI,F11.10.R,动作 10 右手得分,number,,handedness,movements[lid].hand,各项动作的用手情况 / 打开瓶盖 / 用手情况,choice,"[[""2/0"",""左手（左 2 分，右 0 分）"",null],[""1/1"",""左右手均可（各 1 分）"",null],[""0/2"",""右手（左 0 分，右 2 分）"",null]]",,,,,response,左右手配对 2/0、1/1、0/2,已配置,,否
 EHI,S01,人工录入总分,number,,handedness,laterality_index,利手指数（量表得分）,number,,,-100,100,,derived,按公共类型校验,已配置,,否
 ESS,1,条目 1 得分,number,,ess,situations[q1].response,八种情境下打瞌睡的可能性 / 坐着阅读书刊时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
 ESS,2,条目 2 得分,number,,ess,situations[q2].response,八种情境下打瞌睡的可能性 / 看电视时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
@@ -100,7 +100,7 @@ ESS,5,条目 5 得分,number,,ess,situations[q5].response,八种情境下打瞌�
 ESS,6,条目 6 得分,number,,ess,situations[q6].response,八种情境下打瞌睡的可能性 / 坐着与人谈话时,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
 ESS,7,条目 7 得分,number,,ess,situations[q7].response,八种情境下打瞌睡的可能性 / 未饮酒午餐后安静地坐着,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
 ESS,8,条目 8 得分,number,,ess,situations[q8].response,八种情境下打瞌睡的可能性 / 遇到堵车，在停车的几分钟里,choice,"[[""0"",""不会打瞌睡"",null],[""1"",""打瞌睡的可能性很小"",null],[""2"",""打瞌睡的可能性中等"",null],[""3"",""很可能打瞌睡"",null]]",,,,,response,按公共类型校验,已配置,,否
-ESS,S01,人工录入总分,number,,ess,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+ESS,S01,人工录入总分,number,,ess,,,,,,,,,,,仅本地,字典只提供八个情境的作答字段,否
 FAQ,1,条目 1 得分,number,,faq,q1,使用电话或手机,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
 FAQ,2,条目 2 得分,number,,faq,q2,整理家庭物品井井有条、不凌乱,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
 FAQ,3,条目 3 得分,number,,faq,q3,自行购物（如购买衣服、食品及家庭用品）,choice,"[[""0"",""没有任何困难，能独立完成，不需他人帮助"",null],[""1"",""有些困难，需要他人指导或监督"",null],[""2"",""需要帮助才能完成，部分依赖"",null],[""3"",""本人无法完成，或完全由他人代替完成"",null],[""NA"",""不适合或从来不做"",""na""]]",,,,,response,按公共类型校验,已配置,,否
@@ -164,21 +164,21 @@ HAMD17,F9_SCORE,HAMD抑郁量表总分,number,0‑52分,hamd17,total,总分,numb
 MES,N1,条目 N1 得分,number,,mes,n1_score,第 1 轮学习得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
 MES,N2,条目 N2 得分,number,,mes,n2_score,第 2 轮学习得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
 MES,N3,条目 N3 得分,number,,mes,n3_score,第 3 轮学习得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
-MES,2,条目 2 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,3,条目 3 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,4,条目 4 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.1.R,手指动作 1 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.1.L,手指动作 1 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.2.R,手指动作 2 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.2.L,手指动作 2 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.3.R,手指动作 3 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.3.L,手指动作 3 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.4.R,手指动作 4 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.4.L,手指动作 4 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.5.R,手指动作 5 右手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,5.5.L,手指动作 5 左手得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,6,条目 6 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-MES,7,条目 7 得分,number,,mes,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+MES,2,条目 2 得分,number,,mes,kitchen_score,厨房词语流畅性得分,number,,,0,10,0,response,按公共类型校验,已配置,,否
+MES,3,条目 3 得分,number,,mes,conflict_score,矛盾刺激得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
+MES,4,条目 4 得分,number,,mes,short_score,短延迟回忆得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
+MES,5.1.R,手指动作 1 右手得分,number,,mes,touch_right_score,拇指连续触四指尖（右手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.1.L,手指动作 1 左手得分,number,,mes,touch_left_score,拇指连续触四指尖（左手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.2.R,手指动作 2 右手得分,number,,mes,scissors_right_score,剪刀状（右手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.2.L,手指动作 2 左手得分,number,,mes,scissors_left_score,剪刀状（左手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.3.R,手指动作 3 右手得分,number,,mes,tube_right_score,眼前—同侧耳—嘴前（右手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.3.L,手指动作 3 左手得分,number,,mes,tube_left_score,眼前—同侧耳—嘴前（左手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.4.R,手指动作 4 右手得分,number,,mes,cross_right_score,画十字（右手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.4.L,手指动作 4 左手得分,number,,mes,cross_left_score,画十字（左手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.5.R,手指动作 5 右手得分,number,,mes,fist_right_score,握拳—掌缘—平放（右手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,5.5.L,手指动作 5 左手得分,number,,mes,fist_left_score,握拳—掌缘—平放（左手）得分,number,,,0,2,0,derived,按公共类型校验,已配置,,否
+MES,6,条目 6 得分,number,,mes,stop_score,敲／不敲得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
+MES,7,条目 7 得分,number,,mes,long_score,长延迟回忆得分,number,,,0,10,0,derived,按公共类型校验,已配置,,否
 MES,S01,人工录入总分,number,,mes,total_score,MES 总分,number,,,0,100,0,derived,按公共类型校验,已配置,,否
 MMSE,2.1,条目 2.1 得分,number,,mmse,score_01,哪一年？,number,,,0,1,0,response,按公共类型校验,已配置,,否
 MMSE,2.2,条目 2.2 得分,number,,mmse,score_02,什么季节？,number,,,0,1,0,response,按公共类型校验,已配置,,否
@@ -297,7 +297,7 @@ NPI,12.distress,症状 12 照料苦恼,number,,npi,symptoms[q12].distress,近一
 PSQI,1,上床时间,time,,psqi,q1,过去 1 个月，你晚上通常几点上床睡觉？,time,,,,,,response,补秒,已配置,,否
 PSQI,2,入睡耗时（分钟）,number,,psqi,q2,近 1 个月，从上床到睡着通常需要几分钟？,number,,分钟,0,1440,0,response,按公共类型校验,已配置,,否
 PSQI,3,起床时间,time,,psqi,q3,过去 1 个月，你早上通常几点起床？,time,,,,,,response,补秒,已配置,,否
-PSQI,4,实际睡眠时长（小时）,number,,psqi,q4,近 1 个月，每晚通常实际睡了几小时？不包括躺在床上没睡着的时间。,duration,,秒,,86400,,response,小时乘3600，非整秒保留本地,已配置,,否
+PSQI,4,实际睡眠时长（小时）,number,小时，换算后须为整秒,psqi,q4,近 1 个月，每晚通常实际睡了几小时？不包括躺在床上没睡着的时间。,duration,,秒,,86400,,response,小时乘3600，非整秒保留本地,已配置,,否
 PSQI,FACTOR_A,睡眠质量,number,,psqi,sleep_quality_score,睡眠质量得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
 PSQI,FACTOR_B,入睡时间,number,,psqi,sleep_latency_score,入睡时间得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
 PSQI,FACTOR_C,睡眠时间,number,,psqi,sleep_duration_score,睡眠时间得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
@@ -306,25 +306,25 @@ PSQI,FACTOR_E,睡眠障碍,number,,psqi,sleep_disturbances_score,睡眠障碍得
 PSQI,FACTOR_F,催眠药物,number,,psqi,sleeping_medication_score,催眠药物得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
 PSQI,FACTOR_G,日间功能障碍,number,,psqi,daytime_dysfunction_score,日间功能障碍得分,number,,,0,3,0,rating,按公共类型校验,已配置,,否
 PSQI,S01,人工录入总分,number,,psqi,total_score,总分,number,,,0,21,0,rating,按公共类型校验,已配置,,否
-RBDSQ,1,条目 1 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,2,条目 2 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,3,条目 3 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,4,条目 4 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,5,条目 5 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,6.1,条目 6.1 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,6.2,条目 6.2 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,6.3,条目 6.3 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,6.4,条目 6.4 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,7,条目 7 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,8,条目 8 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,9,条目 9 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
-RBDSQ,10,条目 10 得分,number,,rbdsq,,,,,,,,,,,仅本地,需确认原始回答与评分对应关系或单位,否
+RBDSQ,1,条目 1 得分,number,,rbdsq,q1,我有时做很生动的梦,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,2,条目 2 得分,number,,rbdsq,q2,我的梦里常出现攻击或暴力行为,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,3,条目 3 得分,number,,rbdsq,q3,我睡着后所做的动作大部分与我的梦境一致,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,4,条目 4 得分,number,,rbdsq,q4,我知道睡着时我的手或脚会动,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,5,条目 5 得分,number,,rbdsq,q5,患者睡着时曾伤到或险些伤到自己或床伴,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,6.1,条目 6.1 得分,number,,rbdsq,q6_1,患者睡着时说梦话、大声哭喊、咒骂或大笑,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,6.2,条目 6.2 得分,number,,rbdsq,q6_2,患者睡着时突发肢体大动作，如打斗,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,6.3,条目 6.3 得分,number,,rbdsq,q6_3,患者睡着时做出不必要的手势或复杂动作，如挥手、敬礼、拍蚊子或把手伸到床外,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,6.4,条目 6.4 得分,number,,rbdsq,q6_4,患者睡着时有东西掉下床，如床头灯、书或眼镜,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,7,条目 7 得分,number,,rbdsq,q7,我曾被自己睡着后做出的动作惊醒,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,8,条目 8 得分,number,,rbdsq,q8,醒后梦的大部分内容我记得很清楚,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,9,条目 9 得分,number,,rbdsq,q9,我的睡眠常受上述情况影响,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
+RBDSQ,10,条目 10 得分,number,,rbdsq,q10,我曾患或正患神经系统疾病（如脑卒中，脑外伤后帕金森综合征，不安腿综合征，发作性睡病，抑郁，癫痫，脑炎等）,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,按公共类型校验,已配置,,否
 RBDSQ,S01,人工录入总分,number,,rbdsq,total_score,总分（0–13 分）,number,,,0,13,0,rating,按公共类型校验,已配置,,否
 SCD,P01,患者姓名,text,中文,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
 SCD,P02,身份证号码,text,18位身份证,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
 SCD,P03,地址,text,住址文字描述,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
 SCD,P04,研究者姓名,text,中文,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
-SCD,P05,开始日期,date,YYYY‑MM‑DD,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
+SCD,P05,开始日期,date,YYYY‑MM‑DD,baseline_profile,start_date,开始日期,date,,,,,,response,按公共类型校验,已配置,,否
 SCD,P06,诊断(表头备注),text,文字描述,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
 SCD,P07,研究单位,text,机构名称,baseline_profile,,,,,,,,,,private,仅本地,隐私或本地管理信息,是
 SCD,A1,性别,choice,1=男，2=女,baseline_profile,a1,性别,choice,"[[""1"",""男"",null],[""2"",""女"",null]]",,,,,response,按公共类型校验,已配置,,否
@@ -463,3 +463,499 @@ SCDQ9,D_SCORE,SCD‑Q9总分,number,0‑9分,scd_q9,total,总分（0–9 分）,
 STT,A_SECONDS,STT-A 耗时（秒）,number,,stt,a_test_elapsed,A 正式耗时,duration,,秒,,,,response,按公共类型校验,已配置,,否
 STT,B_SECONDS,STT-B 耗时（秒）,number,,stt,b_test_elapsed,B 正式耗时,duration,,秒,,,,response,按公共类型校验,已配置,,否
 VFT,COUNT,一分钟正确动物名词数量,number,,vft,correct_count,词语流畅性得分（正确数量）,number,,,0,,0,rating,按公共类型校验,已配置,,否
+ADASCOG,paper.adas_cog.q1_r1[w01].recalled,单词回忆 · 测试 1 / 家庭 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w01].recalled,单词回忆 · 测试 1 / 家庭 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w02].recalled,单词回忆 · 测试 1 / 硬币 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w02].recalled,单词回忆 · 测试 1 / 硬币 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w03].recalled,单词回忆 · 测试 1 / 铁路 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w03].recalled,单词回忆 · 测试 1 / 铁路 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w04].recalled,单词回忆 · 测试 1 / 儿童 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w04].recalled,单词回忆 · 测试 1 / 儿童 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w05].recalled,单词回忆 · 测试 1 / 军队 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w05].recalled,单词回忆 · 测试 1 / 军队 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w06].recalled,单词回忆 · 测试 1 / 旗子 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w06].recalled,单词回忆 · 测试 1 / 旗子 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w07].recalled,单词回忆 · 测试 1 / 皮肤 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w07].recalled,单词回忆 · 测试 1 / 皮肤 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w08].recalled,单词回忆 · 测试 1 / 图书馆 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w08].recalled,单词回忆 · 测试 1 / 图书馆 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w09].recalled,单词回忆 · 测试 1 / 麦子 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w09].recalled,单词回忆 · 测试 1 / 麦子 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1[w10].recalled,单词回忆 · 测试 1 / 海洋 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r1[w10].recalled,单词回忆 · 测试 1 / 海洋 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r1_missed,测试 1 未能回忆单词数,number,ADAS-Cog P1,adas_cog,q1_r1_missed,测试 1 未能回忆单词数,number,,,0,10,0,derived,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w01].recalled,单词回忆 · 测试 2 / 皮肤 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w01].recalled,单词回忆 · 测试 2 / 皮肤 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w02].recalled,单词回忆 · 测试 2 / 儿童 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w02].recalled,单词回忆 · 测试 2 / 儿童 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w03].recalled,单词回忆 · 测试 2 / 家庭 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w03].recalled,单词回忆 · 测试 2 / 家庭 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w04].recalled,单词回忆 · 测试 2 / 军队 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w04].recalled,单词回忆 · 测试 2 / 军队 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w05].recalled,单词回忆 · 测试 2 / 硬币 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w05].recalled,单词回忆 · 测试 2 / 硬币 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w06].recalled,单词回忆 · 测试 2 / 铁路 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w06].recalled,单词回忆 · 测试 2 / 铁路 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w07].recalled,单词回忆 · 测试 2 / 麦子 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w07].recalled,单词回忆 · 测试 2 / 麦子 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w08].recalled,单词回忆 · 测试 2 / 旗子 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w08].recalled,单词回忆 · 测试 2 / 旗子 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w09].recalled,单词回忆 · 测试 2 / 图书馆 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w09].recalled,单词回忆 · 测试 2 / 图书馆 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2[w10].recalled,单词回忆 · 测试 2 / 海洋 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r2[w10].recalled,单词回忆 · 测试 2 / 海洋 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r2_missed,测试 2 未能回忆单词数,number,ADAS-Cog P1,adas_cog,q1_r2_missed,测试 2 未能回忆单词数,number,,,0,10,0,derived,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w01].recalled,单词回忆 · 测试 3 / 铁路 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w01].recalled,单词回忆 · 测试 3 / 铁路 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w02].recalled,单词回忆 · 测试 3 / 儿童 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w02].recalled,单词回忆 · 测试 3 / 儿童 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w03].recalled,单词回忆 · 测试 3 / 硬币 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w03].recalled,单词回忆 · 测试 3 / 硬币 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w04].recalled,单词回忆 · 测试 3 / 旗子 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w04].recalled,单词回忆 · 测试 3 / 旗子 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w05].recalled,单词回忆 · 测试 3 / 皮肤 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w05].recalled,单词回忆 · 测试 3 / 皮肤 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w06].recalled,单词回忆 · 测试 3 / 图书馆 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w06].recalled,单词回忆 · 测试 3 / 图书馆 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w07].recalled,单词回忆 · 测试 3 / 海洋 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w07].recalled,单词回忆 · 测试 3 / 海洋 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w08].recalled,单词回忆 · 测试 3 / 麦子 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w08].recalled,单词回忆 · 测试 3 / 麦子 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w09].recalled,单词回忆 · 测试 3 / 家庭 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w09].recalled,单词回忆 · 测试 3 / 家庭 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3[w10].recalled,单词回忆 · 测试 3 / 军队 / 是否能回忆,choice,ADAS-Cog P1,adas_cog,q1_r3[w10].recalled,单词回忆 · 测试 3 / 军队 / 是否能回忆,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q1_r3_missed,测试 3 未能回忆单词数,number,ADAS-Cog P1,adas_cog,q1_r3_missed,测试 3 未能回忆单词数,number,,,0,10,0,derived,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n01].judgment,命名物体或手指 / 花（生长在花园里的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n01].judgment,命名物体或手指 / 花（生长在花园里的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n02].judgment,命名物体或手指 / 椅子（用来坐的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n02].judgment,命名物体或手指 / 椅子（用来坐的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n03].judgment,命名物体或手指 / 哨子（吹气时能发出声音的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n03].judgment,命名物体或手指 / 哨子（吹气时能发出声音的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n04].judgment,命名物体或手指 / 铅笔（用来写字的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n04].judgment,命名物体或手指 / 铅笔（用来写字的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n05].judgment,命名物体或手指 / 拨浪鼓（婴儿玩的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n05].judgment,命名物体或手指 / 拨浪鼓（婴儿玩的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n06].judgment,命名物体或手指 / 假面具（隐藏你的脸的东西） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n06].judgment,命名物体或手指 / 假面具（隐藏你的脸的东西） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n07].judgment,命名物体或手指 / 剪刀（裁纸用的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n07].judgment,命名物体或手指 / 剪刀（裁纸用的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n08].judgment,命名物体或手指 / 梳子（用来整理头发的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n08].judgment,命名物体或手指 / 梳子（用来整理头发的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n09].judgment,命名物体或手指 / 钱包（放钞票用的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n09].judgment,命名物体或手指 / 钱包（放钞票用的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n10].judgment,命名物体或手指 / 口琴（一种乐器） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n10].judgment,命名物体或手指 / 口琴（一种乐器） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n11].judgment,命名物体或手指 / 听诊器（医生用来查你的心脏的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n11].judgment,命名物体或手指 / 听诊器（医生用来查你的心脏的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n12].judgment,命名物体或手指 / 夹具（夹食物用的） / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n12].judgment,命名物体或手指 / 夹具（夹食物用的） / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n13].judgment,命名物体或手指 / 拇指 / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n13].judgment,命名物体或手指 / 拇指 / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n14].judgment,命名物体或手指 / 食指 / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n14].judgment,命名物体或手指 / 食指 / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n15].judgment,命名物体或手指 / 中指 / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n15].judgment,命名物体或手指 / 中指 / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n16].judgment,命名物体或手指 / 无名指 / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n16].judgment,命名物体或手指 / 无名指 / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q2_objects[n17].judgment,命名物体或手指 / 小指 / 是否正确,choice,ADAS-Cog P2,adas_cog,q2_objects[n17].judgment,命名物体或手指 / 小指 / 是否正确,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q3_step1,握拳,choice,ADAS-Cog P2,adas_cog,q3_step1,握拳,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q3_step2,指指屋顶，然后指指地板,choice,ADAS-Cog P2,adas_cog,q3_step2,指指屋顶，然后指指地板,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q3_step3,将铅笔放在卡片上面，然后再拿回来,choice,ADAS-Cog P2,adas_cog,q3_step3,将铅笔放在卡片上面，然后再拿回来,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q3_step4,将手表放在铅笔的另一边并且将卡片翻过来,choice,ADAS-Cog P2,adas_cog,q3_step4,将手表放在铅笔的另一边并且将卡片翻过来,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q3_step5,用一只手的两个手指拍每个肩膀两次，并且眨眨眼睛,choice,ADAS-Cog P2,adas_cog,q3_step5,用一只手的两个手指拍每个肩膀两次，并且眨眨眼睛,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q5_step1,叠信纸,choice,ADAS-Cog P2,adas_cog,q5_step1,叠信纸,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q5_step2,将信纸装进信封,choice,ADAS-Cog P2,adas_cog,q5_step2,将信纸装进信封,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q5_step3,封好信封,choice,ADAS-Cog P2,adas_cog,q5_step3,封好信封,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q5_step4,写好信封的地址,choice,ADAS-Cog P2,adas_cog,q5_step4,写好信封的地址,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q5_step5,说出贴邮票的地方,choice,ADAS-Cog P2,adas_cog,q5_step5,说出贴邮票的地方,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part1,你叫什么名字？,choice,ADAS-Cog P3,adas_cog,q6_part1,你叫什么名字？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part2,现在是几月？,choice,ADAS-Cog P3,adas_cog,q6_part2,现在是几月？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part3,今天是几号？,choice,ADAS-Cog P3,adas_cog,q6_part3,今天是几号？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part4,现在是哪年？,choice,ADAS-Cog P3,adas_cog,q6_part4,现在是哪年？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part5,今天是星期几？,choice,ADAS-Cog P3,adas_cog,q6_part5,今天是星期几？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part6,现在是什么季节？,choice,ADAS-Cog P3,adas_cog,q6_part6,现在是什么季节？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part7,这个地方叫什么名字？,choice,ADAS-Cog P3,adas_cog,q6_part7,这个地方叫什么名字？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q6_part8,现在几点了？,choice,ADAS-Cog P3,adas_cog,q6_part8,现在几点了？,choice,"[[""1"",""对"",null],[""0"",""错"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w01].seen,单词辨认 · 第 1 试 / 寂静（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w01].seen,单词辨认 · 第 1 试 / 寂静（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w02].seen,单词辨认 · 第 1 试 / 肘 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w02].seen,单词辨认 · 第 1 试 / 肘 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w03].seen,单词辨认 · 第 1 试 / 女儿（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w03].seen,单词辨认 · 第 1 试 / 女儿（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w04].seen,单词辨认 · 第 1 试 / 粉末 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w04].seen,单词辨认 · 第 1 试 / 粉末 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w05].seen,单词辨认 · 第 1 试 / 运河 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w05].seen,单词辨认 · 第 1 试 / 运河 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w06].seen,单词辨认 · 第 1 试 / 前额（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w06].seen,单词辨认 · 第 1 试 / 前额（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w07].seen,单词辨认 · 第 1 试 / 老虎（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w07].seen,单词辨认 · 第 1 试 / 老虎（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w08].seen,单词辨认 · 第 1 试 / 黎明（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w08].seen,单词辨认 · 第 1 试 / 黎明（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w09].seen,单词辨认 · 第 1 试 / 龙 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w09].seen,单词辨认 · 第 1 试 / 龙 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w10].seen,单词辨认 · 第 1 试 / 卧室 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w10].seen,单词辨认 · 第 1 试 / 卧室 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w11].seen,单词辨认 · 第 1 试 / 姐姐 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w11].seen,单词辨认 · 第 1 试 / 姐姐 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w12].seen,单词辨认 · 第 1 试 / 乞丐（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w12].seen,单词辨认 · 第 1 试 / 乞丐（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w13].seen,单词辨认 · 第 1 试 / 回声（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w13].seen,单词辨认 · 第 1 试 / 回声（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w14].seen,单词辨认 · 第 1 试 / 侄子 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w14].seen,单词辨认 · 第 1 试 / 侄子 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w15].seen,单词辨认 · 第 1 试 / 义务 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w15].seen,单词辨认 · 第 1 试 / 义务 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w16].seen,单词辨认 · 第 1 试 / 村庄（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w16].seen,单词辨认 · 第 1 试 / 村庄（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w17].seen,单词辨认 · 第 1 试 / 角落（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w17].seen,单词辨认 · 第 1 试 / 角落（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w18].seen,单词辨认 · 第 1 试 / 橄榄树 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w18].seen,单词辨认 · 第 1 试 / 橄榄树 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w19].seen,单词辨认 · 第 1 试 / 音乐 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w19].seen,单词辨认 · 第 1 试 / 音乐 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w20].seen,单词辨认 · 第 1 试 / 勇气（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w20].seen,单词辨认 · 第 1 试 / 勇气（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w21].seen,单词辨认 · 第 1 试 / 容器（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w21].seen,单词辨认 · 第 1 试 / 容器（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w22].seen,单词辨认 · 第 1 试 / 丝带 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w22].seen,单词辨认 · 第 1 试 / 丝带 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w23].seen,单词辨认 · 第 1 试 / 物体（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w23].seen,单词辨认 · 第 1 试 / 物体（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1[w24].seen,单词辨认 · 第 1 试 / 项链 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r1[w24].seen,单词辨认 · 第 1 试 / 项链 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r1_target_errors,第 1 试答错的目标词数,number,ADAS-Cog P4,adas_cog,q7_r1_target_errors,第 1 试答错的目标词数,number,,,0,12,0,derived,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w01].seen,单词辨认 · 第 2 试 / 气泡 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w01].seen,单词辨认 · 第 2 试 / 气泡 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w02].seen,单词辨认 · 第 2 试 / 角落（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w02].seen,单词辨认 · 第 2 试 / 角落（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w03].seen,单词辨认 · 第 2 试 / 珠宝 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w03].seen,单词辨认 · 第 2 试 / 珠宝 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w04].seen,单词辨认 · 第 2 试 / 淋浴器 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w04].seen,单词辨认 · 第 2 试 / 淋浴器 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w05].seen,单词辨认 · 第 2 试 / 村庄（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w05].seen,单词辨认 · 第 2 试 / 村庄（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w06].seen,单词辨认 · 第 2 试 / 前额（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w06].seen,单词辨认 · 第 2 试 / 前额（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w07].seen,单词辨认 · 第 2 试 / 寂静（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w07].seen,单词辨认 · 第 2 试 / 寂静（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w08].seen,单词辨认 · 第 2 试 / 老虎（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w08].seen,单词辨认 · 第 2 试 / 老虎（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w09].seen,单词辨认 · 第 2 试 / 会议 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w09].seen,单词辨认 · 第 2 试 / 会议 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w10].seen,单词辨认 · 第 2 试 / 容器（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w10].seen,单词辨认 · 第 2 试 / 容器（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w11].seen,单词辨认 · 第 2 试 / 汽车 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w11].seen,单词辨认 · 第 2 试 / 汽车 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w12].seen,单词辨认 · 第 2 试 / 洋葱 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w12].seen,单词辨认 · 第 2 试 / 洋葱 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w13].seen,单词辨认 · 第 2 试 / 乞丐（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w13].seen,单词辨认 · 第 2 试 / 乞丐（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w14].seen,单词辨认 · 第 2 试 / 警报 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w14].seen,单词辨认 · 第 2 试 / 警报 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w15].seen,单词辨认 · 第 2 试 / 回声（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w15].seen,单词辨认 · 第 2 试 / 回声（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w16].seen,单词辨认 · 第 2 试 / 勇气（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w16].seen,单词辨认 · 第 2 试 / 勇气（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w17].seen,单词辨认 · 第 2 试 / 女儿（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w17].seen,单词辨认 · 第 2 试 / 女儿（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w18].seen,单词辨认 · 第 2 试 / 物体（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w18].seen,单词辨认 · 第 2 试 / 物体（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w19].seen,单词辨认 · 第 2 试 / 器官 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w19].seen,单词辨认 · 第 2 试 / 器官 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w20].seen,单词辨认 · 第 2 试 / 饮料 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w20].seen,单词辨认 · 第 2 试 / 饮料 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w21].seen,单词辨认 · 第 2 试 / 水盆 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w21].seen,单词辨认 · 第 2 试 / 水盆 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w22].seen,单词辨认 · 第 2 试 / 夹克 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w22].seen,单词辨认 · 第 2 试 / 夹克 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w23].seen,单词辨认 · 第 2 试 / 黎明（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w23].seen,单词辨认 · 第 2 试 / 黎明（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2[w24].seen,单词辨认 · 第 2 试 / 市长 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r2[w24].seen,单词辨认 · 第 2 试 / 市长 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r2_target_errors,第 2 试答错的目标词数,number,ADAS-Cog P4,adas_cog,q7_r2_target_errors,第 2 试答错的目标词数,number,,,0,12,0,derived,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w01].seen,单词辨认 · 第 3 试 / 猴子 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w01].seen,单词辨认 · 第 3 试 / 猴子 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w02].seen,单词辨认 · 第 3 试 / 寂静（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w02].seen,单词辨认 · 第 3 试 / 寂静（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w03].seen,单词辨认 · 第 3 试 / 岛屿 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w03].seen,单词辨认 · 第 3 试 / 岛屿 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w04].seen,单词辨认 · 第 3 试 / 季节 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w04].seen,单词辨认 · 第 3 试 / 季节 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w05].seen,单词辨认 · 第 3 试 / 黎明（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w05].seen,单词辨认 · 第 3 试 / 黎明（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w06].seen,单词辨认 · 第 3 试 / 针 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w06].seen,单词辨认 · 第 3 试 / 针 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w07].seen,单词辨认 · 第 3 试 / 回声（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w07].seen,单词辨认 · 第 3 试 / 回声（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w08].seen,单词辨认 · 第 3 试 / 牛 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w08].seen,单词辨认 · 第 3 试 / 牛 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w09].seen,单词辨认 · 第 3 试 / 角落（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w09].seen,单词辨认 · 第 3 试 / 角落（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w10].seen,单词辨认 · 第 3 试 / 王国 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w10].seen,单词辨认 · 第 3 试 / 王国 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w11].seen,单词辨认 · 第 3 试 / 老虎（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w11].seen,单词辨认 · 第 3 试 / 老虎（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w12].seen,单词辨认 · 第 3 试 / 物体（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w12].seen,单词辨认 · 第 3 试 / 物体（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w13].seen,单词辨认 · 第 3 试 / 乞丐（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w13].seen,单词辨认 · 第 3 试 / 乞丐（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w14].seen,单词辨认 · 第 3 试 / 喷泉 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w14].seen,单词辨认 · 第 3 试 / 喷泉 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w15].seen,单词辨认 · 第 3 试 / 村庄（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w15].seen,单词辨认 · 第 3 试 / 村庄（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w16].seen,单词辨认 · 第 3 试 / 人民 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w16].seen,单词辨认 · 第 3 试 / 人民 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w17].seen,单词辨认 · 第 3 试 / 猎人 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w17].seen,单词辨认 · 第 3 试 / 猎人 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w18].seen,单词辨认 · 第 3 试 / 前额（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w18].seen,单词辨认 · 第 3 试 / 前额（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w19].seen,单词辨认 · 第 3 试 / 投手 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w19].seen,单词辨认 · 第 3 试 / 投手 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w20].seen,单词辨认 · 第 3 试 / 容器（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w20].seen,单词辨认 · 第 3 试 / 容器（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w21].seen,单词辨认 · 第 3 试 / 女儿（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w21].seen,单词辨认 · 第 3 试 / 女儿（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w22].seen,单词辨认 · 第 3 试 / 勇气（目标词） / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w22].seen,单词辨认 · 第 3 试 / 勇气（目标词） / 回答是否正确,choice,"[[""1"",""是（答见过）"",null],[""0"",""否（答没见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w23].seen,单词辨认 · 第 3 试 / 贝壳 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w23].seen,单词辨认 · 第 3 试 / 贝壳 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3[w24].seen,单词辨认 · 第 3 试 / 百合 / 回答是否正确,choice,ADAS-Cog P4,adas_cog,q7_r3[w24].seen,单词辨认 · 第 3 试 / 百合 / 回答是否正确,choice,"[[""0"",""是（答没见过）"",null],[""1"",""否（答见过）"",null]]",,,,,response,纸表原值,补录,,否
+ADASCOG,paper.adas_cog.q7_r3_target_errors,第 3 试答错的目标词数,number,ADAS-Cog P4,adas_cog,q7_r3_target_errors,第 3 试答错的目标词数,number,,,0,12,0,derived,纸表原值,补录,,否
+AVLTH,paper.avlt.learning[n1].hits,三轮学习 / 第一次学习后回忆 / 回忆出的目标词,multiChoice,基线 P16,avlt,learning[n1].hits,三轮学习 / 第一次学习后回忆 / 回忆出的目标词,choices,"[[""01"",""大衣"",null],[""02"",""司机"",null],[""03"",""海棠"",null],[""04"",""木工"",null],[""05"",""长裤"",null],[""06"",""百合"",null],[""07"",""头巾"",null],[""08"",""腊梅"",null],[""09"",""士兵"",null],[""10"",""玉兰"",null],[""11"",""律师"",null],[""12"",""手套"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.learning[n2].hits,三轮学习 / 第二次学习后回忆 / 回忆出的目标词,multiChoice,基线 P16,avlt,learning[n2].hits,三轮学习 / 第二次学习后回忆 / 回忆出的目标词,choices,"[[""01"",""大衣"",null],[""02"",""司机"",null],[""03"",""海棠"",null],[""04"",""木工"",null],[""05"",""长裤"",null],[""06"",""百合"",null],[""07"",""头巾"",null],[""08"",""腊梅"",null],[""09"",""士兵"",null],[""10"",""玉兰"",null],[""11"",""律师"",null],[""12"",""手套"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.learning[n3].hits,三轮学习 / 第三次学习后回忆 / 回忆出的目标词,multiChoice,基线 P16,avlt,learning[n3].hits,三轮学习 / 第三次学习后回忆 / 回忆出的目标词,choices,"[[""01"",""大衣"",null],[""02"",""司机"",null],[""03"",""海棠"",null],[""04"",""木工"",null],[""05"",""长裤"",null],[""06"",""百合"",null],[""07"",""头巾"",null],[""08"",""腊梅"",null],[""09"",""士兵"",null],[""10"",""玉兰"",null],[""11"",""律师"",null],[""12"",""手套"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.delayed[n4].hits,延迟自由回忆 / 5 分钟回忆 / 回忆出的目标词,multiChoice,基线 P16,avlt,delayed[n4].hits,延迟自由回忆 / 5 分钟回忆 / 回忆出的目标词,choices,"[[""01"",""大衣"",null],[""02"",""司机"",null],[""03"",""海棠"",null],[""04"",""木工"",null],[""05"",""长裤"",null],[""06"",""百合"",null],[""07"",""头巾"",null],[""08"",""腊梅"",null],[""09"",""士兵"",null],[""10"",""玉兰"",null],[""11"",""律师"",null],[""12"",""手套"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.delayed[n5].hits,延迟自由回忆 / 20 分钟回忆 / 回忆出的目标词,multiChoice,基线 P16,avlt,delayed[n5].hits,延迟自由回忆 / 20 分钟回忆 / 回忆出的目标词,choices,"[[""01"",""大衣"",null],[""02"",""司机"",null],[""03"",""海棠"",null],[""04"",""木工"",null],[""05"",""长裤"",null],[""06"",""百合"",null],[""07"",""头巾"",null],[""08"",""腊梅"",null],[""09"",""士兵"",null],[""10"",""玉兰"",null],[""11"",""律师"",null],[""12"",""手套"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.cues[n6_flowers].hits,分类提示回忆 / 花朵类 / 回忆出的目标词,multiChoice,基线 P16,avlt,cues[n6_flowers].hits,分类提示回忆 / 花朵类 / 回忆出的目标词,choices,"[[""08"",""腊梅"",null],[""03"",""海棠"",null],[""10"",""玉兰"",null],[""06"",""百合"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.cues[n6_occupations].hits,分类提示回忆 / 职业类 / 回忆出的目标词,multiChoice,基线 P16,avlt,cues[n6_occupations].hits,分类提示回忆 / 职业类 / 回忆出的目标词,choices,"[[""11"",""律师"",null],[""02"",""司机"",null],[""09"",""士兵"",null],[""04"",""木工"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.cues[n6_clothes].hits,分类提示回忆 / 服饰类 / 回忆出的目标词,multiChoice,基线 P16,avlt,cues[n6_clothes].hits,分类提示回忆 / 服饰类 / 回忆出的目标词,choices,"[[""05"",""长裤"",null],[""12"",""手套"",null],[""07"",""头巾"",null],[""01"",""大衣"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l01].answer,24 词再认记录 / 士兵 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l01].answer,24 词再认记录 / 士兵 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r01].answer,24 词再认记录 / 长裤 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r01].answer,24 词再认记录 / 长裤 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l02].answer,24 词再认记录 / 纽扣 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l02].answer,24 词再认记录 / 纽扣 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r02].answer,24 词再认记录 / 手套 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r02].answer,24 词再认记录 / 手套 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l03].answer,24 词再认记录 / 百合 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l03].answer,24 词再认记录 / 百合 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r03].answer,24 词再认记录 / 军人 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r03].answer,24 词再认记录 / 军人 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l04].answer,24 词再认记录 / 西装 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l04].answer,24 词再认记录 / 西装 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r04].answer,24 词再认记录 / 海棠 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r04].answer,24 词再认记录 / 海棠 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l05].answer,24 词再认记录 / 耳环 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l05].answer,24 词再认记录 / 耳环 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r05].answer,24 词再认记录 / 杜鹃 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r05].answer,24 词再认记录 / 杜鹃 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l06].answer,24 词再认记录 / 玉兰 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l06].answer,24 词再认记录 / 玉兰 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r06].answer,24 词再认记录 / 木工 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r06].answer,24 词再认记录 / 木工 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l07].answer,24 词再认记录 / 主任 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l07].answer,24 词再认记录 / 主任 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r07].answer,24 词再认记录 / 牡丹 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r07].answer,24 词再认记录 / 牡丹 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l08].answer,24 词再认记录 / 荷花 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l08].answer,24 词再认记录 / 荷花 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r08].answer,24 词再认记录 / 大衣 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r08].answer,24 词再认记录 / 大衣 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l09].answer,24 词再认记录 / 头巾 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l09].answer,24 词再认记录 / 头巾 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r09].answer,24 词再认记录 / 衬衫 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r09].answer,24 词再认记录 / 衬衫 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l10].answer,24 词再认记录 / 司机 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l10].answer,24 词再认记录 / 司机 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r10].answer,24 词再认记录 / 律师 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r10].answer,24 词再认记录 / 律师 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l11].answer,24 词再认记录 / 皮鞋 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l11].answer,24 词再认记录 / 皮鞋 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r11].answer,24 词再认记录 / 校长 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r11].answer,24 词再认记录 / 校长 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[l12].answer,24 词再认记录 / 玉米 / 患者回答是否读过,choice,基线 P16,avlt,recognition[l12].answer,24 词再认记录 / 玉米 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.recognition[r12].answer,24 词再认记录 / 腊梅 / 患者回答是否读过,choice,基线 P16,avlt,recognition[r12].answer,24 词再认记录 / 腊梅 / 患者回答是否读过,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+AVLTH,paper.avlt.n7_left,再认左栏正确数,number,基线 P16,avlt,n7_left,再认左栏正确数,number,,,0,12,0,derived,纸表原值,补录,,否
+AVLTH,paper.avlt.n7_right,再认右栏正确数,number,基线 P16,avlt,n7_right,再认右栏正确数,number,,,0,12,0,derived,纸表原值,补录,,否
+AVLTH,paper.avlt.paper_total,AVLT 表头总分,number,基线 P16,avlt,paper_total,AVLT 表头总分,number,,,0,,0,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_01].spontaneous,树 · 首次回答,text,基线 P16,bnt,cards[item_01].spontaneous,树 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_01].semantic_reply,树 · 提示后回答,text,基线 P16,bnt,cards[item_01].semantic_reply,树 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_01].recognition,树 · 辨认,choice,基线 P16,bnt,cards[item_01].recognition,树 · 辨认,choice,"[[""1"",""桃花"",null],[""2"",""树"",null],[""3"",""烟花"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_02].spontaneous,笔 · 首次回答,text,基线 P16,bnt,cards[item_02].spontaneous,笔 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_02].semantic_reply,笔 · 提示后回答,text,基线 P16,bnt,cards[item_02].semantic_reply,笔 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_02].recognition,笔 · 辨认,choice,基线 P16,bnt,cards[item_02].recognition,笔 · 辨认,choice,"[[""1"",""吸管"",null],[""2"",""原珠笔"",null],[""3"",""笔"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_03].spontaneous,剪刀 · 首次回答,text,基线 P16,bnt,cards[item_03].spontaneous,剪刀 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_03].semantic_reply,剪刀 · 提示后回答,text,基线 P16,bnt,cards[item_03].semantic_reply,剪刀 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_03].recognition,剪刀 · 辨认,choice,基线 P16,bnt,cards[item_03].recognition,剪刀 · 辨认,choice,"[[""1"",""剪刀"",null],[""2"",""钳"",null],[""3"",""匙羮"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_04].spontaneous,花 · 首次回答,text,基线 P16,bnt,cards[item_04].spontaneous,花 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_04].semantic_reply,花 · 提示后回答,text,基线 P16,bnt,cards[item_04].semantic_reply,花 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_04].recognition,花 · 辨认,choice,基线 P16,bnt,cards[item_04].recognition,花 · 辨认,choice,"[[""1"",""蔬菜"",null],[""2"",""草帽"",null],[""3"",""花"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_05].spontaneous,锯子 · 首次回答,text,基线 P16,bnt,cards[item_05].spontaneous,锯子 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_05].semantic_reply,锯子 · 提示后回答,text,基线 P16,bnt,cards[item_05].semantic_reply,锯子 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_05].recognition,锯子 · 辨认,choice,基线 P16,bnt,cards[item_05].recognition,锯子 · 辨认,choice,"[[""1"",""机关枪"",null],[""2"",""锯子"",null],[""3"",""刀"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_06].spontaneous,扫把 · 首次回答,text,基线 P16,bnt,cards[item_06].spontaneous,扫把 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_06].semantic_reply,扫把 · 提示后回答,text,基线 P16,bnt,cards[item_06].semantic_reply,扫把 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_06].recognition,扫把 · 辨认,choice,基线 P16,bnt,cards[item_06].recognition,扫把 · 辨认,choice,"[[""1"",""拖布"",null],[""2"",""毛笔"",null],[""3"",""扫把"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_07].spontaneous,冬菇 · 首次回答,text,基线 P16,bnt,cards[item_07].spontaneous,冬菇 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_07].semantic_reply,冬菇 · 提示后回答,text,基线 P16,bnt,cards[item_07].semantic_reply,冬菇 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_07].recognition,冬菇 · 辨认,choice,基线 P16,bnt,cards[item_07].recognition,冬菇 · 辨认,choice,"[[""1"",""冬菇"",null],[""2"",""花菜"",null],[""3"",""雨伞"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_08].spontaneous,衣架 · 首次回答,text,基线 P16,bnt,cards[item_08].spontaneous,衣架 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_08].semantic_reply,衣架 · 提示后回答,text,基线 P16,bnt,cards[item_08].semantic_reply,衣架 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_08].recognition,衣架 · 辨认,choice,基线 P16,bnt,cards[item_08].recognition,衣架 · 辨认,choice,"[[""1"",""屋顶"",null],[""2"",""衣架"",null],[""3"",""勾"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_09].spontaneous,轮椅 · 首次回答,text,基线 P16,bnt,cards[item_09].spontaneous,轮椅 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_09].semantic_reply,轮椅 · 提示后回答,text,基线 P16,bnt,cards[item_09].semantic_reply,轮椅 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_09].recognition,轮椅 · 辨认,choice,基线 P16,bnt,cards[item_09].recognition,轮椅 · 辨认,choice,"[[""1"",""大班椅"",null],[""2"",""手推车"",null],[""3"",""轮椅"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_10].spontaneous,骆驼 · 首次回答,text,基线 P16,bnt,cards[item_10].spontaneous,骆驼 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_10].semantic_reply,骆驼 · 提示后回答,text,基线 P16,bnt,cards[item_10].semantic_reply,骆驼 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_10].recognition,骆驼 · 辨认,choice,基线 P16,bnt,cards[item_10].recognition,骆驼 · 辨认,choice,"[[""1"",""骆驼"",null],[""2"",""山"",null],[""3"",""牛"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_11].spontaneous,羽毛球拍 · 首次回答,text,基线 P16,bnt,cards[item_11].spontaneous,羽毛球拍 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_11].semantic_reply,羽毛球拍 · 提示后回答,text,基线 P16,bnt,cards[item_11].semantic_reply,羽毛球拍 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_11].recognition,羽毛球拍 · 辨认,choice,基线 P16,bnt,cards[item_11].recognition,羽毛球拍 · 辨认,choice,"[[""1"",""乒乓球拍"",null],[""2"",""羽毛球拍"",null],[""3"",""镜子"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_12].spontaneous,蜗牛 · 首次回答,text,基线 P16,bnt,cards[item_12].spontaneous,蜗牛 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_12].semantic_reply,蜗牛 · 提示后回答,text,基线 P16,bnt,cards[item_12].semantic_reply,蜗牛 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_12].recognition,蜗牛 · 辨认,choice,基线 P16,bnt,cards[item_12].recognition,蜗牛 · 辨认,choice,"[[""1"",""蜗牛"",null],[""2"",""鱿鱼"",null],[""3"",""蚬 xian"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_13].spontaneous,海马 · 首次回答,text,基线 P16,bnt,cards[item_13].spontaneous,海马 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_13].semantic_reply,海马 · 提示后回答,text,基线 P16,bnt,cards[item_13].semantic_reply,海马 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_13].recognition,海马 · 辨认,choice,基线 P16,bnt,cards[item_13].recognition,海马 · 辨认,choice,"[[""1"",""勾"",null],[""2"",""鲍鱼"",null],[""3"",""海马"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_14].spontaneous,飞标 · 首次回答,text,基线 P16,bnt,cards[item_14].spontaneous,飞标 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_14].semantic_reply,飞标 · 提示后回答,text,基线 P16,bnt,cards[item_14].semantic_reply,飞标 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_14].recognition,飞标 · 辨认,choice,基线 P16,bnt,cards[item_14].recognition,飞标 · 辨认,choice,"[[""1"",""标靶"",null],[""2"",""飞标"",null],[""3"",""火箭"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_15].spontaneous,口琴 · 首次回答,text,基线 P16,bnt,cards[item_15].spontaneous,口琴 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_15].semantic_reply,口琴 · 提示后回答,text,基线 P16,bnt,cards[item_15].semantic_reply,口琴 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_15].recognition,口琴 · 辨认,choice,基线 P16,bnt,cards[item_15].recognition,口琴 · 辨认,choice,"[[""1"",""口琴"",null],[""2"",""冷气机"",null],[""3"",""笛子"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_16].spontaneous,犀牛 · 首次回答,text,基线 P16,bnt,cards[item_16].spontaneous,犀牛 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_16].semantic_reply,犀牛 · 提示后回答,text,基线 P16,bnt,cards[item_16].semantic_reply,犀牛 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_16].recognition,犀牛 · 辨认,choice,基线 P16,bnt,cards[item_16].recognition,犀牛 · 辨认,choice,"[[""1"",""罐头刀"",null],[""2"",""河马"",null],[""3"",""犀牛"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_17].spontaneous,冰屋 · 首次回答,text,基线 P17,bnt,cards[item_17].spontaneous,冰屋 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_17].semantic_reply,冰屋 · 提示后回答,text,基线 P17,bnt,cards[item_17].semantic_reply,冰屋 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_17].recognition,冰屋 · 辨认,choice,基线 P17,bnt,cards[item_17].recognition,冰屋 · 辨认,choice,"[[""1"",""冰屋"",null],[""2"",""草房"",null],[""3"",""坟墓"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_18].spontaneous,仙人掌 · 首次回答,text,基线 P17,bnt,cards[item_18].spontaneous,仙人掌 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_18].semantic_reply,仙人掌 · 提示后回答,text,基线 P17,bnt,cards[item_18].semantic_reply,仙人掌 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_18].recognition,仙人掌 · 辨认,choice,基线 P17,bnt,cards[item_18].recognition,仙人掌 · 辨认,choice,"[[""1"",""铁树"",null],[""2"",""仙人掌"",null],[""3"",""叉"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_19].spontaneous,扶手电梯 · 首次回答,text,基线 P17,bnt,cards[item_19].spontaneous,扶手电梯 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_19].semantic_reply,扶手电梯 · 提示后回答,text,基线 P17,bnt,cards[item_19].semantic_reply,扶手电梯 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_19].recognition,扶手电梯 · 辨认,choice,基线 P17,bnt,cards[item_19].recognition,扶手电梯 · 辨认,choice,"[[""1"",""切片面包"",null],[""2"",""滑梯"",null],[""3"",""扶手电梯"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_20].spontaneous,竖琴 · 首次回答,text,基线 P17,bnt,cards[item_20].spontaneous,竖琴 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_20].semantic_reply,竖琴 · 提示后回答,text,基线 P17,bnt,cards[item_20].semantic_reply,竖琴 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_20].recognition,竖琴 · 辨认,choice,基线 P17,bnt,cards[item_20].recognition,竖琴 · 辨认,choice,"[[""1"",""竖琴"",null],[""2"",""落地灯"",null],[""3"",""钢琴"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_21].spontaneous,听诊器 · 首次回答,text,基线 P17,bnt,cards[item_21].spontaneous,听诊器 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_21].semantic_reply,听诊器 · 提示后回答,text,基线 P17,bnt,cards[item_21].semantic_reply,听诊器 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_21].recognition,听诊器 · 辨认,choice,基线 P17,bnt,cards[item_21].recognition,听诊器 · 辨认,choice,"[[""1"",""耳筒"",null],[""2"",""听诊器"",null],[""3"",""血压计"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_22].spontaneous,金字塔 · 首次回答,text,基线 P17,bnt,cards[item_22].spontaneous,金字塔 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_22].semantic_reply,金字塔 · 提示后回答,text,基线 P17,bnt,cards[item_22].semantic_reply,金字塔 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_22].recognition,金字塔 · 辨认,choice,基线 P17,bnt,cards[item_22].recognition,金字塔 · 辨认,choice,"[[""1"",""粽子"",null],[""2"",""狮身人面像"",null],[""3"",""金字塔"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_23].spontaneous,漏斗 · 首次回答,text,基线 P17,bnt,cards[item_23].spontaneous,漏斗 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_23].semantic_reply,漏斗 · 提示后回答,text,基线 P17,bnt,cards[item_23].semantic_reply,漏斗 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_23].recognition,漏斗 · 辨认,choice,基线 P17,bnt,cards[item_23].recognition,漏斗 · 辨认,choice,"[[""1"",""漏斗"",null],[""2"",""雪糕筒"",null],[""3"",""泵"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_24].spontaneous,手风琴 · 首次回答,text,基线 P17,bnt,cards[item_24].spontaneous,手风琴 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_24].semantic_reply,手风琴 · 提示后回答,text,基线 P17,bnt,cards[item_24].semantic_reply,手风琴 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_24].recognition,手风琴 · 辨认,choice,基线 P17,bnt,cards[item_24].recognition,手风琴 · 辨认,choice,"[[""1"",""口琴"",null],[""2"",""手风琴"",null],[""3"",""百叶窗"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_25].spontaneous,圆规 · 首次回答,text,基线 P17,bnt,cards[item_25].spontaneous,圆规 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_25].semantic_reply,圆规 · 提示后回答,text,基线 P17,bnt,cards[item_25].semantic_reply,圆规 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_25].recognition,圆规 · 辨认,choice,基线 P17,bnt,cards[item_25].recognition,圆规 · 辨认,choice,"[[""1"",""药棉钳"",null],[""2"",""尺子"",null],[""3"",""圆规"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_26].spontaneous,三脚架 · 首次回答,text,基线 P17,bnt,cards[item_26].spontaneous,三脚架 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_26].semantic_reply,三脚架 · 提示后回答,text,基线 P17,bnt,cards[item_26].semantic_reply,三脚架 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_26].recognition,三脚架 · 辨认,choice,基线 P17,bnt,cards[item_26].recognition,三脚架 · 辨认,choice,"[[""1"",""三脚架"",null],[""2"",""机械手臂"",null],[""3"",""画架"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_27].spontaneous,钳 · 首次回答,text,基线 P17,bnt,cards[item_27].spontaneous,钳 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_27].semantic_reply,钳 · 提示后回答,text,基线 P17,bnt,cards[item_27].semantic_reply,钳 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_27].recognition,钳 · 辨认,choice,基线 P17,bnt,cards[item_27].recognition,钳 · 辨认,choice,"[[""1"",""锅铲"",null],[""2"",""钳"",null],[""3"",""独木舟"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_28].spontaneous,花棚 · 首次回答,text,基线 P17,bnt,cards[item_28].spontaneous,花棚 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_28].semantic_reply,花棚 · 提示后回答,text,基线 P17,bnt,cards[item_28].semantic_reply,花棚 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_28].recognition,花棚 · 辨认,choice,基线 P17,bnt,cards[item_28].recognition,花棚 · 辨认,choice,"[[""1"",""棚架"",null],[""2"",""垃圾筒"",null],[""3"",""网"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_29].spontaneous,量角器 · 首次回答,text,基线 P17,bnt,cards[item_29].spontaneous,量角器 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_29].semantic_reply,量角器 · 提示后回答,text,基线 P17,bnt,cards[item_29].semantic_reply,量角器 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_29].recognition,量角器 · 辨认,choice,基线 P17,bnt,cards[item_29].recognition,量角器 · 辨认,choice,"[[""1"",""磅称"",null],[""2"",""三角尺"",null],[""3"",""量角器"",null]]",,,,,response,纸表原值,补录,,否
+BNT,paper.bnt.cards[item_30].spontaneous,算盘 · 首次回答,text,基线 P17,bnt,cards[item_30].spontaneous,算盘 · 首次回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_30].semantic_reply,算盘 · 提示后回答,text,基线 P17,bnt,cards[item_30].semantic_reply,算盘 · 提示后回答,text,,,,,,response,人工确认脱敏后共享,补录,,是
+BNT,paper.bnt.cards[item_30].recognition,算盘 · 辨认,choice,基线 P17,bnt,cards[item_30].recognition,算盘 · 辨认,choice,"[[""1"",""计算器"",null],[""2"",""算盘"",null],[""3"",""门帘"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_1,他／她有记忆或思维的问题吗？,choice,CDR P1,cdr,im_1,他／她有记忆或思维的问题吗？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_1a,假如是，这个问题是经常的吗（而不是偶尔出现）？,choice,CDR P1,cdr,im_1a,假如是，这个问题是经常的吗（而不是偶尔出现）？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_2,他／她能回忆起最近发生的事情吗？,choice,CDR P1,cdr,im_2,他／她能回忆起最近发生的事情吗？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_3,他／她能记住短的购物清单吗？,choice,CDR P1,cdr,im_3,他／她能记住短的购物清单吗？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_4,在过去的一年中他／她记忆力有减退吗？,choice,CDR P1,cdr,im_4,在过去的一年中他／她记忆力有减退吗？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_5,他／她的记忆状况是否几年前就严重到妨碍他／她的日常活动能力（或退休前的活动）了？（别人的看法）,choice,CDR P1,cdr,im_5,他／她的记忆状况是否几年前就严重到妨碍他／她的日常活动能力（或退休前的活动）了？（别人的看法）,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_6,他／她会完全忘记几周内的大事吗（如来访、出行、聚会、婚礼等）？,choice,CDR P1,cdr,im_6,他／她会完全忘记几周内的大事吗（如来访、出行、聚会、婚礼等）？,choice,"[[""1"",""很少"",null],[""2"",""有时"",null],[""3"",""通常"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_7,他／她经常忘记重要事情的确切细节吗？,choice,CDR P1,cdr,im_7,他／她经常忘记重要事情的确切细节吗？,choice,"[[""1"",""很少"",null],[""2"",""有时"",null],[""3"",""通常"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_8,他／她经常完全忘记很早以前的重要事情吗（如生日、结婚日期、就业单位）？,choice,CDR P1,cdr,im_8,他／她经常完全忘记很早以前的重要事情吗（如生日、结婚日期、就业单位）？,choice,"[[""1"",""很少"",null],[""2"",""有时"",null],[""3"",""通常"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.im_9_week,知情者陈述 · 一周以内的事件,text,CDR P1,cdr,im_9_week,知情者陈述 · 一周以内的事件,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_9_month,知情者陈述 · 一月以内的事件,text,CDR P1,cdr,im_9_month,知情者陈述 · 一月以内的事件,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_birth_date,他／她是什么时候出生的？,text,CDR P1,cdr,im_birth_date,他／她是什么时候出生的？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_birth_place,他／她在什么地方出生的？,text,CDR P1,cdr,im_birth_place,他／她在什么地方出生的？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_school_name,他／她最后就读的学校 · 名称,text,CDR P1,cdr,im_school_name,他／她最后就读的学校 · 名称,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_school_place,他／她最后就读的学校 · 地点,text,CDR P1,cdr,im_school_place,他／她最后就读的学校 · 地点,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_school_grade,他／她最后就读的学校 · 年级,text,CDR P2,cdr,im_school_grade,他／她最后就读的学校 · 年级,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_13,他／她主要的工作是什么？假如没有，配偶的主要工作是什么？,text,CDR P2,cdr,im_13,他／她主要的工作是什么？假如没有，配偶的主要工作是什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_14,他／她最后的主要工作是什么？假如没有，配偶最后的主要工作是什么？,text,CDR P2,cdr,im_14,他／她最后的主要工作是什么？假如没有，配偶最后的主要工作是什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.im_15,他／她（或配偶）何时退休的？为什么？,text,CDR P2,cdr,im_15,他／她（或配偶）何时退休的？为什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.io_1,他／她是否经常准确知道当月的日期？,choice,CDR P2,cdr,io_1,他／她是否经常准确知道当月的日期？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_2,他／她是否经常准确知道月份？,choice,CDR P2,cdr,io_2,他／她是否经常准确知道月份？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_3,他／她是否经常准确知道年份？,choice,CDR P2,cdr,io_3,他／她是否经常准确知道年份？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_4,他／她是否经常准确知道星期几？,choice,CDR P2,cdr,io_4,他／她是否经常准确知道星期几？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_5,他／她判断时间关系有困难吗（如发生在过去互相关联的事情）？,choice,CDR P2,cdr,io_5,他／她判断时间关系有困难吗（如发生在过去互相关联的事情）？,choice,"[[""1"",""很少"",null],[""2"",""有时"",null],[""3"",""通常"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_6,在熟悉的街区，他／她是否能找到自己想去的地方？,choice,CDR P2,cdr,io_6,在熟悉的街区，他／她是否能找到自己想去的地方？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_7,在居住区以外的地方，他／她是否能从一个地方到另一个地方？,choice,CDR P2,cdr,io_7,在居住区以外的地方，他／她是否能从一个地方到另一个地方？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.io_8,在室内，他／她是否能找到自己想去的地方？,choice,CDR P2,cdr,io_8,在室内，他／她是否能找到自己想去的地方？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ij_1,总的来说，他／她现在解决问题的能力如何？,choice,CDR P2,cdr,ij_1,总的来说，他／她现在解决问题的能力如何？,choice,"[[""1"",""和以前一样好"",null],[""2"",""不如以前好"",null],[""3"",""一般"",null],[""4"",""差"",null],[""5"",""根本没有能力"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ij_2,他／她处理少量钱财（如换零钱、找零钱）的能力如何？,choice,CDR P2,cdr,ij_2,他／她处理少量钱财（如换零钱、找零钱）的能力如何？,choice,"[[""1"",""没有丧失"",null],[""2"",""有些丧失"",null],[""3"",""严重丧失"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ij_3,他／她处理复杂财务或生意交易（如收支平衡、付费）的能力如何？,choice,CDR P2,cdr,ij_3,他／她处理复杂财务或生意交易（如收支平衡、付费）的能力如何？,choice,"[[""1"",""没有丧失"",null],[""2"",""有些丧失"",null],[""3"",""严重丧失"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ij_4,他／她是否能处理家庭中发生的紧急情况（如水管渗漏、着火）？,choice,CDR P2,cdr,ij_4,他／她是否能处理家庭中发生的紧急情况（如水管渗漏、着火）？,choice,"[[""1"",""和以前一样好"",null],[""2"",""因为思维障碍不如以前好"",null],[""3"",""严重丧失"",null],[""9"",""由于其它原因不如以前好"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ij_4_reason,其它原因，请具体说明,text,CDR P2,cdr,ij_4_reason,其它原因，请具体说明,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ij_5,他／她能理解所处境况或别人对某一问题的解释吗？,choice,CDR P2,cdr,ij_5,他／她能理解所处境况或别人对某一问题的解释吗？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ij_6,在社交场合或与他人交往时，他／她的行为适当吗？,choice,CDR P2,cdr,ij_6,在社交场合或与他人交往时，他／她的行为适当吗？,choice,"[[""1"",""通常"",null],[""2"",""有时"",null],[""3"",""很少"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_1,他／她仍在工作吗？,choice,CDR P3,cdr,ic_1,他／她仍在工作吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""9"",""不适用"",""not_applicable""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_2,记忆或思维障碍是他／她决定退休的原因吗？,choice,CDR P3,cdr,ic_2,记忆或思维障碍是他／她决定退休的原因吗？,choice,"[[""1"",""否"",null],[""2"",""是"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_3,因为记忆或思维障碍，他／她在工作中有明显的困难吗？,choice,CDR P3,cdr,ic_3,因为记忆或思维障碍，他／她在工作中有明显的困难吗？,choice,"[[""1"",""无或很少"",null],[""2"",""有时"",null],[""3"",""通常"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_4,他／她过去骑自行车吗？,choice,CDR P3,cdr,ic_4,他／她过去骑自行车吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_5,他／她现在骑自行车吗？,choice,CDR P3,cdr,ic_5,他／她现在骑自行车吗？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_6,如果现在不骑，是否是因为记忆力或思维问题？,choice,CDR P3,cdr,ic_6,如果现在不骑，是否是因为记忆力或思维问题？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_7,假如他／她仍坚持骑自行车，是否会因为思维能力不佳而出现问题或危险？,choice,CDR P3,cdr,ic_7,假如他／她仍坚持骑自行车，是否会因为思维能力不佳而出现问题或危险？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_8,他／她能独立购买需要的东西吗？,choice,CDR P3,cdr,ic_8,他／她能独立购买需要的东西吗？,choice,"[[""1"",""总是"",null],[""2"",""有时（购买有限数量的物品，重复购买或忘记所需要的物品）"",null],[""3"",""很少或从来不（每次购物均需别人陪同）"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_9,他／她在家庭以外能独立地进行活动吗？,choice,CDR P3,cdr,ic_9,他／她在家庭以外能独立地进行活动吗？,choice,"[[""1"",""总是（有意义地参加活动，如发表意见、选举）"",null],[""2"",""有时（有限地或进行常规的活动，比如看上去能开会、能去理发）"",null],[""3"",""很少或从来不（没有帮助一般不能进行活动）"",null],[""9"",""不详"",""unknown""]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_10,他／她是否经常被带去参加家庭以外的社会活动？,choice,CDR P3,cdr,ic_10,他／她是否经常被带去参加家庭以外的社会活动？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_10_reason,假如否，为什么？,text,CDR P3,cdr,ic_10_reason,假如否，为什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ic_11,不经意的观察会觉得他／她的行为异常吗？,choice,CDR P3,cdr,ic_11,不经意的观察会觉得他／她的行为异常吗？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_12,他／她能很好地参加社交活动吗？,choice,CDR P3,cdr,ic_12,他／她能很好地参加社交活动吗？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ih_1a,他／她做家务的能力出现了什么变化？,text,CDR P3,cdr,ih_1a,他／她做家务的能力出现了什么变化？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ih_1b,他／她还能把哪些事情做好？,text,CDR P3,cdr,ih_1b,他／她还能把哪些事情做好？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ih_2a,他／她从事业余爱好的能力有什么改变？,text,CDR P3,cdr,ih_2a,他／她从事业余爱好的能力有什么改变？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ih_2b,他／她还能把哪些爱好的事情做好？,text,CDR P3,cdr,ih_2b,他／她还能把哪些爱好的事情做好？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ih_3,有哪些家务和爱好他／她再也无法做好了？,text,CDR P4,cdr,ih_3,有哪些家务和爱好他／她再也无法做好了？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ih_4,患者做家务的能力,choice,CDR P4,cdr,ih_4,患者做家务的能力,choice,"[[""1"",""没有丧失（0）"",null],[""2"",""部分丧失（0.5）"",null],[""3"",""严重丧失（1）"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ih_4_description,请描述患者做家务的能力,text,CDR P4,cdr,ih_4_description,请描述患者做家务的能力,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.care_dressing,穿衣,choice,CDR P4,cdr,care_dressing,穿衣,choice,"[[""0"",""独立完成"",null],[""1"",""有时系错扣子等"",null],[""2"",""顺序错误，常忘记某一件"",null],[""3"",""不能穿衣"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.care_grooming,清洁与修饰,choice,CDR P4,cdr,care_grooming,清洁与修饰,choice,"[[""0"",""无需帮助"",null],[""1"",""需要敦促"",null],[""2"",""有时需要帮助"",null],[""3"",""总是或几乎总是需要帮助"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.care_eating,吃饭,choice,CDR P4,cdr,care_eating,吃饭,choice,"[[""0"",""干净，餐具适当"",null],[""1"",""零乱，只用汤勺"",null],[""2"",""只能吃简单的固体食物"",null],[""3"",""完全依赖他人喂食"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.care_continence,括约肌控制,choice,CDR P4,cdr,care_continence,括约肌控制,choice,"[[""0"",""控制正常"",null],[""1"",""有时尿床"",null],[""2"",""经常尿床"",null],[""3"",""大小便失禁"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_sufficient,以上是否能够得到足够的信息来评定受试者的社会活动缺损程度？,choice,CDR P3,cdr,ic_sufficient,以上是否能够得到足够的信息来评定受试者的社会活动缺损程度？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ic_notes,功能水平澄清注释,text,CDR P3,cdr,ic_notes,功能水平澄清注释,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.ih_5,家务能力判断,choice,CDR P4,cdr,ih_5,家务能力判断,choice,"[[""1"",""在日常活动中功能正常"",null],[""2"",""能进行日常活动，但达不到既往水平"",null],[""3"",""能独立完成某些活动（操作家庭用具，如吸尘器，做简单的饭）"",null],[""4"",""仅能从事有限的活动（在一些指导下，洗盘子尚干净、能摆碗筷）"",null],[""5"",""缺乏有意义的功能（只有简单的活动，如在严密的指导下可铺床）"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.ih_sufficient,以上是否能够得到足够的信息来评定受试者的家务与爱好损害的程度？,choice,CDR P4,cdr,ih_sufficient,以上是否能够得到足够的信息来评定受试者的家务与爱好损害的程度？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_2_week,受试者陈述 · 一周以内的事件,text,CDR P5,cdr,pm_2_week,受试者陈述 · 一周以内的事件,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_2_week_judgment,一周以内的事件的人工判定,choice,CDR P5,cdr,pm_2_week_judgment,一周以内的事件的人工判定,choice,"[[""0"",""大部分正确"",null],[""0.5"",""部分正确"",null],[""1"",""大部分不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_2_month,受试者陈述 · 一月以内的事件,text,CDR P5,cdr,pm_2_month,受试者陈述 · 一月以内的事件,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_2_month_judgment,一月以内的事件的人工判定,choice,CDR P5,cdr,pm_2_month_judgment,一月以内的事件的人工判定,choice,"[[""0"",""大部分正确"",null],[""0.5"",""部分正确"",null],[""1"",""大部分不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_1_judgment,定向 · 今天是几号？ · 判定,choice,CDR P5,cdr,po_1_judgment,定向 · 今天是几号？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_2_judgment,定向 · 今天是星期几？ · 判定,choice,CDR P5,cdr,po_2_judgment,定向 · 今天是星期几？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_3_judgment,定向 · 现在是几月份？ · 判定,choice,CDR P5,cdr,po_3_judgment,定向 · 现在是几月份？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_4_judgment,定向 · 今年是哪一年？ · 判定,choice,CDR P6,cdr,po_4_judgment,定向 · 今年是哪一年？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_5_judgment,定向 · 这个地方的名称是什么？ · 判定,choice,CDR P6,cdr,po_5_judgment,定向 · 这个地方的名称是什么？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_6_judgment,定向 · 我们住在哪个城市或城镇？ · 判定,choice,CDR P6,cdr,po_6_judgment,定向 · 我们住在哪个城市或城镇？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_7_judgment,定向 · 现在几点了？ · 判定,choice,CDR P6,cdr,po_7_judgment,定向 · 现在几点了？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_8_judgment,定向 · 受试者知道陪他／她来的人是谁吗？ · 判定,choice,CDR P6,cdr,po_8_judgment,定向 · 受试者知道陪他／她来的人是谁吗？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_1,判断与解决问题 · 萝卜和菜花有什么相似之处？ · 判定,choice,CDR P6,cdr,pj_1,判断与解决问题 · 萝卜和菜花有什么相似之处？ · 判定,choice,"[[""0"",""蔬菜"",null],[""1"",""吃的东西、生长的东西、能做饭的东西等"",null],[""2"",""回答不切题；不一样；买来的"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_2,判断与解决问题 · 书桌和书架有什么相似之处？ · 判定,choice,CDR P6,cdr,pj_2,判断与解决问题 · 书桌和书架有什么相似之处？ · 判定,choice,"[[""0"",""家具，办公家具，都是放书用的"",null],[""1"",""木头的，有腿"",null],[""2"",""回答不切题；不一样"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_3,判断与解决问题 · 谎言和错误有什么不同之处？ · 判定,choice,CDR P6,cdr,pj_3,判断与解决问题 · 谎言和错误有什么不同之处？ · 判定,choice,"[[""0"",""一个故意，一个无意"",null],[""1"",""一个不好，一个好；或只解释一个"",null],[""2"",""其他答案，差不多"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_4,判断与解决问题 · 河流和运河有什么不同之处？ · 判定,choice,CDR P6,cdr,pj_4,判断与解决问题 · 河流和运河有什么不同之处？ · 判定,choice,"[[""0"",""一个天然，一个人工"",null],[""2"",""其它答案"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_5,判断与解决问题 · 1 元等于多少个 5 分？ · 判定,choice,CDR P6,cdr,pj_5,判断与解决问题 · 1 元等于多少个 5 分？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_6,判断与解决问题 · 六元七角五分等于多少个二角五分？ · 判定,choice,CDR P6,cdr,pj_6,判断与解决问题 · 六元七角五分等于多少个二角五分？ · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_7,判断与解决问题 · 从 20 减去 3，再从每一个得数连续减 3，一直减下去。 · 判定,choice,CDR P6,cdr,pj_7,判断与解决问题 · 从 20 减去 3，再从每一个得数连续减 3，一直减下去。 · 判定,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_8,判断与解决问题 · 当你到达一个陌生的城市，你如何找到你想到达的一个单位？ · 判定,choice,CDR P6,cdr,pj_8,判断与解决问题 · 当你到达一个陌生的城市，你如何找到你想到达的一个单位？ · 判定,choice,"[[""0"",""问路边的行人或警察，查地图，打 114 查询"",null],[""1"",""其他不佳的答案"",null],[""2"",""没有明确的反应"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pj_9,受试者对自身生活能力减退、处境及来检查原因的理解程度,choice,CDR P6,cdr,pj_9,受试者对自身生活能力减退、处境及来检查原因的理解程度,choice,"[[""1"",""自知力好"",null],[""2"",""有部分自知力"",null],[""3"",""无自知力"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_1,你在记忆或思维方面有问题吗？,choice,CDR P4,cdr,pm_1,你在记忆或思维方面有问题吗？,choice,"[[""1"",""否"",null],[""2"",""是"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning1[name].correct,姓名和地址 · 第 1 遍 / 张丹 / 是否正确复述,choice,CDR P5,cdr,pm_learning1[name].correct,姓名和地址 · 第 1 遍 / 张丹 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning1[city].correct,姓名和地址 · 第 1 遍 / 北京市 / 是否正确复述,choice,CDR P5,cdr,pm_learning1[city].correct,姓名和地址 · 第 1 遍 / 北京市 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning1[street].correct,姓名和地址 · 第 1 遍 / 王府井街 / 是否正确复述,choice,CDR P5,cdr,pm_learning1[street].correct,姓名和地址 · 第 1 遍 / 王府井街 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning1[house].correct,姓名和地址 · 第 1 遍 / 42 号 / 是否正确复述,choice,CDR P5,cdr,pm_learning1[house].correct,姓名和地址 · 第 1 遍 / 42 号 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning2[name].correct,姓名和地址 · 第 2 遍 / 张丹 / 是否正确复述,choice,CDR P5,cdr,pm_learning2[name].correct,姓名和地址 · 第 2 遍 / 张丹 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning2[city].correct,姓名和地址 · 第 2 遍 / 北京市 / 是否正确复述,choice,CDR P5,cdr,pm_learning2[city].correct,姓名和地址 · 第 2 遍 / 北京市 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning2[street].correct,姓名和地址 · 第 2 遍 / 王府井街 / 是否正确复述,choice,CDR P5,cdr,pm_learning2[street].correct,姓名和地址 · 第 2 遍 / 王府井街 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning2[house].correct,姓名和地址 · 第 2 遍 / 42 号 / 是否正确复述,choice,CDR P5,cdr,pm_learning2[house].correct,姓名和地址 · 第 2 遍 / 42 号 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning3[name].correct,姓名和地址 · 第 3 遍 / 张丹 / 是否正确复述,choice,CDR P5,cdr,pm_learning3[name].correct,姓名和地址 · 第 3 遍 / 张丹 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning3[city].correct,姓名和地址 · 第 3 遍 / 北京市 / 是否正确复述,choice,CDR P5,cdr,pm_learning3[city].correct,姓名和地址 · 第 3 遍 / 北京市 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning3[street].correct,姓名和地址 · 第 3 遍 / 王府井街 / 是否正确复述,choice,CDR P5,cdr,pm_learning3[street].correct,姓名和地址 · 第 3 遍 / 王府井街 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_learning3[house].correct,姓名和地址 · 第 3 遍 / 42 号 / 是否正确复述,choice,CDR P5,cdr,pm_learning3[house].correct,姓名和地址 · 第 3 遍 / 42 号 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.patient_birth_date,你是什么时候出生的？,text,CDR P5,cdr,patient_birth_date,你是什么时候出生的？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.patient_birth_place,你在什么地方出生的？,text,CDR P5,cdr,patient_birth_place,你在什么地方出生的？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_school_name,你最后就读的学校 · 名称,text,CDR P5,cdr,pm_school_name,你最后就读的学校 · 名称,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_school_place,你最后就读的学校 · 地点,text,CDR P5,cdr,pm_school_place,你最后就读的学校 · 地点,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_school_grade,你最后就读的学校 · 年级,text,CDR P5,cdr,pm_school_grade,你最后就读的学校 · 年级,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_7,你主要的工作是什么？假如没有工作，配偶的主要工作是什么？,text,CDR P5,cdr,pm_7,你主要的工作是什么？假如没有工作，配偶的主要工作是什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_8,你最后的主要工作是什么？假如没有工作，配偶最后的主要工作是什么？,text,CDR P5,cdr,pm_8,你最后的主要工作是什么？假如没有工作，配偶最后的主要工作是什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_9,你（或配偶）何时退休的？为什么？,text,CDR P5,cdr,pm_9,你（或配偶）何时退休的？为什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.pm_recall[name].correct,姓名和地址 · 后续回忆 / 张丹 / 是否正确复述,choice,CDR P5,cdr,pm_recall[name].correct,姓名和地址 · 后续回忆 / 张丹 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_recall[city].correct,姓名和地址 · 后续回忆 / 北京市 / 是否正确复述,choice,CDR P5,cdr,pm_recall[city].correct,姓名和地址 · 后续回忆 / 北京市 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_recall[street].correct,姓名和地址 · 后续回忆 / 王府井街 / 是否正确复述,choice,CDR P5,cdr,pm_recall[street].correct,姓名和地址 · 后续回忆 / 王府井街 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.pm_recall[house].correct,姓名和地址 · 后续回忆 / 42 号 / 是否正确复述,choice,CDR P5,cdr,pm_recall[house].correct,姓名和地址 · 后续回忆 / 42 号 / 是否正确复述,choice,"[[""1"",""正确"",null],[""2"",""不正确"",null]]",,,,,response,纸表原值,补录,,否
+CDR,paper.cdr.po_1_answer,今天是几号？,text,CDR P5,cdr,po_1_answer,今天是几号？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_2_answer,今天是星期几？,text,CDR P5,cdr,po_2_answer,今天是星期几？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_3_answer,现在是几月份？,text,CDR P5,cdr,po_3_answer,现在是几月份？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_4_answer,今年是哪一年？,text,CDR P6,cdr,po_4_answer,今年是哪一年？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_5_answer,这个地方的名称是什么？,text,CDR P6,cdr,po_5_answer,这个地方的名称是什么？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_6_answer,我们住在哪个城市或城镇？,text,CDR P6,cdr,po_6_answer,我们住在哪个城市或城镇？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_7_answer,现在几点了？,text,CDR P6,cdr,po_7_answer,现在几点了？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+CDR,paper.cdr.po_8_answer,受试者知道陪他／她来的人是谁吗？,text,CDR P6,cdr,po_8_answer,受试者知道陪他／她来的人是谁吗？,text,,,,,,response,人工确认脱敏后共享,补录,,是
+ECOG,paper.ecog.informant_present,知情者是否在现场,choice,基线 P26,ecog,informant_present,知情者是否在现场,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+ECOG,paper.ecog.informant_relation,知情者与患者的关系,choice,基线 P26,ecog,informant_relation,知情者与患者的关系,choice,"[[""1"",""老伴"",null],[""2"",""子女"",null],[""3"",""其他"",null]]",,,,,response,纸表原值,补录,,否
+ECOG,paper.ecog.informant_relation_other,其他知情者关系,text,基线 P26,ecog,informant_relation_other,其他知情者关系,text,,,,,,response,人工确认脱敏后共享,补录,,是
+ECOG,paper.ecog.item_sum,表内总分,number,基线 P26,ecog,item_sum,表内总分,number,,,0,48,0,derived,纸表原值,补录,,否
+FAQ,paper.faq.informant_present,知情者是否在现场？,choice,基线 P24,faq,informant_present,知情者是否在现场？,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,response,纸表原值,补录,,否
+FAQ,paper.faq.informant_relation,知情者与患者的关系,choice,基线 P24,faq,informant_relation,知情者与患者的关系,choice,"[[""1"",""老伴"",null],[""2"",""子女"",null],[""3"",""其他"",null]]",,,,,response,纸表原值,补录,,否
+FAQ,paper.faq.informant_relation_other,请填写知情者与患者的具体关系,text,基线 P24,faq,informant_relation_other,请填写知情者与患者的具体关系,text,,,,,,response,人工确认脱敏后共享,补录,,是
+GDS,paper.gds15.q1,你对你的生活基本满意吗？,choice,基线 P23,gds15,q1,你对你的生活基本满意吗？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q2,你是否已经放弃了许多爱好与兴趣,choice,基线 P23,gds15,q2,你是否已经放弃了许多爱好与兴趣,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q3,你是否觉得生活空虚？,choice,基线 P23,gds15,q3,你是否觉得生活空虚？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q4,你是否感到厌倦？,choice,基线 P23,gds15,q4,你是否感到厌倦？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q5,你是否大部分时间精力充沛？,choice,基线 P23,gds15,q5,你是否大部分时间精力充沛？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q6,你是否害怕会有不幸的事落到你头上？,choice,基线 P23,gds15,q6,你是否害怕会有不幸的事落到你头上？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q7,你是否大部分时间感到幸福？,choice,基线 P23,gds15,q7,你是否大部分时间感到幸福？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q8,你是否经常感到孤立无援？,choice,基线 P23,gds15,q8,你是否经常感到孤立无援？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q9,你是否愿意呆在家里而不愿去室外做些新鲜事？,choice,基线 P23,gds15,q9,你是否愿意呆在家里而不愿去室外做些新鲜事？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q10,你是否觉得记忆力比以前差？,choice,基线 P23,gds15,q10,你是否觉得记忆力比以前差？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q11,你觉得现在活着很开心吗？,choice,基线 P23,gds15,q11,你觉得现在活着很开心吗？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q12,你是否觉得像现在这样活着毫无意义？,choice,基线 P23,gds15,q12,你是否觉得像现在这样活着毫无意义？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q13,你觉得生活充满活力吗？,choice,基线 P23,gds15,q13,你觉得生活充满活力吗？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q14,你是否觉得你的处境已毫无希望？,choice,基线 P23,gds15,q14,你是否觉得你的处境已毫无希望？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+GDS,paper.gds15.q15,你是否觉得大多数人比你强得多？,choice,基线 P23,gds15,q15,你是否觉得大多数人比你强得多？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.learning[n1].points,三轮句子学习 / 第 1 轮正确要点 / 正确要点,multiChoice,基线 P23,mes,learning[n1].points,三轮句子学习 / 第 1 轮正确要点 / 正确要点,choices,"[[""1"",""李"",null],[""2"",""小明"",null],[""3"",""2只"",null],[""4"",""灰色"",null],[""5"",""小狗"",null],[""6"",""永安"",null],[""7"",""县"",null],[""8"",""河西"",null],[""9"",""镇"",null],[""10"",""58号"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.learning[n2].points,三轮句子学习 / 第 2 轮正确要点 / 正确要点,multiChoice,基线 P23,mes,learning[n2].points,三轮句子学习 / 第 2 轮正确要点 / 正确要点,choices,"[[""1"",""李"",null],[""2"",""小明"",null],[""3"",""2只"",null],[""4"",""灰色"",null],[""5"",""小狗"",null],[""6"",""永安"",null],[""7"",""县"",null],[""8"",""河西"",null],[""9"",""镇"",null],[""10"",""58号"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.learning[n3].points,三轮句子学习 / 第 3 轮正确要点 / 正确要点,multiChoice,基线 P23,mes,learning[n3].points,三轮句子学习 / 第 3 轮正确要点 / 正确要点,choices,"[[""1"",""李"",null],[""2"",""小明"",null],[""3"",""2只"",null],[""4"",""灰色"",null],[""5"",""小狗"",null],[""6"",""永安"",null],[""7"",""县"",null],[""8"",""河西"",null],[""9"",""镇"",null],[""10"",""58号"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.kitchen_words,30 秒内的全部原答,texts,基线 P23,mes,kitchen_words,30 秒内的全部原答,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+MES,paper.mes.conflict_errors,矛盾刺激错误位置,multiChoice,基线 P23,mes,conflict_errors,矛盾刺激错误位置,choices,"[[""01"",""第 1 次刺激"",null],[""02"",""第 2 次刺激"",null],[""03"",""第 3 次刺激"",null],[""04"",""第 4 次刺激"",null],[""05"",""第 5 次刺激"",null],[""06"",""第 6 次刺激"",null],[""07"",""第 7 次刺激"",null],[""08"",""第 8 次刺激"",null],[""09"",""第 9 次刺激"",null],[""10"",""第 10 次刺激"",null],[""11"",""第 11 次刺激"",null],[""12"",""第 12 次刺激"",null],[""13"",""第 13 次刺激"",null],[""14"",""第 14 次刺激"",null],[""15"",""第 15 次刺激"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.short_points,第 4 次回忆正确要点,multiChoice,基线 P23,mes,short_points,第 4 次回忆正确要点,choices,"[[""1"",""李"",null],[""2"",""小明"",null],[""3"",""2只"",null],[""4"",""灰色"",null],[""5"",""小狗"",null],[""6"",""永安"",null],[""7"",""县"",null],[""8"",""河西"",null],[""9"",""镇"",null],[""10"",""58号"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.stop_errors,敲／不敲错误位置,multiChoice,基线 P24,mes,stop_errors,敲／不敲错误位置,choices,"[[""01"",""第 1 次刺激"",null],[""02"",""第 2 次刺激"",null],[""03"",""第 3 次刺激"",null],[""04"",""第 4 次刺激"",null],[""05"",""第 5 次刺激"",null],[""06"",""第 6 次刺激"",null],[""07"",""第 7 次刺激"",null],[""08"",""第 8 次刺激"",null],[""09"",""第 9 次刺激"",null],[""10"",""第 10 次刺激"",null],[""11"",""第 11 次刺激"",null],[""12"",""第 12 次刺激"",null],[""13"",""第 13 次刺激"",null],[""14"",""第 14 次刺激"",null],[""15"",""第 15 次刺激"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.long_points,第 5 次回忆正确要点,multiChoice,基线 P24,mes,long_points,第 5 次回忆正确要点,choices,"[[""1"",""李"",null],[""2"",""小明"",null],[""3"",""2只"",null],[""4"",""灰色"",null],[""5"",""小狗"",null],[""6"",""永安"",null],[""7"",""县"",null],[""8"",""河西"",null],[""9"",""镇"",null],[""10"",""58号"",null]]",,,,,response,纸表原值,补录,,否
+MES,paper.mes.gestures_score,左右手动作小计,number,基线 P23,mes,gestures_score,左右手动作小计,number,,,0,20,0,derived,纸表原值,补录,,否
+MOCAB,paper.mocab.timing.elapsed,施测时间 / 总用时,number,基线 P30,mocab,timing.elapsed,施测时间 / 总用时,duration,,秒,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.immediate[immediate_1].words,即刻回忆（不计分） / 第一次 / 正确词,multiChoice,基线 P30,mocab,immediate[immediate_1].words,即刻回忆（不计分） / 第一次 / 正确词,choices,"[[""1"",""桃花"",null],[""2"",""萝卜"",null],[""3"",""沙发"",null],[""4"",""蓝色"",null],[""5"",""筷子"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.immediate[immediate_2].words,即刻回忆（不计分） / 第二次 / 正确词,multiChoice,基线 P30,mocab,immediate[immediate_2].words,即刻回忆（不计分） / 第二次 / 正确词,choices,"[[""1"",""桃花"",null],[""2"",""萝卜"",null],[""3"",""沙发"",null],[""4"",""蓝色"",null],[""5"",""筷子"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.fruits[fruit_1].words,水果名称 / 1–15 秒 / 原答,texts,基线 P30,mocab,fruits[fruit_1].words,水果名称 / 1–15 秒 / 原答,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+MOCAB,paper.mocab.fruits[fruit_2].words,水果名称 / 16–30 秒 / 原答,texts,基线 P30,mocab,fruits[fruit_2].words,水果名称 / 16–30 秒 / 原答,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+MOCAB,paper.mocab.fruits[fruit_3].words,水果名称 / 31–45 秒 / 原答,texts,基线 P30,mocab,fruits[fruit_3].words,水果名称 / 31–45 秒 / 原答,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+MOCAB,paper.mocab.fruits[fruit_4].words,水果名称 / 46–60 秒 / 原答,texts,基线 P30,mocab,fruits[fruit_4].words,水果名称 / 46–60 秒 / 原答,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+MOCAB,paper.mocab.fruit_count,有效水果数,number,基线 P30,mocab,fruit_count,有效水果数,number,,,0,,0,response,纸表原值,补录,,否
+MOCAB,paper.mocab.orientation_score,定向得分,number,基线 P30,mocab,orientation_score,定向得分,number,,,0,6,0,derived,纸表原值,补录,,否
+MOCAB,paper.mocab.payment_correct,正确付款方式编号,multiChoice,基线 P30,mocab,payment_correct,正确付款方式编号,choices,"[[""1"",""①"",null],[""2"",""②"",null],[""3"",""③"",null],[""4"",""④"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.payment_errors,错误付款方式（如有）,text,基线 P30,mocab,payment_errors,错误付款方式（如有）,text,,,,,,response,人工确认脱敏后共享,补录,,是
+MOCAB,paper.mocab.abstraction_score,抽象得分,number,基线 P30,mocab,abstraction_score,抽象得分,number,,,0,3,0,derived,纸表原值,补录,,否
+MOCAB,paper.mocab.recall.free,延迟回忆 / 自由回忆,multiChoice,基线 P30,mocab,recall.free,延迟回忆 / 自由回忆,choices,"[[""1"",""桃花"",null],[""2"",""萝卜"",null],[""3"",""沙发"",null],[""4"",""蓝色"",null],[""5"",""筷子"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.recall.category,延迟回忆 / 分类提示,multiChoice,基线 P30,mocab,recall.category,延迟回忆 / 分类提示,choices,"[[""1"",""桃花"",null],[""2"",""萝卜"",null],[""3"",""沙发"",null],[""4"",""蓝色"",null],[""5"",""筷子"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.recall.multiple,延迟回忆 / 多选提示,multiChoice,基线 P30,mocab,recall.multiple,延迟回忆 / 多选提示,choices,"[[""1"",""桃花"",null],[""2"",""萝卜"",null],[""3"",""沙发"",null],[""4"",""蓝色"",null],[""5"",""筷子"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.visual_objects,正确识别的物品,multiChoice,基线 P30,mocab,visual_objects,正确识别的物品,choices,"[[""1"",""剪刀"",null],[""2"",""T恤"",null],[""3"",""香蕉"",null],[""4"",""台灯"",null],[""5"",""蜡烛"",null],[""6"",""手表"",null],[""7"",""杯子"",null],[""8"",""叶子"",null],[""9"",""钥匙"",null],[""10"",""勺子"",null]]",,,,,response,纸表原值,补录,,否
+MOCAB,paper.mocab.visual_count,正确识别数,number,基线 P30,mocab,visual_count,正确识别数,number,,,0,10,0,derived,纸表原值,补录,,否
+MOCAB,paper.mocab.naming_score,命名得分,number,基线 P30,mocab,naming_score,命名得分,number,,,0,4,0,derived,纸表原值,补录,,否
+MOCAB,paper.mocab.attention_white_errors,白底错误数,number,基线 P30,mocab,attention_white_errors,白底错误数,number,,,0,,0,response,纸表原值,补录,,否
+MOCAB,paper.mocab.attention_black_errors,黑底错误数,number,基线 P30,mocab,attention_black_errors,黑底错误数,number,,,0,,0,response,纸表原值,补录,,否
+NPI,paper.npi.informant_relation,知情者与患者的关系,choice,基线 P25,npi,informant_relation,知情者与患者的关系,choice,"[[""1"",""老伴"",null],[""2"",""子女"",null],[""3"",""其他"",null]]",,,,,response,纸表原值,补录,,否
+NPI,paper.npi.informant_relation_other,其他知情者关系,text,基线 P25,npi,informant_relation_other,其他知情者关系,text,,,,,,response,人工确认脱敏后共享,补录,,是
+NPI,paper.npi.symptom_total,总分（发生频率×严重度）,number,基线 P26,npi,symptom_total,总分（发生频率×严重度）,number,,,0,144,0,derived,纸表原值,补录,,否
+NPI,paper.npi.distress_total,总分（痛苦度）,number,基线 P26,npi,distress_total,总分（痛苦度）,number,,,0,60,0,derived,纸表原值,补录,,否
+PSQI,paper.psqi.q5a,入睡困难（30 分钟内不能入睡）,choice,基线 P27,psqi,q5a,入睡困难（30 分钟内不能入睡）,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5b,夜间易醒或早醒,choice,基线 P27,psqi,q5b,夜间易醒或早醒,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5c,夜间去厕所,choice,基线 P27,psqi,q5c,夜间去厕所,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5d,呼吸不畅,choice,基线 P27,psqi,q5d,呼吸不畅,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5e,咳嗽或鼾声高,choice,基线 P27,psqi,q5e,咳嗽或鼾声高,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5f,感觉冷,choice,基线 P27,psqi,q5f,感觉冷,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5g,感觉热,choice,基线 P27,psqi,q5g,感觉热,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5h,做噩梦,choice,基线 P27,psqi,q5h,做噩梦,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5i,疼痛不适,choice,基线 P27,psqi,q5i,疼痛不适,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5j,其它影响睡眠的事情,choice,基线 P27,psqi,q5j,其它影响睡眠的事情,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q5j_description,请说明其他影响睡眠的事情,text,基线 P27,psqi,q5j_description,请说明其他影响睡眠的事情,text,,,,,,response,人工确认脱敏后共享,补录,,是
+PSQI,paper.psqi.q6,近 1 个月，总的来说，你觉得睡眠质量怎么样？,choice,基线 P27,psqi,q6,近 1 个月，总的来说，你觉得睡眠质量怎么样？,choice,"[[""1"",""很好"",null],[""2"",""较好"",null],[""3"",""较差"",null],[""4"",""很差"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q7,近 1 个月，你多久用一次药物帮助睡眠？医生开的药和在药店买的药都算。,choice,基线 P27,psqi,q7,近 1 个月，你多久用一次药物帮助睡眠？医生开的药和在药店买的药都算。,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q8,近 1 个月，你在开车、吃饭或参加社会活动时，多久会有一次难以保持清醒的情况？,choice,基线 P28,psqi,q8,近 1 个月，你在开车、吃饭或参加社会活动时，多久会有一次难以保持清醒的情况？,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q9,近 1 个月，你做事情时有精力不足的情况吗？,choice,基线 P28,psqi,q9,近 1 个月，你做事情时有精力不足的情况吗？,choice,"[[""1"",""没有"",null],[""2"",""偶尔有"",null],[""3"",""有时有"",null],[""4"",""经常有"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.q10,你有睡眠同伴（包括配偶等）或室友吗？,choice,基线 P28,psqi,q10,你有睡眠同伴（包括配偶等）或室友吗？,choice,"[[""1"",""没有睡眠同伴，也没有室友"",null],[""2"",""同伴或室友睡在另一个房间"",null],[""3"",""同伴在同一房间但不睡同床"",null],[""4"",""同伴在同一床上"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.partner_a,近 1 个月，患者睡觉时大声打鼾的频率,choice,基线 P28,psqi,partner_a,近 1 个月，患者睡觉时大声打鼾的频率,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.partner_b,近 1 个月，患者睡觉时呼吸长时间停顿的频率,choice,基线 P28,psqi,partner_b,近 1 个月，患者睡觉时呼吸长时间停顿的频率,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.partner_c,近 1 个月，患者睡觉时腿部抽动或痉挛的频率,choice,基线 P28,psqi,partner_c,近 1 个月，患者睡觉时腿部抽动或痉挛的频率,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.partner_d,近 1 个月，患者睡觉时辨不清方向或出现混乱的频率,choice,基线 P28,psqi,partner_d,近 1 个月，患者睡觉时辨不清方向或出现混乱的频率,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.partner_e,近 1 个月，患者出现其他睡不安宁情况的频率,choice,基线 P28,psqi,partner_e,近 1 个月，患者出现其他睡不安宁情况的频率,choice,"[[""1"",""无"",null],[""2"",""每周不到 1 次"",null],[""3"",""每周 1–2 次"",null],[""4"",""每周 3 次或更多"",null]]",,,,,response,纸表原值,补录,,否
+PSQI,paper.psqi.partner_e_description,请描述患者睡不安宁的其他表现,text,基线 P28,psqi,partner_e_description,请描述患者睡不安宁的其他表现,text,,,,,,response,人工确认脱敏后共享,补录,,是
+RBDSQ,paper.rbdsq.q6,患者过去或现在睡着时，是否出现过以下任一种情况？,choice,基线 P29,rbdsq,q6,患者过去或现在睡着时，是否出现过以下任一种情况？,choice,"[[""1"",""是"",null],[""0"",""否"",null]]",,,,,response,纸表原值,补录,,否
+SCD,paper.baseline_profile.cover_note,备注,text,基线 P1,baseline_profile,cover_note,备注,text,,,,,,response,人工确认脱敏后共享,补录,,是
+SCD,paper.baseline_profile.a7_other,其他职业,text,基线 P3,baseline_profile,a7_other,其他职业,text,,,,,,response,人工确认脱敏后共享,补录,,是
+SCD,paper.baseline_profile.b12_details,不能做 MRI 的情况说明,text,基线 P6,baseline_profile,b12_details,不能做 MRI 的情况说明,text,,,,,,response,人工确认脱敏后共享,补录,,是
+SCD,paper.exam_diagnosis.g1,梅毒抗体是否阳性,choice,基线 P13,exam_diagnosis,g1,梅毒抗体是否阳性,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""3"",""未查"",""not_checked""]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.g2,同型半胱氨酸是否异常,choice,基线 P13,exam_diagnosis,g2,同型半胱氨酸是否异常,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""3"",""未查"",""not_checked""]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.g3,是否有叶酸缺乏,choice,基线 P13,exam_diagnosis,g3,是否有叶酸缺乏,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""3"",""未查"",""not_checked""]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.g4,血清维生素 B12 降低,choice,基线 P13,exam_diagnosis,g4,血清维生素 B12 降低,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""3"",""未查"",""not_checked""]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.g5,甲状腺激素是否异常,choice,基线 P13,exam_diagnosis,g5,甲状腺激素是否异常,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""3"",""未查"",""not_checked""]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.g6,血红蛋白是否低下,choice,基线 P13,exam_diagnosis,g6,血红蛋白是否低下,choice,"[[""1"",""是"",null],[""2"",""否"",null],[""3"",""未查"",""not_checked""]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1,是否做了临床序列磁共振,choice,基线 P33,exam_diagnosis,i1,是否做了临床序列磁共振,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_1,海马是否有萎缩,choice,基线 P33,exam_diagnosis,i1_1,海马是否有萎缩,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_1_2,海马萎缩程度,choice,基线 P33,exam_diagnosis,i1_1_2,海马萎缩程度,choice,"[[""1"",""轻度"",null],[""2"",""中度"",null],[""3"",""重度"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_1_3,海马萎缩是哪一侧严重,choice,基线 P33,exam_diagnosis,i1_1_3,海马萎缩是哪一侧严重,choice,"[[""1"",""左"",null],[""2"",""右"",null],[""3"",""大致相同"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_2_2,额颞叶是否有萎缩,choice,基线 P33,exam_diagnosis,i1_2_2,额颞叶是否有萎缩,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_2_2_1,额颞叶萎缩是否为非对称性萎缩,choice,基线 P33,exam_diagnosis,i1_2_2_1,额颞叶萎缩是否为非对称性萎缩,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_2_2_2,是否为阶梯性萎缩,choice,基线 P33,exam_diagnosis,i1_2_2_2,是否为阶梯性萎缩,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_2_3,是否存在其他部位的萎缩,choice,基线 P33,exam_diagnosis,i1_2_3,是否存在其他部位的萎缩,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i1_2_3_location,请指出部位,text,基线 P33,exam_diagnosis,i1_2_3_location,请指出部位,text,,,,,,clinical,人工确认脱敏后共享,补录,,是
+SCD,paper.exam_diagnosis.i2,是否行 Aβ-PET 检查,choice,基线 P33,exam_diagnosis,i2,是否行 Aβ-PET 检查,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i2_result,Aβ-PET 是否有异常,choice,基线 P33,exam_diagnosis,i2_result,Aβ-PET 是否有异常,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i3,是否行 tau-PET 检查,choice,基线 P33,exam_diagnosis,i3,是否行 tau-PET 检查,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i3_result,tau-PET 检查是否异常,choice,基线 P33,exam_diagnosis,i3_result,tau-PET 检查是否异常,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i4,是否行脑脊液 Aβ 与 Tau 检查,choice,基线 P33,exam_diagnosis,i4,是否行脑脊液 Aβ 与 Tau 检查,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i5,是否行 AD 相关的尿检查,choice,基线 P33,exam_diagnosis,i5,是否行 AD 相关的尿检查,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i6,是否行 AD 的风险基因 APOE ε4 检查,choice,基线 P33,exam_diagnosis,i6,是否行 AD 的风险基因 APOE ε4 检查,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.i6_result,APOE ε4 检查结果（照录两格数值）,text,基线 P33,exam_diagnosis,i6_result,APOE ε4 检查结果（照录两格数值）,text,,,,,,clinical,人工确认脱敏后共享,补录,,是
+SCD,paper.exam_diagnosis.plasma,是否做了血浆 AD 标记物检查,choice,基线 P33,exam_diagnosis,plasma,是否做了血浆 AD 标记物检查,choice,"[[""1"",""是"",null],[""2"",""否"",null]]",,,,,clinical,纸表原值,补录,,否
+SCD,paper.exam_diagnosis.plasma_result,血浆 AD 标记物检查结果（如已知）,text,基线 P33,exam_diagnosis,plasma_result,血浆 AD 标记物检查结果（如已知）,text,,,,,,clinical,人工确认脱敏后共享,补录,,是
+STT,paper.stt.a_practice_elapsed,A 练习耗时,number,基线 P18,stt,a_practice_elapsed,A 练习耗时,duration,,秒,,,,response,纸表原值,补录,,否
+STT,paper.stt.b_practice_elapsed,B 练习耗时,number,基线 P18,stt,b_practice_elapsed,B 练习耗时,duration,,秒,,,,response,纸表原值,补录,,否
+VFT,paper.vft.animals[seconds_01_15].words,动物名称原答 / 1–15 秒 / 按口述顺序逐词记录,texts,基线 P16,vft,animals[seconds_01_15].words,动物名称原答 / 1–15 秒 / 按口述顺序逐词记录,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+VFT,paper.vft.animals[seconds_16_30].words,动物名称原答 / 16–30 秒 / 按口述顺序逐词记录,texts,基线 P16,vft,animals[seconds_16_30].words,动物名称原答 / 16–30 秒 / 按口述顺序逐词记录,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+VFT,paper.vft.animals[seconds_31_45].words,动物名称原答 / 31–45 秒 / 按口述顺序逐词记录,texts,基线 P16,vft,animals[seconds_31_45].words,动物名称原答 / 31–45 秒 / 按口述顺序逐词记录,texts,,,,,,response,人工确认脱敏后共享,补录,,是
+VFT,paper.vft.animals[seconds_46_60].words,动物名称原答 / 46–60 秒 / 按口述顺序逐词记录,texts,基线 P16,vft,animals[seconds_46_60].words,动物名称原答 / 46–60 秒 / 按口述顺序逐词记录,texts,,,,,,response,人工确认脱敏后共享,补录,,是

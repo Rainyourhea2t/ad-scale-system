@@ -123,7 +123,8 @@
       "minimum": 0,
       "integer": false,
       "required": false,
-      "maximum": 18
+      "maximum": 18,
+      "decimals": 1
     }
   ],
   "notes": [

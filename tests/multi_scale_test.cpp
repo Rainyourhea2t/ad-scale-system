@@ -96,7 +96,16 @@ void rules() {
     invalid("CDR",{{"1",1.5}},"1"); invalid("CDR",{{"GLOBAL",2.5}},"GLOBAL");
     expect(validate("CDR",{{"1",0.5},{"SB",1.5}}).value("SB")==1.5,"CDR decimals lost");
     invalid("STT",{{"A_SECONDS",-0.1}},"A_SECONDS");
-    expect(validate("STT",{{"A_SECONDS",120.5}}).value("A_SECONDS")==120.5,"decimal seconds lost");
+    invalid("STT",{{"A_SECONDS",120.5}},"A_SECONDS");
+    invalid("PSQI",{{"2",1441}},"2");
+    invalid("PSQI",{{"4",24.1}},"4");
+    invalid("PSQI",{{"4",0.0001}},"4");
+    invalid("ADASCOG",{{"S01",75.01}},"S01");
+    invalid("ADASCOG",{{"7",3.333}},"7");
+    invalid("MES",{{"S01",80.5}},"S01");
+    invalid("CDR",{{"SB",1.25}},"SB");
+    invalid("SCDQ9",{{"D_SCORE",3.15}},"D_SCORE");
+    expect(validate("ADASCOG",{{"S01",75}}).value("S01")==75,"public maximum rejected");
     invalid("MES",{{"S01",100.1}},"S01");
     expect(validate("MES",{{"S01",100}}).value("S01")==100,"MES confirmed maximum rejected");
     invalid("HAMD17",{{"F9.4",3}},"F9.4");
@@ -132,7 +141,32 @@ void roundtrip(const QTemporaryDir& directory) {
         expect(draft.status==AssessmentStatus::Draft,"draft status wrong");
         for(const auto& value:draft.answers)expect(value.isNull(),"empty draft changed into zero");
         input.assessmentId=draft.assessmentId;input.assessmentDate=QDate(2026,1,1);input.answers=validAnswers(code);
+        // Exercise every optional paper field through the production writer.
+        const auto base=read(":/storage/scales/"+code.toLower()+"-1.0.json").value("fields").toArray();
+        for (const auto &item:entryFields(code,base)) {
+            if (!item.toObject().value("supplemental").toBool()) continue;
+            const auto field=item.toObject();
+            const auto key=field["id"].toString();
+            const auto kind=field["type"].toString();
+            if (kind=="choice") input.answers[key]=field["options"].toArray().first();
+            else if (kind=="multiChoice") input.answers[key]=QJsonArray{field["options"].toArray().first()};
+            else if (kind=="number") input.answers[key]=field["minimum"].toDouble();
+            else if (kind=="text") input.answers[key]=QJsonObject{{"raw","虚构原答"},{"reviewed",true}};
+            else if (kind=="texts") input.answers[key]=QJsonObject{{"raw",QJsonArray{"猫","狗","猫"}},{"reviewed",true}};
+            else throw std::runtime_error("unhandled test type");
+        }
         if(code=="FAQ"||code=="ECOG")input.answers["1"]="NA";
+        if(code=="ECOG"){input.answers["MEAN"]=2.5;input.answers["paper.ecog.item_sum"]=30;}
+        if(code=="ESS") input.answers["S01"]=12;
+        if(code=="AVLTH"){
+            input.answers["N7"]=19;
+            input.answers["paper.avlt.n7_left"]=10;
+            input.answers["paper.avlt.n7_right"]=9;
+        }
+        if(code=="BNT") {
+            input.answers["paper.bnt.cards[item_01].spontaneous"]=QJsonObject{{"raw","树"},{"reviewed",true}};
+            input.answers["paper.bnt.cards[item_01].semantic_reply"]=QJsonObject{{"raw","未授权原答"},{"reviewed",false}};
+        }
         if(code=="SCD") {
             input.answers["A9.1"]="2";
             input.answers["A9.2"]=QJsonArray{QStringLiteral("②"),QStringLiteral("①")};
@@ -141,12 +175,19 @@ void roundtrip(const QTemporaryDir& directory) {
             input.answers["C2"]="1";
             input.answers["C2.1"]=QJsonObject{{"beer",0.5}};
         }
-        if(code=="BNT" || code=="EHI" || code=="RBDSQ") input.answers["S01"]=0;
+        if(code=="BNT") input.answers["S01"]=0;
+        if(code=="EHI") {
+            for (int i=1;i<=10;++i) input.answers[QString("F11.%1.R").arg(i)]=2;
+        }
         if(code=="CDR"){input.answers["1"]=0.5;input.answers["SB"]=1.5;}
         if(code=="MES")input.answers["S01"]=100;
         if(code=="HAMA")input.answers["F10.2"]=QJsonObject{{"answer_state","refused"}};
-        if(code=="STT")input.answers["A_SECONDS"]=120.5;
+        if(code=="STT")input.answers["A_SECONDS"]=120;
+        if(code=="ADASCOG")input.answers["S01"]=75;
+        if(code=="PSQI")input.answers["4"]=7.5;
         if(code=="ADASCOG")input.answers["7"]=3.33;
+        auto filled=require(records.saveAssessment(input,SaveMode::Draft));
+        expect(require(records.getAssessment(filled.assessmentId)).answers==filled.answers,"paper draft lost");
         const auto submitted=require(records.saveAssessment(input,SaveMode::Submit));
         expect(submitted.assessmentId==draft.assessmentId&&submitted.createdAt==draft.createdAt,"draft created a second record");
         originals.insert(submitted.assessmentId,submitted);
@@ -156,6 +197,24 @@ void roundtrip(const QTemporaryDir& directory) {
     }
     auto db = QSqlDatabase::database("adscale");
     QSqlQuery query(db);
+    auto checkValue=[&](QString code,QString field,QString expected) {
+        query.prepare("SELECT value FROM scale_result JOIN scale_response USING(hospital_id,response_id) WHERE scale_code=? AND field_code=?");
+        query.addBindValue(code);
+        query.addBindValue(field);
+        expect(query.exec() && query.next() && query.value(0).toString()==expected,"public value mismatch");
+        query.finish();
+    };
+    checkValue("adas_cog","total_score","75");
+    checkValue("psqi","q4","27000");
+    checkValue("stt","a_test_elapsed","120");
+    checkValue("avlt","n7_left","10");
+    checkValue("avlt","n7_right","9");
+    checkValue("ecog","item_sum","30");
+    checkValue("bnt","cards[item_01].spontaneous",QString::fromUtf8("\"树\""));
+    checkValue("bnt","cards[item_01].recognition","\"1\"");
+    checkValue("vft","animals[seconds_01_15].words",QString::fromUtf8(R"(["猫","狗","猫"])"));
+    expect(query.exec("SELECT count(*) FROM scale_result WHERE field_code='cards[item_01].semantic_reply'") && query.next() && query.value(0).toInt()==0,"unreviewed text leaked");
+    query.finish();
     expect(query.exec("SELECT assessment FROM unified_history WHERE assessment IN (SELECT assessmentId FROM assessments WHERE scaleCode='MOCAB')") && query.next(),"missing history");
     const auto id = query.value(0).toString();
     query.finish();
@@ -198,7 +257,27 @@ void roundtrip(const QTemporaryDir& directory) {
         expect(record.answers==original.answers&&record.scaleCode==original.scaleCode
             &&record.createdAt==original.createdAt&&record.updatedAt==original.updatedAt,"roundtrip/reopen changed data");
     }
+    const auto single=directory.filePath("one.sqlite");
+    auto current=QSqlDatabase::database("adscale");
+    expect(Unified::exportDatabase(current,{id},single).isEmpty(),"filtered export");
+    {
+        auto reader=QSqlDatabase::addDatabase("QSQLITE","public-check");
+        reader.setDatabaseName(single);
+        reader.setConnectOptions("QSQLITE_OPEN_READONLY");
+        expect(reader.open() && reader.tables().size()==2,"private tables leaked");
+        QSqlQuery check(reader);
+        expect(check.exec("SELECT count(*),min(scale_code) FROM scale_response") && check.next()
+            && check.value(0).toInt()==1 && check.value(1).toString()=="mocab","export filter ignored");
+        expect(check.exec("PRAGMA foreign_key_check") && !check.next(),"orphan data");
+    }
+    QSqlDatabase::removeDatabase("public-check");
     const auto target=qEnvironmentVariable("AD_AUDIT_COPY");
+    const auto share=target.isEmpty()?directory.filePath("share.sqlite"):target+".sqlite";
+    auto sourceDb=QSqlDatabase::database("adscale");
+    const auto exported=Unified::exportDatabase(sourceDb,originals.keys(),share);
+    if (!exported.isEmpty()) throw std::runtime_error(exported.toStdString());
+    expect(!Unified::exportDatabase(sourceDb,originals.keys(),share).isEmpty(),"overwrite");
+    expect(!Unified::exportDatabase(sourceDb,{"nothing"},directory.filePath("empty.db")).isEmpty(),"empty");
     const auto source=QSqlDatabase::database("adscale").databaseName();
     QSqlDatabase::database("adscale",false).close();
     if (!target.isEmpty()) expect(QFile::copy(source,target),"audit copy failed");

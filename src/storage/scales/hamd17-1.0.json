@@ -234,7 +234,7 @@
       "sourceOptions": "0‑52分",
       "sourceRule": "仅存储录入值，不自动计算",
       "type": "number",
-      "integer": false,
+      "integer": true,
       "minimum": 0,
       "maximum": 52
     }

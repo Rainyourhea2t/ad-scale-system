@@ -2,23 +2,25 @@
   "scaleCode": "STT",
   "scaleVersion": "1.0",
   "title": "形状连线测验",
-  "source": "原始 SCD PDF 第 17 页起 H6；评分规范行 9；需求 6.2 允许小数秒",
+  "source": "原始 SCD PDF 第 17 页起 H6，公共字典 v1.0.0 使用非负整数秒",
   "fields": [
     {
       "id": "A_SECONDS",
       "label": "STT-A 耗时（秒）",
       "type": "number",
       "minimum": 0,
-      "integer": false,
-      "required": true
+      "integer": true,
+      "required": true,
+      "maximum": 4294967295
     },
     {
       "id": "B_SECONDS",
       "label": "STT-B 耗时（秒）",
       "type": "number",
       "minimum": 0,
-      "integer": false,
-      "required": true
+      "integer": true,
+      "required": true,
+      "maximum": 4294967295
     }
   ]
 }

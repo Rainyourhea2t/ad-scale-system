@@ -251,7 +251,7 @@
       "type": "number",
       "minimum": 0,
       "maximum": 30,
-      "integer": false
+      "integer": true
     }
   ],
   "timeOrder": {

@@ -11,7 +11,8 @@
       "minimum": 0,
       "integer": false,
       "required": true,
-      "maximum": 10
+      "maximum": 10,
+      "decimals": 2
     },
     {
       "id": "2",
@@ -65,7 +66,8 @@
       "minimum": 0,
       "integer": false,
       "required": true,
-      "maximum": 12
+      "maximum": 12,
+      "decimals": 2
     },
     {
       "id": "8",
@@ -119,10 +121,11 @@
       "minimum": 0,
       "integer": false,
       "required": false,
-      "maximum": 70
+      "maximum": 75,
+      "decimals": 2
     }
   ],
   "notes": [
-    "第 1、7 项均涉及线下求平均，接受范围内小数；不进行平均运算。总分范围按小组 Excel 的 0–70 单独校验，原表条目上限相加不作为总分校验依据。"
+    "按公共字典 v1.0.0，人工总分 0–75。第 1、7 项和总分最多两位小数。"
   ]
 }

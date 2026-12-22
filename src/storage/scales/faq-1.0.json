@@ -109,7 +109,7 @@
       "label": "人工录入总分",
       "type": "number",
       "minimum": 0,
-      "integer": false,
+      "integer": true,
       "required": false,
       "maximum": 30
     }

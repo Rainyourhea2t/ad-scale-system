@@ -15,8 +15,9 @@
       "label": "入睡耗时（分钟）",
       "type": "number",
       "minimum": 0,
-      "integer": false,
-      "required": true
+      "integer": true,
+      "required": true,
+      "maximum": 1440
     },
     {
       "id": "3",
@@ -30,7 +31,9 @@
       "type": "number",
       "minimum": 0,
       "integer": false,
-      "required": true
+      "required": true,
+      "maximum": 24,
+      "sourceOptions": "小时，换算后须为整秒"
     },
     {
       "id": "FACTOR_A",
@@ -100,7 +103,7 @@
       "label": "人工录入总分",
       "type": "number",
       "minimum": 0,
-      "integer": false,
+      "integer": true,
       "required": false,
       "maximum": 21
     }

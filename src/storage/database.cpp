@@ -51,7 +51,11 @@ bool initializeDatabase()
     }
 
     // 建表语句作为 Qt 资源打包进程序，当前文件仅包含一条语句。
-    if (db.tables().contains("assessments") && !db.tables().contains("unified_version")) {
+    QSqlQuery version(db);
+    bool upgraded=db.tables().contains("unified_version") &&
+        version.exec("SELECT 1 FROM unified_version WHERE version='bindings-3'") && version.next();
+    version.finish();
+    if (db.tables().contains("assessments") && !upgraded) {
         QSqlQuery backup(db);
         if (!backup.prepare("VACUUM INTO ?")) return false;
         backup.addBindValue(databasePath+".pre-unified-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddhhmmsszzz")+".bak");

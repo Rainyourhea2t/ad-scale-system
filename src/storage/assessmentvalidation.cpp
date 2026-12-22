@@ -11,6 +11,38 @@
 #include <cmath>
 
 namespace AdScale {
+QJsonArray entryFields(const QString &code, const QJsonArray &base)
+{
+    static const auto dictionary=[] {
+        QFile file(":/storage/unified/rules.json");
+        if (!file.open(QIODevice::ReadOnly)) return QJsonObject{};
+        return QJsonDocument::fromJson(file.readAll()).object();
+    }();
+    QMap<QString,QList<QJsonObject>> grouped;
+    QMap<QString,QString> prompts;
+    for (const auto &rule:dictionary.value(code).toArray()) {
+        const auto binding=rule.toObject();
+        const auto extra=binding.value("extra").toObject();
+        if (binding.contains("prompt")) {
+            const auto key=binding["key"].toString();
+            prompts[key]=binding["prompt"].toString();
+            if (code=="EHI" && key.endsWith(".L")) prompts[key.chopped(1)+"R"]=prompts[key];
+        }
+        if (!extra.isEmpty()) grouped[extra.value("after").toString()].append(extra);
+    }
+    QJsonArray fields;
+    for (const auto &field:base) {
+        auto item=field.toObject();
+        auto prompt=prompts.value(item["id"].toString());
+        if (!prompt.isEmpty() && prompt!=item["label"].toString())
+            item["label"]=item["label"].toString()+" · "+prompt;
+        fields.append(item);
+        for (const auto &extra:grouped.value(field.toObject().value("id").toString())) fields.append(extra);
+    }
+    for (const auto &extra:grouped.value(QString())) fields.append(extra);
+    return fields;
+}
+
 QJsonObject normalizeResidents(QJsonObject answers)
 {
     auto numeric = [](QJsonValue value) {
@@ -65,7 +97,7 @@ Result<QJsonObject> validateAssessmentAnswers(
     QJsonParseError parseError;
     const QJsonDocument document = QJsonDocument::fromJson(file.readAll(), &parseError);
     const QJsonObject definition = document.object();
-    const QJsonArray fields = definition.value(QStringLiteral("fields")).toArray();
+    const auto fields = entryFields(scaleCode,definition.value("fields").toArray());
     if (parseError.error != QJsonParseError::NoError || !document.isObject() || fields.isEmpty()
         || definition.value(QStringLiteral("scaleCode")).toString() != scaleCode
         || definition.value(QStringLiteral("scaleVersion")).toString() != scaleVersion) {
@@ -75,7 +107,7 @@ Result<QJsonObject> validateAssessmentAnswers(
 
     QJsonObject normalized;
     QSet<QString> knownIds;
-    const QSet<QString> types = {"number", "time", "date", "text", "choice", "multiChoice"};
+    const QSet<QString> types = {"number", "time", "date", "text", "texts", "choice", "multiChoice"};
     // Dependencies must precede children, so clearing a parent also clears grandchildren.
     for (const auto& entry : fields) {
         const auto field = entry.toObject();
@@ -111,7 +143,7 @@ Result<QJsonObject> validateAssessmentAnswers(
         }
         const auto value = answers.value(id);
         if (!applicable || value.isUndefined() || value.isNull()) {
-            normalized.insert(id, QJsonValue::Null);
+            if (!field["supplemental"].toBool() || answers.contains(id)) normalized.insert(id, QJsonValue::Null);
             if (applicable && mode == SaveMode::Submit && field.value("required").toBool())
                 error(QStringLiteral("未填写"));
             continue;
@@ -121,7 +153,7 @@ Result<QJsonObject> validateAssessmentAnswers(
             static const QSet<QString> states={"blank","unknown","not_tested","not_checked","not_obtained",
                 "not_applicable","na","skipped","refused","unable","no_informant","informant_refused"};
             if (value.toObject().size()!=1 || !states.contains(value.toObject().value("answer_state").toString())
-                || field.contains("parts") || type=="multiChoice" || (scaleCode=="MOCAB" &&
+                || field.contains("parts") || (type=="multiChoice" && !field["supplemental"].toBool()) || (scaleCode=="MOCAB" &&
                 (id.startsWith("4-") || id.startsWith("6-") || id.startsWith("9-"))))
                 error(QStringLiteral("缺失原因或字段不适用"));
             continue;
@@ -129,6 +161,18 @@ Result<QJsonObject> validateAssessmentAnswers(
         // A typed NA marker is distinct from the numeric zero and JSON null.
         if (field.value("allowNA").toBool() && value.isString() && value.toString() == QStringLiteral("NA"))
             continue;
+        if (field["supplemental"].toBool() && (type=="text" || type=="texts")) {
+            const auto wrapper=value.toObject();
+            const auto raw=wrapper.value("raw");
+            bool valid=wrapper.size()==2 && wrapper.value("reviewed").isBool();
+            if (type=="text") valid &= raw.isString() && !raw.toString().trimmed().isEmpty();
+            else {
+                valid &= raw.isArray() && (!raw.toArray().isEmpty() || field["allowEmpty"].toBool());
+                for (const auto &word:raw.toArray()) valid &= word.isString() && !word.toString().trimmed().isEmpty();
+            }
+            if (!valid) error("请检查原答和脱敏确认状态");
+            continue;
+        }
         if (type == "number") {
             const double number = value.toDouble();
             bool valid = value.isDouble() && std::isfinite(number);
@@ -139,6 +183,10 @@ Result<QJsonObject> validateAssessmentAnswers(
             if (field.contains("decimals")) {
                 const double scaled = number * std::pow(10.0, field.value("decimals").toInt());
                 valid = valid && std::isfinite(scaled) && std::abs(scaled - std::round(scaled)) < 1e-7;
+            }
+            if (scaleCode=="PSQI" && id=="4") {
+                const double seconds=number*3600;
+                valid &= std::abs(seconds-std::round(seconds))<1e-7;
             }
             if (!valid) error(QStringLiteral("的数值类型、范围或精度不符合字段规则"));
         } else if (type == "time") {
@@ -176,7 +224,7 @@ Result<QJsonObject> validateAssessmentAnswers(
         } else if (type == "multiChoice") {
             const auto choices = value.toArray();
             QSet<QString> selected;
-            bool valid = value.isArray() && !choices.isEmpty();
+            bool valid = value.isArray() && (!choices.isEmpty() || field["allowEmpty"].toBool());
             if (id=="A9.2" && choices.contains("6") && choices.size()>1) valid=false;
             for (const auto& choice : choices) {
                 valid = valid && choice.isString() && field.value("options").toArray().contains(choice)
@@ -189,6 +237,14 @@ Result<QJsonObject> validateAssessmentAnswers(
     for (auto it = answers.constBegin(); it != answers.constEnd(); ++it) {
         if (!knownIds.contains(it.key()))
             result.fieldErrors.append({QStringLiteral("answers.") + it.key(), QStringLiteral("该题号不属于当前量表版本")});
+    }
+    if (scaleCode=="EHI" && mode==SaveMode::Submit) {
+        for (int i=1;i<=10;++i) {
+            const auto prefix=QString("F11.%1.").arg(i);
+            auto left=normalized.value(prefix+"L"),right=normalized.value(prefix+"R");
+            if (left.isDouble() && right.isDouble() && left.toDouble()+right.toDouble()!=2)
+                result.fieldErrors.append({"answers."+prefix+"L",prefix+"左右手分数须为 2/0、1/1 或 0/2"});
+        }
     }
     const auto order = definition.value("timeOrder").toObject();
     const auto startId = order.value("start").toString();

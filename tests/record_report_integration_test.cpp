@@ -11,6 +11,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QRadioButton>
+#include <QCheckBox>
 #include <QMessageBox>
 #include <QSqlQuery>
 #include <QDir>
@@ -208,34 +209,56 @@ void testEntry(RecordService &records)
     auto page=tabs->widget(1);
     auto scale=page->findChild<QComboBox*>("entryScale");
     expect(scale && scale->count()==21,"missing scales");
-    for (const QString code:{"SCD","MOCAB"}) {
+    for (int index=0;index<scale->count();++index) {
+        const auto code=scale->itemData(index).toString();
+        qInfo()<<"Testing form"<<code;
         scale->setCurrentIndex(scale->findData(code));
         for (bool submit:{false,true}) {
             bool completed=false;
             QTimer::singleShot(0,[&] {
                 auto dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
                 if (!dialog) return;
-                auto marker=dialog->findChild<QLineEdit*>(code=="SCD"?"A2":"1");
-                if (!marker || (submit && marker->text().isEmpty())) { dialog->reject(); return; }
-                marker->setText(code=="SCD"?"65":"0");
-                if (submit) {
-                    QFile file(":/storage/scales/"+code.toLower()+"-1.0.json");
-                    file.open(QIODevice::ReadOnly);
-                    const auto fields=QJsonDocument::fromJson(file.readAll()).object()["fields"].toArray();
-                    for (auto item:fields) {
-                        auto f=item.toObject();
-                        if (!f["required"].toBool()) continue;
-                        auto id=f["id"].toString();
-                        if (auto combo=dialog->findChild<QComboBox*>(id)) {
-                            combo->setCurrentIndex(1);
-                        } else if (auto line=dialog->findChild<QLineEdit*>(id)) {
-                            if (!line->text().isEmpty()) continue;
-                            if (f["type"]=="number") line->setText(f["minimum"].toVariant().toString());
-                            else if (f["type"]=="time") line->setText("09:00");
-                            else if (f["type"]=="date") line->setText("2020-01-01");
-                            else line->setText(id=="P02"?"000000000000000000":"测试");
-                        }
+                QFile file(":/storage/scales/"+code.toLower()+"-1.0.json");
+                if (!file.open(QIODevice::ReadOnly)) { dialog->reject(); return; }
+                const auto fields=QJsonDocument::fromJson(file.readAll()).object()["fields"].toArray();
+                for (auto item:fields) {
+                    auto f=item.toObject();
+                    const auto id=f["id"].toString();
+                    if (!f["required"].toBool() && id!="S01") continue;
+                    if (auto combo=dialog->findChild<QComboBox*>(id)) {
+                        combo->setCurrentIndex(1);
+                    } else if (auto line=dialog->findChild<QLineEdit*>(id)) {
+                        if (!line->isEnabled()) continue;
+                        if (submit && line->text().isEmpty()) { dialog->reject(); return; }
+                        if (!line->text().isEmpty()) continue;
+                        if (f["type"]=="number") {
+                            double n=f["minimum"].toDouble();
+                            if (code=="EHI" && id.endsWith(".R")) n=2;
+                            if (code=="EHI" && id=="S01") n=100;
+                            line->setText(QString::number(n));
+                        } else if (f["type"]=="time") line->setText("09:00");
+                        else if (f["type"]=="date") line->setText("2020-01-01");
+                        else line->setText(id=="P02"?"000000000000000000":"测试");
                     }
+                }
+                if (code=="BNT") {
+                    auto raw=dialog->findChild<QWidget*>("paper.bnt.cards[item_01].spontaneous");
+                    auto choice=dialog->findChild<QComboBox*>("paper.bnt.cards[item_01].recognition");
+                    if (!raw || !choice) { dialog->reject();return; }
+                    auto text=raw->findChild<QLineEdit*>();
+                    auto reviewed=raw->findChildren<QCheckBox*>().last();
+                    if (!submit) {
+                        text->setText("树");
+                        reviewed->setChecked(true);
+                        choice->setCurrentIndex(2);
+                    } else if (text->text()!="树" || !reviewed->isChecked() || choice->currentIndex()!=2) {
+                        dialog->reject();return;
+                    }
+                }
+                if (code=="AVLTH" || code=="ECOG") {
+                    auto part=dialog->findChild<QLineEdit*>(code=="AVLTH"?"paper.avlt.n7_left":"paper.ecog.item_sum");
+                    if (!part || (submit && part->text()!="0")) { dialog->reject();return; }
+                    part->setText("0");
                 }
                 QTimer::singleShot(2000,dialog,[dialog] {
                     if (auto msg=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
@@ -254,8 +277,8 @@ void testEntry(RecordService &records)
     }
     tabs->setCurrentIndex(2);
     QSqlQuery query(QSqlDatabase::database("adscale"));
-    expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()>=4,"missing public records");
-    expect(require(records.findAssessments({})).size()==2,"duplicate assessments");
+    expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()==24,"missing public records");
+    expect(require(records.findAssessments({})).size()==21,"duplicate assessments");
 }
 
 int main(int argc, char* argv[])

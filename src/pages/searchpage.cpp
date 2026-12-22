@@ -18,9 +18,10 @@
 
 #include <QSqlQuery>
 #include <QSqlDatabase>
-#include <QJsonDocument>
+#include <QSet>
 #include <QJsonArray>
 #include <QSaveFile>
+#include "storage/unified/writer.h"
 using namespace AdScale;
 
 static QJsonArray publicResults(const QList<Assessment> &records,int &details)
@@ -126,11 +127,33 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
             if (!appliedFilter_) { showMessage("请先查询"); return; }
             auto records=records_->findAssessments(*appliedFilter_);
             if (!records.data) { showMessage(records.message); return; }
+            QString selected="统一结果库 v1.0.0 (*.sqlite)";
+            auto path=QFileDialog::getSaveFileName(this,"导出公共结果","public-v1.0.0",
+                "统一结果库 v1.0.0 (*.sqlite);;JSON (*.json)",&selected);
+            if (path.isEmpty()) return;
+            if (selected.contains("*.sqlite")) {
+                if (!path.endsWith(".sqlite",Qt::CaseInsensitive)) path+=".sqlite";
+                QStringList ids;
+                for (const auto &record:*records.data)
+                    if (record.status==AssessmentStatus::Submitted) ids.append(record.assessmentId);
+                QSet<QString> covered;
+                QSqlQuery check(QSqlDatabase::database("adscale",false));
+                if (!check.exec("SELECT DISTINCT assessment FROM assessment_response_map WHERE live=1")) {
+                    showMessage("核对公共答卷失败");
+                    return;
+                }
+                while (check.next()) covered.insert(check.value(0).toString());
+                int skipped=0;
+                for (const auto &id:ids) if (!covered.contains(id)) ++skipped;
+                auto error=Unified::exportDatabase(QSqlDatabase::database("adscale",false),ids,path);
+                showMessage(error.isEmpty()?QString("已导出统一结果库 v1.0.0，%1 次评估有公共结果，%2 次无有效公共答卷。")
+                    .arg(ids.size()-skipped).arg(skipped):error);
+                return;
+            }
             int count=0;
             auto forms=publicResults(*records.data,count);
             if (count<0) { showMessage("公共查询失败"); return; }
-            auto path=QFileDialog::getSaveFileName(this,"导出公共结果","public.json","JSON (*.json)");
-            if (path.isEmpty()) return;
+            if (!path.endsWith(".json",Qt::CaseInsensitive)) path+=".json";
             QSaveFile file(path);
             auto data=QJsonDocument(QJsonObject{{"version","1.0.0"},{"responses",forms}}).toJson();
             if (!file.open(QIODevice::WriteOnly) || file.write(data)!=data.size() || !file.commit())
