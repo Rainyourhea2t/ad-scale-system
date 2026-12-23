@@ -1,0 +1,12 @@
+scale_response 4
+scale_result 40
+[('ess', 2), ('mocab', 2)]
+unknown_scale 0
+missing_core 0
+orphan_result 0
+field_mismatch 0
+invalid_option 0
+invalid_number 0
+invalid_choices 0
+invalid_texts 0
+invalid_instances 0

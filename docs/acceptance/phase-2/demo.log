@@ -1,0 +1,14 @@
+assessments 108
+patients 10
+scale_response 103
+scale_result 1016
+[('ess', 44), ('faq', 44), ('mocab', 15)]
+unknown_scale 0
+missing_core 0
+orphan_result 0
+field_mismatch 0
+invalid_option 0
+invalid_number 0
+invalid_choices 0
+invalid_texts 0
+invalid_instances 0
