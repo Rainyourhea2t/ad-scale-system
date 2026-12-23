@@ -1,10 +1,14 @@
 #include "mainwindow.h"
+#include "demo/clinicdemo.h"
 #include "demo/demorecordservice.h"
 #include "storage/database.h"
 #include "storage/recordservice.h"
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QFont>
+#include <QFontDatabase>
+#include <QPushButton>
+#include <QTimer>
 #include <QMessageBox>
 #include <memory>
 
@@ -15,6 +19,10 @@ int main(int argc, char* argv[])
     QApplication::setApplicationDisplayName(QStringLiteral("认知量表录入系统"));
     QApplication::setOrganizationName(QStringLiteral("SoftwareEngineeringGroup"));
 
+    if(app.platformName()=="offscreen"){
+        QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyh.ttc");
+        QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyhbd.ttc");
+    }
     QFont font = app.font();
     font.setPointSize(11);
     app.setFont(font);
@@ -26,11 +34,36 @@ int main(int argc, char* argv[])
         QStringLiteral("在本地数据库中添加演示医院后退出。"));
     parser.addOption(demoOption);
     parser.addOption(seedDemoOption);
+    parser.addOption(QCommandLineOption("clinic-demo","打开独立的虚构临床工作台"));
+    parser.addOption(QCommandLineOption("archive-clinic-demo","将演示库整体移至同目录的时间戳备份，不删除数据"));
     parser.process(app);
+    if(parser.isSet("archive-clinic-demo")){
+        if(parser.isSet("clinic-demo") || parser.isSet(seedDemoOption) || parser.isSet(demoOption))return 2;
+        const auto path=clinicDemoDirectory();
+        QFile mark(path+"/fixture-v1");
+        if(QFileInfo(path).isSymLink() || !mark.open(QIODevice::ReadOnly)
+            || mark.readAll()!="AD-course-1" || !QFileInfo::exists(path+"/ad-scale.db"))return 3;
+        mark.close();
+        return QDir().rename(path,path+"-backup-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddHHmmsszzz"))?0:4;
+    }
+    const bool clinic=parser.isSet("clinic-demo");
+    if(clinic){
+        if(parser.isSet(seedDemoOption) || parser.isSet(demoOption))return 2;
+        try {openClinicDemo();}
+        catch(const QString &error){
+#ifdef AD_WORKSTATION_TESTS
+            if(qEnvironmentVariableIsSet("AD_DEMO_SMOKE")){
+                QFile log(qEnvironmentVariable("AD_DEMO_SMOKE")+".log");
+                if(log.open(QIODevice::WriteOnly))log.write(error.toUtf8());
+                return 1;
+            }
+#endif
+            QMessageBox::critical(nullptr,"演示库错误",error);return 1;}
+    }
 
     const bool demo = parser.isSet(demoOption);
     const bool seedDemo = parser.isSet(seedDemoOption);
-    if ((!demo || seedDemo) && !initializeDatabase()) {
+    if (!clinic && (!demo || seedDemo) && !initializeDatabase()) {
         QMessageBox::critical(nullptr, QStringLiteral("错误"),
             QStringLiteral("数据库初始化失败，程序无法启动。"));
         return 1;
@@ -46,6 +79,23 @@ int main(int argc, char* argv[])
         records = std::make_unique<AdScale::RecordService>();
     }
     MainWindow window(nullptr, records.get(), demo);
+    if(clinic) window.setWindowTitle("虚构演示库   /   "+window.windowTitle());
     window.show();
+#ifdef AD_WORKSTATION_TESTS
+    if(clinic && qEnvironmentVariableIsSet("AD_DEMO_SMOKE")){
+        window.resize(1320,800);
+        QTimer::singleShot(400,&window,[&]{
+            auto prefix=qEnvironmentVariable("AD_DEMO_SMOKE");
+            bool ok=window.grab().save(prefix);
+            for(auto b:window.findChildren<QPushButton*>()){
+                if(b->objectName()!="nav" || b->text()=="患者档案")continue;
+                b->click();
+                QApplication::processEvents();
+                ok &= window.grab().save(prefix+"-"+b->text()+".png");
+            }
+            app.exit(ok?0:3);
+        });
+    }
+#endif
     return app.exec();
 }

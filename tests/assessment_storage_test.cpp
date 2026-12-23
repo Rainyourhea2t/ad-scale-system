@@ -207,10 +207,8 @@ int main(int argc, char* argv[])
         expect(submitted.ok() && submitted.data->status == AssessmentStatus::Submitted
                && submitted.data->answers == completeAnswers()
                && submitted.data->createdAt == original.createdAt, "submission failed or modified manual scores");
-        // Existing interface permits a submitted record to be saved as draft again.
-        const auto draftAgain = service.saveAssessment(input, SaveMode::Draft);
-        expect(draftAgain.ok() && draftAgain.data->status == AssessmentStatus::Draft, "cannot return to draft");
-        expect(service.saveAssessment(input, SaveMode::Submit).ok(), "cannot resubmit same record");
+        expectError(service.saveAssessment(input, SaveMode::Draft), ErrorCode::Conflict);
+        expect(service.getAssessment(input.assessmentId).data->status==AssessmentStatus::Submitted, "submitted record downgraded");
         AssessmentInput another = input;
         another.assessmentId.clear();
         another.assessmentDate = QDate();

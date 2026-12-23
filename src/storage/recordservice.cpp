@@ -477,6 +477,8 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
             return previous;
         }
         assessment = *previous.data;
+        if (assessment.status==AssessmentStatus::Submitted && mode==SaveMode::Draft)
+            return fail(ErrorCode::Conflict, QStringLiteral("正式记录不能退回草稿"), QStringLiteral("assessmentId"));
 
         if (assessment.patientId != patientId) {
             return fail(ErrorCode::ValidationError, QStringLiteral("已有量表记录不能更换患者"), QStringLiteral("patientId"));

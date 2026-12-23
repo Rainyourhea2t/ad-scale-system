@@ -58,8 +58,6 @@ add_executable(ad-scale-system WIN32
     src/mainwindow.h
     src/pages/patientpage.cpp
     src/pages/patientpage.h
-    src/pages/assessmentpage.cpp
-    src/pages/assessmentpage.h
     src/pages/searchpage.cpp
     src/pages/searchpage.h
     src/storage/database.cpp
@@ -74,6 +72,9 @@ add_executable(ad-scale-system WIN32
     src/demo/demorecordservice.h
     src/shared/service_contract.h
 )
+qt_add_resources(ad-scale-system "clinic_fixture" PREFIX "/fixtures"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}/sample-data/mocab-v1"
+    FILES sample-data/mocab-v1/mocab-demo-v1.json)
 target_include_directories(ad-scale-system PRIVATE src)
 target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql ad-scale-reports)
 
@@ -96,6 +97,7 @@ endforeach()
 option(AD_SCALE_BUILD_TESTS "Build project tests" OFF)
 if(AD_SCALE_BUILD_TESTS)
     enable_testing()
+    target_compile_definitions(ad-scale-system PRIVATE AD_WORKSTATION_TESTS)
     function(add_storage_test test_name test_source)
         set(test_target "${test_name}-test")
         add_executable(${test_target}
@@ -136,11 +138,14 @@ if(AD_SCALE_BUILD_TESTS)
         src/mainwindow.cpp
     src/pages/entry.cpp
         src/pages/patientpage.cpp
-        src/pages/assessmentpage.cpp
         src/pages/searchpage.cpp
     )
     target_link_libraries(record-report-integration-test PRIVATE
         Qt6::Widgets ad-scale-reports QXlsx::QXlsx)
+    add_test(NAME migration COMMAND record-report-integration-test --migration)
+    set_tests_properties(migration PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    add_test(NAME workflow COMMAND record-report-integration-test --workflow)
+    set_tests_properties(workflow PROPERTIES TIMEOUT 80 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME entry-flow COMMAND record-report-integration-test --entry)
     set_tests_properties(entry-flow PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     set_tests_properties(record-report-integration PROPERTIES

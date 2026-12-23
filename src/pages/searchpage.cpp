@@ -109,6 +109,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
 
     auto* titleRow = new QHBoxLayout;
     auto* heading = new QLabel(QStringLiteral("查询与统计"), this);
+    heading->setObjectName("heading");
     QFont titleFont = heading->font();
     titleFont.setPointSize(18);
     titleFont.setBold(true);
@@ -285,6 +286,12 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     if (!ready) {
         showMessage(QStringLiteral("等待接入数据服务。"));
     }
+}
+
+void SearchPage::selectPatient(const QString &id)
+{
+    patient_->setCurrentIndex(qMax(0,patient_->findData(id)));
+    search();
 }
 
 bool SearchPage::refresh()

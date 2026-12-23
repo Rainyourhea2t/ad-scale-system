@@ -11,11 +11,11 @@
 #include <QSqlRecord>
 #include <QStandardPaths>
 
-bool initializeDatabase()
+bool initializeDatabase(QString dataDir)
 {
     // 获取本机的应用数据目录。
     // 优先使用本机指定的数据目录；未指定时使用系统默认目录。
-    QString dataDir = qEnvironmentVariable("AD_SCALE_DATA_DIR");
+    if(dataDir.isEmpty()) dataDir = qEnvironmentVariable("AD_SCALE_DATA_DIR");
 
     if (dataDir.isEmpty()) {
         dataDir = QStandardPaths::writableLocation(
@@ -55,7 +55,11 @@ bool initializeDatabase()
     bool upgraded=db.tables().contains("unified_version") &&
         version.exec("SELECT 1 FROM unified_version WHERE version='bindings-3'") && version.next();
     version.finish();
-    if (db.tables().contains("assessments") && !upgraded) {
+    bool workflow = db.tables().contains("workflow_version");
+    if (workflow && (!version.exec("SELECT max(v) FROM workflow_version") || !version.next()
+                     || version.value(0).toInt()!=1)) return false;
+    version.finish();
+    if (db.tables().contains("assessments") && (!upgraded || !workflow)) {
         QSqlQuery backup(db);
         if (!backup.prepare("VACUUM INTO ?")) return false;
         backup.addBindValue(databasePath+".pre-unified-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddhhmmsszzz")+".bak");
@@ -105,12 +109,6 @@ bool initializeDatabase()
         db.rollback();
         return false;
     }
-    if (!db.commit()) {
-        qWarning() << "提交建表事务失败：" << db.lastError().text();
-        db.rollback();
-        return false;
-    }
-
     // CREATE TABLE IF NOT EXISTS 会保留旧表，旧库需要单独把编号列改名。
     const QString hospitalTable = QStringLiteral("hospitals");
     const QString idColumn = QStringLiteral("hospitalId");
@@ -120,8 +118,37 @@ bool initializeDatabase()
         // 另一个程序实例也可能刚刚完成改名。
         if (!renamed && !db.record(hospitalTable).contains(idColumn)) {
             qWarning() << "更新医院编号列失败：" << query.lastError().text();
-            return false;
+            db.rollback(); return false;
         }
+    }
+
+
+    const QStringList steps{
+        "INSERT OR IGNORE INTO workflow_version VALUES(1)",
+        "CREATE TRIGGER IF NOT EXISTS immutable_event BEFORE UPDATE ON audit_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
+        "CREATE TRIGGER IF NOT EXISTS keep_event BEFORE DELETE ON audit_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
+        "CREATE TRIGGER IF NOT EXISTS patient_created AFTER INSERT ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,afterValue) VALUES('local',NEW.createdAt,NEW.patientId,'create_patient',json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate,NEW.hospitalId)); END",
+        "CREATE TRIGGER IF NOT EXISTS patient_updated AFTER UPDATE ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,beforeValue,afterValue) VALUES('local',NEW.updatedAt,NEW.patientId,'update_patient',json_array(OLD.name,OLD.localPatientNo,OLD.sex,OLD.birthDate),json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate)); END"
+    };
+    for (const auto &sql:steps) if (!query.exec(sql)) {
+        qWarning()<<query.lastError(); db.rollback(); return false;
+    }
+    if (!workflow) {
+        for (auto sql:{
+            "INSERT INTO visits SELECT 'legacy-'||assessmentId,patientId,hospitalId,assessmentDate FROM assessments",
+            "INSERT INTO tasks SELECT 'legacy-'||assessmentId,'legacy-'||assessmentId,'历史记录','legacy',createdAt FROM assessments",
+            "INSERT INTO task_items(task,scale,version,position,assessment) SELECT 'legacy-'||assessmentId,scaleCode,scaleVersion,0,assessmentId FROM assessments"
+        }) if (!query.exec(sql)) { qWarning()<<query.lastError(); db.rollback(); return false; }
+        if (!query.exec("PRAGMA foreign_key_check") || query.next() ||
+            !query.exec("PRAGMA quick_check") || !query.next() || query.value(0)!="ok") {
+            db.rollback(); return false;
+        }
+        query.finish();
+    }
+    if (!db.commit()) {
+        qWarning() << "提交建表事务失败：" << db.lastError().text();
+        db.rollback();
+        return false;
     }
 
     qInfo() << "数据库已打开：" << databasePath;

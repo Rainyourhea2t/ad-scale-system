@@ -1,59 +1,320 @@
+#include "pages/workstationtheme.h"
 #include "mainwindow.h"
-#include "pages/assessmentpage.h"
 #include "pages/patientpage.h"
 #include "pages/searchpage.h"
-#include <QStatusBar>
-#include <QTabWidget>
-#include <QVBoxLayout>
-#include <QLabel>
+#include "storage/workflow.h"
+#include <QtWidgets>
+using namespace AdScale;
+void editTask(QWidget*,IRecordService&,Workflow&,Task&,QString);
+void viewRecord(QWidget*,IRecordService&,const Assessment&);
 
-QWidget *createEntry(QWidget *,AdScale::IRecordService &);
-
-MainWindow::MainWindow(QWidget* parent, AdScale::IRecordService* records, bool demo)
-    : QMainWindow(parent)
-{
-    if (records) {
-        reports_.emplace(*records);
+namespace {
+QLabel *label(QString text,QString role={}){
+    auto w=new QLabel(text);w->setTextFormat(Qt::PlainText);w->setObjectName(role);return w;
+}
+QPushButton *button(QString text,QString role={}){
+    auto w=new QPushButton(text);w->setObjectName(role);w->setCursor(Qt::PointingHandCursor);return w;
+}
+QTableWidget *table(QStringList titles){
+    auto t=new QTableWidget(0,titles.size());
+    t->setHorizontalHeaderLabels(titles);t->setShowGrid(false);
+    t->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    t->verticalHeader()->hide();t->verticalHeader()->setDefaultSectionSize(43);
+    t->setSelectionBehavior(QAbstractItemView::SelectRows);
+    t->setSelectionMode(QAbstractItemView::SingleSelection);
+    t->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    return t;
+}
+void row(QTableWidget *t,QStringList values,QString id){
+    int r=t->rowCount(),c=0;t->insertRow(r);
+    for(auto v:values){
+        auto i=new QTableWidgetItem(v);i->setData(Qt::UserRole,id);i->setToolTip(v);
+        if(v=="待审核" || v=="填写中")i->setForeground(QColor("#087879"));
+        t->setItem(r,c++,i);
     }
-    setWindowTitle(QStringLiteral("认知量表录入系统"));
-    resize(1240, 800);
-    setMinimumSize(800, 560);
-
-    auto* tabs = new QTabWidget(this);
-    tabs->setObjectName(QStringLiteral("mainTabs"));
-    tabs->addTab(new PatientPage(tabs,demo ? nullptr : records), QStringLiteral("患者管理"));
-    tabs->addTab(records && !demo ? createEntry(tabs,*records) : new AssessmentPage(tabs), QStringLiteral("量表填写"));
-    auto* search = new SearchPage(tabs, records, reports_ ? &*reports_ : nullptr, demo);
-    tabs->addTab(search, QStringLiteral("查询统计"));
-    connect(tabs, &QTabWidget::currentChanged, search, [tabs, search](int index) {
-        if (tabs->widget(index) == search) {
-            search->refresh();
+}
+QString selected(QTableWidget *t){
+    return t->currentRow()<0?QString():t->item(t->currentRow(),0)->data(Qt::UserRole).toString();
+}
+QString status(const Task &t){
+    if(t.state=="pending")return "待审核";
+    if(t.done()==t.items.size())return "待提交";
+    for(auto &i:t.items) if(i.rev)return "填写中";
+    return "未开始";
+}
+QStringList titles{"患者档案","评估任务","查询与统计","草稿管理","量表目录"};
+class Desk final:public QWidget {
+    IRecordService &records;
+    bool demo;
+    QComboBox *site=new QComboBox;
+    QStackedWidget *pages=new QStackedWidget;
+    QButtonGroup *nav=new QButtonGroup(this);
+    QLabel *feedback=label({},"foot"), *detail=label({},"name"), *info=label({},"hint"), *person=label({},"name");
+    QLineEdit *keyword=new QLineEdit;
+    QTableWidget *patients=table({"院内编号","姓名","性别","出生日期"});
+    QTableWidget *tasks=table({"患者","访视日期","评估类型","完成","状态"});
+    QListWidget *timeline=new QListWidget,*parts=new QListWidget;
+    QPushButton *open=button("打开量表","primary"), *send=button("整组送审");
+    QComboBox *scope=new QComboBox;
+    SearchPage *search;
+    QString patient,taskId;
+    bool draft=false;
+    QList<Task> rows;
+    Session session() const{return {"local",site->currentData().toString(),!demo};}
+    Workflow workflow() const{return Workflow(session());}
+    template<class F> void attempt(F fn){
+        try{fn();}catch(const QString &error){QMessageBox::warning(this,"操作未完成",error);}
+    }
+    void sites(){
+        QSignalBlocker guard(site);auto old=site->currentData();site->clear();
+        auto result=records.listHospitals();
+        if(result.ok())for(auto &h:*result.data)site->addItem(h.name,h.hospitalId);
+        if(site->findData(old)>=0)site->setCurrentIndex(site->findData(old));
+    }
+    void showPatients(){
+        PatientFilter f; f.hospitalId=session().site;
+        auto result=records.findPatients(f);
+        QSignalBlocker guard(patients);patients->setRowCount(0);
+        int focus=0;auto key=keyword->text().trimmed();
+        if(result.ok())for(auto &p:*result.data){
+            if(!p.name.contains(key) && !p.localPatientNo.contains(key,Qt::CaseInsensitive)) continue;
+            if(p.patientId==patient)focus=patients->rowCount();
+            row(patients,{p.localPatientNo.isEmpty()?"—":p.localPatientNo,p.name,
+                p.sex==Sex::Unknown?"未知":p.sex==Sex::Male?"男":"女",p.birthDate.isValid()?p.birthDate.toString(Qt::ISODate):"未知"},p.patientId);
         }
-    });
-    auto shell = new QWidget(this);
-    auto shellLayout = new QVBoxLayout(shell);
-    shellLayout->setContentsMargins(0,0,0,0);
-    shellLayout->setSpacing(0);
-    auto brand = new QLabel(QStringLiteral("✚  AD 临床认知评估系统"),shell);
-    brand->setObjectName("appBrand");
-    shellLayout->addWidget(brand);
-    shellLayout->addWidget(tabs,1);
-    setCentralWidget(shell);
-    shell->setStyleSheet(R"QSS(
-        QWidget {font-family:"Microsoft YaHei";color:#213e50}
-        QLabel#appBrand {background:#163f53;color:white;font-size:21px;font-weight:bold;padding:15px 22px}
-        QTabWidget::pane {border:0;background:#f2f5f7}
-        QTabBar::tab {background:#e7eef1;color:#425e70;padding:12px 28px;border-bottom:3px solid transparent}
-        QTabBar::tab:selected {background:white;color:#187580;border-bottom:3px solid #288890;font-weight:bold}
-        QLineEdit,QComboBox,QDateEdit {background:white;border:1px solid #cad8df;border-radius:4px;padding:6px}
-        QPushButton {background:white;border:1px solid #bfced6;border-radius:4px;padding:7px 14px}
-        QPushButton:hover {background:#e5f3f4;border-color:#288890}
-        QPushButton:disabled {color:#8799a3;background:#f1f4f6}
-        QTableWidget,QListWidget {background:white;border:1px solid #d9e2e7;gridline-color:#e5ebee}
-        QHeaderView::section {background:#eaf1f4;padding:8px;border:0;border-right:1px solid #dbe5e9}
-    )QSS");
-    statusBar()->showMessage(QStringLiteral("就绪"));
-    if (demo) {
-        tabs->setCurrentWidget(search);
+        if(patients->rowCount())patients->selectRow(focus);
+        showPerson();
+        feedback->setText(result.ok()?QString("本院患者   %1 人     ·     双击档案可编辑资料").arg(patients->rowCount()):result.message);
     }
+    void showPerson(){
+        auto id=selected(patients);if(patient!=id)taskId.clear();patient=id;
+        timeline->clear();detail->setText("未选择患者");info->clear();
+        if(patient.isEmpty())return;
+        auto p=records.getPatient(patient);if(!p.ok())return;
+        detail->setText(p.data->name);
+        info->setText(site->currentText()+"    "+p.data->localPatientNo);
+        QMultiMap<QString,QPair<QString,QString>> events;
+        AssessmentFilter f;f.patientId=patient;
+        auto history=records.findAssessments(f);
+        if(history.ok())for(auto &r:*history.data)
+            events.insert(r.assessmentDate.toString(Qt::ISODate),{r.scaleCode+"   "+(r.status==AssessmentStatus::Draft?"历史草稿":"已提交"),"r"+r.assessmentId});
+        if(!demo)attempt([&]{for(auto &t:workflow().list(patient))
+            events.insert(t.day.toString(Qt::ISODate),{t.kind+"   "+status(t),"t"+t.id});});
+        auto it=events.end();
+        while(it!=events.begin()){
+            --it;
+            auto w=new QListWidgetItem((it.key().isEmpty()?"日期未知":it.key())+"\n"+it.value().first,timeline);
+            w->setData(Qt::UserRole,it.value().second);
+        }
+        if(!timeline->count())timeline->addItem("暂无评估记录");
+    }
+    void edit(bool create){
+        if(session().site.isEmpty()){go(2);feedback->setText("暂无机构，请先导入包含医院的本地数据包");return;}
+        if(!create && patient.isEmpty())return;
+        auto id=editPatient(this,records,session().site,create?QString():patient);
+        if(!id.isEmpty()){patient=id;keyword->clear();showPatients();}
+    }
+    void createTask(){
+        if(patient.isEmpty()){QMessageBox::information(this,"选择患者","请先在患者档案选择一位患者");go(0);return;}
+        auto p=records.getPatient(patient);if(!p.ok())return;
+        QDialog d(this);d.setWindowTitle("创建评估任务");d.resize(590,650);
+        auto layout=new QVBoxLayout(&d);layout->setContentsMargins(24,20,24,20);layout->setSpacing(12);
+        layout->addWidget(label(p.data->name+"    "+p.data->localPatientNo+"   /   "+site->currentText(),"name"));
+        auto kind=new QComboBox;kind->addItems({"首次评估","定期随访","自定义评估"});
+        auto day=new QDateEdit(QDate::currentDate());day->setCalendarPopup(true);day->setMaximumDate(QDate::currentDate());
+        day->setDisplayFormat("yyyy-MM-dd");
+        auto form=new QFormLayout;form->addRow("评估类型",kind);form->addRow("访视日期",day);
+        auto preset=new QComboBox;preset->addItem("手动选择");
+        auto map=workflow().templates();preset->addItems(map.keys());
+        form->addRow("量表组合",preset);layout->addLayout(form);
+        auto title=label("选择量表    ·    组合仅用于录入，不代表诊疗方案","hint");layout->addWidget(title);
+        auto list=new QListWidget;list->setObjectName("scalePicker");layout->addWidget(list,1);
+        for(auto code:ScaleCatalog::codes()){
+            auto item=new QListWidgetItem(code+"     "+ScaleCatalog::resolve(code)["title"].toString(),list);
+            item->setData(Qt::UserRole,code);item->setCheckState(Qt::Unchecked);
+        }
+        connect(preset,&QComboBox::currentIndexChanged,&d,[&]{
+            for(int i=0;i<list->count();++i){
+                auto w=list->item(i);
+                w->setCheckState(map.value(preset->currentText()).contains(w->data(Qt::UserRole).toString())?Qt::Checked:Qt::Unchecked);
+            }
+        });
+        auto name=new QLineEdit;name->setPlaceholderText("可选 · 输入名称，另存为本院常用组合");layout->addWidget(name);
+        auto save=button("创建任务","primary");layout->addWidget(save);
+        connect(save,&QPushButton::clicked,&d,[&]{attempt([&]{
+            QStringList codes;
+            for(int i=0;i<list->count();++i)if(list->item(i)->checkState()==Qt::Checked)codes<<list->item(i)->data(Qt::UserRole).toString();
+            taskId=workflow().create(patient,kind->currentText(),day->date(),codes,name->text());
+            d.accept();
+        });});
+        if(d.exec()){QSignalBlocker guard(scope);scope->setCurrentIndex(0);go(1);}
+    }
+    void showTasks(){
+        QSignalBlocker guard(tasks);
+        tasks->setRowCount(0);rows.clear();int focus=0;
+        attempt([&]{
+            for(auto t:workflow().list(scope->currentIndex()==0?patient:QString())){
+                if(draft && (t.state!="open" || status(t)!="填写中"))continue;
+                if(taskId==t.id) focus=rows.size();
+                rows<<t;
+                row(tasks,{t.name+"  "+t.number,t.day.toString(Qt::ISODate),t.kind,
+                    QString("%1 / %2").arg(t.done()).arg(t.items.size()),status(t)},t.id);
+            }
+        });
+        if(!rows.isEmpty())tasks->selectRow(focus);
+        showParts();
+        feedback->setText(QString("共 %1 项任务     ·     待审核内容仅保存在本地，尚未发布到公共库").arg(rows.size()));
+    }
+    void showParts(){
+        parts->clear();open->setEnabled(false);send->setEnabled(false);person->setText("请选择任务");
+        int r=tasks->currentRow();if(r<0 || r>=rows.size())return;
+        const auto &t=rows.at(r);
+        patient=t.patient;taskId=t.id;
+        person->setWordWrap(true);
+        person->setText(t.name+"   ·   "+t.kind);
+        int next=-1;
+        for(auto &i:t.items){
+            if(!i.complete && next<0)next=parts->count();
+            auto code=i.input.scaleCode;
+            auto item=new QListWidgetItem(code+"     "+(i.complete?"已完成":i.rev?"填写中":"未开始")+"\n"+
+                ScaleCatalog::resolve(code)["title"].toString(),parts);
+            item->setData(Qt::UserRole,code);
+        }
+        parts->setCurrentRow(qMax(0,next));open->setEnabled(true);
+        open->setText(t.state=="pending"?"查看量表":"打开量表");
+        send->setEnabled(t.state=="open" && next<0);
+    }
+    void go(int index){
+        sites();feedback->clear();
+        if(nav->button(index))nav->button(index)->setChecked(true);
+        draft=index==3;
+        if(index==1 || draft){
+            if(patient.isEmpty()){QSignalBlocker guard(scope);scope->setCurrentIndex(1);}
+            pages->widget(1)->findChild<QLabel*>("heading")->setText(titles[index]);
+            showTasks();
+        }
+        if(index==0){
+            if(pages->currentIndex()==1){QSignalBlocker guard(keyword);keyword->clear();}
+            showPatients();
+        }
+        if(index==2 && pages->currentIndex()==2)search->refresh();
+        if(index==2)feedback->setText("查询范围包含各院历史记录，任务草稿与待审内容不参与交换");
+        pages->setCurrentIndex(draft?1:index==4?3:index);
+        if(index==2 && !demo)search->selectPatient(patient);
+    }
+public:
+    Desk(IRecordService &r,IReportService &reports,bool isDemo):records(r),demo(isDemo){
+        auto root=new QVBoxLayout(this);root->setContentsMargins(0,0,0,0);root->setSpacing(0);
+        auto top=new QFrame;top->setObjectName("topbar");auto bar=new QHBoxLayout(top);
+        bar->setContentsMargins(18,10,22,10);bar->setSpacing(18);
+        auto collapse=button("导航","menu");bar->addWidget(collapse);
+        bar->addWidget(label("AD   临床认知评估管理平台","brand"));bar->addStretch();
+        sites();site->setMinimumWidth(184);site->setObjectName("site");
+        bar->addWidget(site);bar->addWidget(label(demo?"只读演示":"本地评估员","user"));
+        root->addWidget(top);
+        auto middle=new QHBoxLayout;middle->setSpacing(0);root->addLayout(middle,1);
+        auto rail=new QFrame;rail->setFixedWidth(184);rail->setObjectName("rail");
+        auto links=new QVBoxLayout(rail);links->setContentsMargins(10,20,10,16);
+        links->setSpacing(5);
+        for(int i:{0,1,3,4,2}){
+            if(demo && i!=2)continue;
+            if(i==0 || i==3 || i==2)links->addWidget(label(i==0?"临床工作台":i==3?"量表评估中心":"数据中心","group"));
+            auto b=button(titles[i],"nav");b->setCheckable(true);links->addWidget(b);nav->addButton(b,i);
+        }
+        links->addStretch();links->addWidget(label("统一结果库   v1.0.0","hint"));
+        middle->addWidget(rail);middle->addWidget(pages,1);pages->setObjectName("workspacePages");
+        connect(collapse,&QPushButton::clicked,this,[=]{rail->setVisible(!rail->isVisible());});
+        connect(nav,&QButtonGroup::idClicked,this,[this](int i){go(i);});
+        auto addPage=[&](int index,QTableWidget *grid,QWidget *filter,QPushButton *action){
+            auto w=new QWidget;auto body=new QVBoxLayout(w);body->setContentsMargins(22,20,22,18);body->setSpacing(16);
+            auto controls=new QHBoxLayout;controls->setSpacing(12);
+            controls->addWidget(label(titles[index],"heading"));controls->addStretch();
+            if(filter)controls->addWidget(filter);
+            if(action)controls->addWidget(action);
+            body->addLayout(controls);
+            auto split=new QHBoxLayout;split->setSpacing(14);split->addWidget(grid,1);body->addLayout(split,1);
+            pages->addWidget(w);
+            auto panel=new QFrame;panel->setObjectName("panel");panel->setFixedWidth(276);
+            auto right=new QVBoxLayout(panel);right->setSpacing(12);right->setContentsMargins(15,18,15,15);
+            split->addWidget(panel);return right;
+        };
+        keyword->setPlaceholderText("按姓名或院内编号检索");keyword->setClearButtonEnabled(true);keyword->setFixedWidth(255);
+        auto create=button("＋  新建患者","primary");
+        auto right=addPage(0,patients,keyword,create);
+        patients->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft|Qt::AlignVCenter);
+        tasks->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft|Qt::AlignVCenter);
+        auto modify=button("编辑资料"), start=button("创建评估任务","primary");
+        patients->setObjectName("patientTable");
+        right->addWidget(label("患者详情","hint"));right->addWidget(detail);right->addWidget(info);
+        right->addWidget(modify);right->addWidget(start);right->addSpacing(12);
+        right->addWidget(label("评估时间轴","sub"));right->addWidget(timeline,1);
+        detail->setWordWrap(true);info->setWordWrap(true);
+        connect(keyword,&QLineEdit::textChanged,this,[this]{showPatients();});
+        connect(patients,&QTableWidget::itemSelectionChanged,this,[this]{showPerson();});
+        connect(patients,&QTableWidget::cellDoubleClicked,this,[this]{edit(false);});
+        connect(create,&QPushButton::clicked,this,[this]{edit(true);});
+        connect(modify,&QPushButton::clicked,this,[this]{edit(false);});
+        connect(start,&QPushButton::clicked,this,[this]{attempt([this]{createTask();});});
+        connect(timeline,&QListWidget::itemActivated,this,[this](QListWidgetItem *w){
+            auto ref=w->data(Qt::UserRole).toString();
+            if(ref.startsWith("t")){taskId=ref.mid(1);QSignalBlocker guard(scope);scope->setCurrentIndex(0);go(1);}
+            if(ref.startsWith("r")){
+                auto result=records.getAssessment(ref.mid(1));
+                if(result.ok()) viewRecord(this,records,*result.data);
+                showPerson();
+            }
+        });
+        scope->addItems({"当前患者","全院患者"});
+        auto all=button("返回患者档案");
+        auto sheet=addPage(1,tasks,scope,all);
+        tasks->horizontalHeader()->setSectionResizeMode(0,QHeaderView::Stretch);
+        sheet->addWidget(label("任务内量表","hint"));sheet->addWidget(person);sheet->addWidget(parts,1);
+        sheet->addWidget(open);sheet->addWidget(send);
+        connect(all,&QPushButton::clicked,this,[this]{QSignalBlocker guard(keyword);keyword->clear();go(0);});
+        connect(scope,&QComboBox::currentIndexChanged,this,[this]{showTasks();});
+        connect(tasks,&QTableWidget::itemSelectionChanged,this,[this]{showParts();});
+        connect(open,&QPushButton::clicked,this,[this]{
+            if(!parts->currentItem())return;
+            auto task=rows.at(tasks->currentRow());auto svc=workflow();
+            editTask(this,records,svc,task,parts->currentItem()->data(Qt::UserRole).toString());
+            showTasks();
+        });
+        connect(parts,&QListWidget::itemActivated,open,&QPushButton::click);
+        connect(tasks,&QTableWidget::cellDoubleClicked,open,&QPushButton::click);
+        connect(send,&QPushButton::clicked,this,[this]{
+            if(QMessageBox::question(this,"整组送审","送审后本阶段只能查看，确认提交全部量表？")!=QMessageBox::Yes)return;
+            attempt([this]{workflow().submit(rows.at(tasks->currentRow()));});showTasks();
+        });
+        search=new SearchPage(pages,&records,&reports,demo);pages->addWidget(search);
+
+        auto scales=table({"量表编码","名称","版本","基础字段","含补录字段"});
+        auto note=addPage(4,scales,nullptr,nullptr);
+        note->addWidget(label("量表定义","name"));
+        auto source=label({},"hint");source->setWordWrap(true);note->addWidget(source);note->addStretch();
+        scales->horizontalHeader()->setSectionResizeMode(1,QHeaderView::Stretch);
+        for(int i:{0,2,3,4})scales->horizontalHeader()->setSectionResizeMode(i,QHeaderView::ResizeToContents);
+        for(auto code:ScaleCatalog::codes()){
+            auto d=ScaleCatalog::resolve(code);auto fields=d["fields"].toArray();
+            row(scales,{code,d["title"].toString(),d["scaleVersion"].toString(),QString::number(fields.size()),
+                QString::number(entryFields(code,fields).size())},code);
+        }
+        connect(scales,&QTableWidget::itemSelectionChanged,this,[=]{
+            auto d=ScaleCatalog::resolve(selected(scales));
+            source->setText(d["title"].toString()+"\n\n"+d["source"].toString()+"\n\n按纸表录入。可选补录项按授权共享，未采集项不替代为零。");
+        });
+        scales->selectRow(0);
+        root->addWidget(feedback);
+        connect(site,&QComboBox::currentIndexChanged,this,[this]{patient.clear();taskId.clear();keyword->clear();go(demo?2:0);});
+        connect(pages,&QStackedWidget::currentChanged,this,[this](int i){if(i==2)search->refresh();});
+        go(demo?2:0);
+    }
+};
+}
+MainWindow::MainWindow(QWidget *parent,IRecordService *records,bool demo):QMainWindow(parent){
+    setWindowTitle("AD 临床认知评估管理平台");
+    resize(QSize(1390,850).boundedTo(screen()->availableGeometry().size()-QSize(20,60)));
+    if(!records)return;
+    reports_.emplace(*records);
+    setStyleSheet(workstationTheme());
+    setCentralWidget(new Desk(*records,*reports_,demo));
 }

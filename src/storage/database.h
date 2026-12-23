@@ -1,4 +1,5 @@
 #pragma once
 
-bool initializeDatabase();
+#include <QString>
+bool initializeDatabase(QString dataDir={});
 bool seedDemoHospitals();

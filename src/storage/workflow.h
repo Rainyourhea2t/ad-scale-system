@@ -1,0 +1,162 @@
+#pragma once
+#include "assessmentvalidation.h"
+#include <QtSql>
+#include <QDir>
+#include <QJsonDocument>
+#include <QFile>
+#include <QUuid>
+
+namespace AdScale {
+struct ScaleCatalog {
+    static QJsonObject resolve(QString code,QString version="1.0") {
+        QFile f(":/storage/scales/"+code.toLower()+"-"+version+".json");
+        if(!f.open(QIODevice::ReadOnly)) return {};
+        auto d=QJsonDocument::fromJson(f.readAll()).object();
+        if(d["scaleCode"]!=code || d["scaleVersion"]!=version) return {};
+        return d;
+    }
+    static QStringList codes() {
+        QStringList out;
+        for(auto file:QDir(":/storage/scales").entryList({"*-1.0.json"},QDir::Files)){
+            auto code=file.section('-',0,0).toUpper();
+            if(!resolve(code).isEmpty()) out<<code;
+        }
+        return out;
+    }
+};
+// Source: https://epworthsleepinessscale.com/about-the-ess/
+// Auxiliary only. Never substitute the computed value for the paper score.
+struct ScoreEngine {
+    static std::optional<int> evaluate(QString code,QString version,const QJsonObject &answers){
+        if(code!="ESS" || version!="1.0")return {};
+        int total=0;
+        for(int i=1;i<=8;++i){
+            auto value=answers.value(QString::number(i));
+            if(!value.isDouble() || value.toInt(-1)<0 || value.toInt()>3)return {};
+            total+=value.toInt();
+        }
+        return total;
+    }
+};
+struct TaskItem {
+    AssessmentInput input;
+    int rev=0, scroll=0;
+    bool complete=false;
+};
+struct Task {
+    QString id,patient,site,kind,state,name,number;
+    QDate day;
+    QList<TaskItem> items;
+    int done() const {int n=0; for(auto &i:items) n+=i.complete; return n;}
+};
+struct Session { QString actor,site; bool writable=false; };
+class Workflow {
+    Session session;
+    QSqlDatabase db=QSqlDatabase::database("adscale",false);
+    QSqlQuery sql(QString statement,QVariantList args={}) const {
+        QSqlQuery q(db);
+        if(!q.prepare(statement)) throw q.lastError().text();
+        for(auto &a:args) q.addBindValue(a);
+        if(!q.exec()) throw q.lastError().text();
+        return q;
+    }
+    void change(const std::function<void()> &body){
+        if(!session.writable || session.actor.isEmpty() || session.site.isEmpty()) throw QString("当前会话没有写入权限");
+        if(!db.transaction()) throw db.lastError().text();
+        try {body(); if(!db.commit()) throw db.lastError().text();}
+        catch(...){db.rollback(); throw;}
+    }
+    void audit(QString id,QString action,QString before={},QString after={}){
+        sql("INSERT INTO audit_events(actor,at,target,action,beforeValue,afterValue) VALUES(?,?,?,?,?,?)",
+            {session.actor,QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs),id,action,before,after});
+    }
+public:
+    explicit Workflow(Session s):session(s){}
+    QMap<QString,QStringList> templates() const {
+        QMap<QString,QStringList> out;
+        auto q=sql("SELECT name,codes FROM task_templates WHERE site=?",{session.site});
+        while(q.next()) out[q.value(0).toString()]=q.value(1).toString().split(',');
+        return out;
+    }
+    QString create(QString patient,QString kind,QDate day,QStringList codes,QString saveAs={}){
+        QString id=QUuid::createUuid().toString(QUuid::WithoutBraces);
+        change([&]{
+            if(codes.isEmpty() || codes.removeDuplicates() || !day.isValid() || day>QDate::currentDate()
+                || !QStringList{"首次评估","定期随访","自定义评估"}.contains(kind)) throw QString("请检查评估类型、日期与量表组合");
+            if(!sql("SELECT 1 FROM patients WHERE patientId=? AND hospitalId=?",{patient,session.site}).next())
+                throw QString("患者不在当前机构范围内");
+            sql("INSERT INTO visits VALUES(?,?,?,?)",{id,patient,session.site,day.toString(Qt::ISODate)});
+            sql("INSERT INTO tasks VALUES(?,?,?,'open',?)",{id,id,kind,QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)});
+            int pos=0;
+            for(auto code:codes){
+                if(ScaleCatalog::resolve(code).isEmpty()) throw QString("缺少量表定义 ")+code;
+                sql("INSERT INTO task_items(task,scale,version,position,day) VALUES(?,?,'1.0',?,?)",{id,code,pos++,day.toString(Qt::ISODate)});
+            }
+            if(!saveAs.trimmed().isEmpty())
+                sql("INSERT INTO task_templates VALUES(?,?,?)",{session.site,saveAs.trimmed(),codes.join(',')});
+            audit(id,"create_task",{},codes.join(','));
+        });
+        return id;
+    }
+    QList<Task> list(QString patient={},QString id={}) const {
+        if(session.actor.isEmpty()) throw QString("未登录");
+        QString query="SELECT t.id,v.patient,t.kind,t.state,v.day,p.name,p.localPatientNo,i.scale,i.version,i.answers,i.day,i.rev,i.complete,i.scroll "
+            "FROM tasks t JOIN visits v ON t.visit=v.id JOIN patients p ON v.patient=p.patientId JOIN task_items i ON t.id=i.task "
+            "WHERE v.site=? AND t.state!='legacy'";
+        QVariantList args{session.site};
+        if(!patient.isEmpty()){query+=" AND v.patient=?";args<<patient;}
+        if(!id.isEmpty()){query+=" AND t.id=?";args<<id;}
+        auto q=sql(query+" ORDER BY t.created DESC,t.id,i.position",args);
+        QList<Task> out;
+        while(q.next()){
+            auto str=[&](int i){return q.value(i).toString();};
+            if(out.isEmpty() || out.last().id!=str(0))
+                out.append(Task{str(0),str(1),session.site,str(2),str(3),str(5),str(6),QDate::fromString(str(4),Qt::ISODate),{}});
+            TaskItem item;
+            item.input={QString(),str(1),session.site,str(7),str(8),QDate::fromString(str(10),Qt::ISODate),QJsonDocument::fromJson(q.value(9).toByteArray()).object()};
+            item.rev=q.value(11).toInt(); item.complete=q.value(12).toBool(); item.scroll=q.value(13).toInt();
+            out.last().items<<item;
+        }
+        return out;
+    }
+    void save(QString id,TaskItem &item,bool finish){
+        auto &in=item.input;
+        change([&]{
+            auto rows=list({},id);
+            if(rows.isEmpty() || rows.first().state!="open" || rows.first().patient!=in.patientId || in.hospitalId!=session.site)
+                throw QString("任务已锁定或无权修改");
+            if(!in.assessmentDate.isValid() || in.assessmentDate>QDate::currentDate()) throw QString("评估日期无效");
+            if(finish){
+                auto checked=validateAssessmentAnswers(in.scaleCode,in.scaleVersion,in.answers,SaveMode::Submit);
+                if(!checked.ok()) throw checked.fieldErrors.isEmpty()?checked.message:checked.fieldErrors.first().message;
+                in.answers=*checked.data;
+            }
+            QString json=QString::fromUtf8(QJsonDocument(in.answers).toJson(QJsonDocument::Compact));
+            auto old=sql("SELECT answers FROM task_items WHERE task=? AND scale=?",{id,in.scaleCode});
+            if(!old.next()) throw QString("任务中没有这份量表");
+            QString before=old.value(0).toString();old.finish();
+            auto q=sql("UPDATE task_items SET answers=?,day=?,rev=rev+1,complete=?,scroll=? WHERE task=? AND scale=? AND version=? AND rev=?",
+                {json,in.assessmentDate.toString(Qt::ISODate),int(finish),item.scroll,id,in.scaleCode,in.scaleVersion,item.rev});
+            if(q.numRowsAffected()!=1) throw QString("已有更新，请重新打开任务，当前输入尚未保存");
+            audit(id+"/"+in.scaleCode,finish?"complete":"draft",before,json);
+        });
+        ++item.rev;item.complete=finish;
+    }
+    void submit(const Task &snapshot){
+        change([&]{
+            auto rows=list({},snapshot.id);
+            if(rows.isEmpty() || rows.first().state!="open" || rows.first().items.size()!=snapshot.items.size()) throw QString("任务不存在或已送审");
+            int n=0;
+            for(auto &item:rows.first().items){
+                auto &in=item.input;
+                if(!item.complete || item.rev!=snapshot.items.at(n++).rev ||
+                    !validateAssessmentAnswers(in.scaleCode,in.scaleVersion,in.answers,SaveMode::Submit).ok())
+                    throw QString("请检查未完成或已变更的量表 ")+in.scaleCode;
+            }
+            if(sql("UPDATE tasks SET state='pending' WHERE id=? AND state='open'",{snapshot.id}).numRowsAffected()!=1)
+                throw QString("提交冲突");
+            audit(snapshot.id,"submit","open","pending");
+        });
+    }
+};
+}

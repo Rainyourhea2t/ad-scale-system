@@ -24,7 +24,9 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QSqlDatabase>
-#include <QTabWidget>
+#include <QStackedWidget>
+#include "storage/workflow.h"
+QWidget *createEntry(QWidget *,AdScale::IRecordService &);
 #include <QTableWidget>
 #include <QTemporaryDir>
 #include <QTextEdit>
@@ -138,8 +140,8 @@ void verifyIntegration(RecordService& records, const QString& patientId,
         "Excel lost distinction between zero and unanswered total");
 
     MainWindow window(nullptr, &records, false);
-    auto* tabs = window.findChild<QTabWidget*>(QStringLiteral("mainTabs"));
-    expect(tabs && tabs->count() == 3, "main window pages missing");
+    auto* tabs = window.findChild<QStackedWidget*>(QStringLiteral("workspacePages"));
+    expect(tabs && tabs->count() >= 3, "main window pages missing");
     auto* search = dynamic_cast<SearchPage*>(tabs->widget(2));
     expect(search, "query page missing");
     tabs->setCurrentIndex(2); // Exercises the real MainWindow refresh connection.
@@ -199,15 +201,17 @@ void testEntry(RecordService &records)
 {
     MainWindow window(nullptr,&records,false);
     window.show();
-    auto tabs=window.findChild<QTabWidget*>("mainTabs");
-    auto patients=tabs->widget(0);
-    patients->findChildren<QLineEdit*>().first()->setText("测试患者");
-    patients->findChild<QRadioButton*>()->setChecked(true);
-    patients->findChild<QComboBox*>()->setCurrentIndex(1);
-    button(*patients,"保存患者")->click();
+    auto tabs=window.findChild<QStackedWidget*>("workspacePages");
+    QTimer::singleShot(0,[]{
+        auto d=QApplication::activeModalWidget();
+        d->findChild<QLineEdit*>("patientName")->setText("测试患者");
+        button(*d,"保存患者")->click();
+    });
+    button(window,"＋  新建患者")->click();
     expect(require(records.findPatients({})).size()==1,"patient UI");
-    tabs->setCurrentIndex(1);
-    auto page=tabs->widget(1);
+    auto page=createEntry(tabs,records);
+    tabs->addWidget(page);
+    tabs->setCurrentWidget(page);
     auto scale=page->findChild<QComboBox*>("entryScale");
     expect(scale && scale->count()==21,"missing scales");
     for (int index=0;index<scale->count();++index) {
@@ -296,7 +300,118 @@ void testEntry(RecordService &records)
     tabs->setCurrentIndex(2);
     QSqlQuery query(QSqlDatabase::database("adscale"));
     expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()==24,"missing public records");
-    expect(require(records.findAssessments({})).size()==21,"duplicate assessments");
+    auto saved=require(records.findAssessments({}));
+    expect(saved.size()==21,"duplicate assessments");
+    Workflow flow({"local",saved.first().hospitalId,true});
+    auto id=flow.create(saved.first().patientId,"自定义评估",QDate::currentDate(),ScaleCatalog::codes());
+    auto task=flow.list({},id).first();
+    for(auto &part:task.items){
+        for(auto &r:saved)if(r.scaleCode==part.input.scaleCode)part.input.answers=r.answers;
+        flow.save(id,part,false);
+        flow.save(id,part,true);
+    }
+    flow.submit(task);
+    expect(flow.list().first().done()==21,"21 scale task");
+    expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()==24,"task leaked into public");
+
+}
+
+void workflowTest(RecordService &records){
+    auto id=require(records.savePatient({{},"DEMO-H001","A1001","虚构患者甲",Sex::Unknown,{}})).patientId;
+    auto reject=[](auto func){try{func();}catch(const QString&){return;}throw std::runtime_error("expected rejection");};
+    Workflow flow({"local","DEMO-H001",true});
+    Workflow other({"local","DEMO-H002",true});
+    Workflow locked({"viewer","DEMO-H001",false});
+    auto create=[&](Workflow &svc){return svc.create(id,"首次评估",QDate::currentDate(),{"MOCAB","ESS"},"组合");};
+    reject([&]{create(other);});reject([&]{create(locked);});
+    auto key=create(flow);
+    reject([&]{create(flow);});
+    expect(flow.list().size()==1 && other.list().isEmpty() && flow.templates()["组合"].size()==2,"scope or rollback");
+    auto t=flow.list().first();
+    reject([&]{flow.submit(t);});
+    auto stale=t.items[0];
+    auto &first=t.items[0];
+    first.input.answers={{"1",0}};
+    flow.save(key,first,false);
+    reject([&]{flow.save(key,stale,false);});
+    reject([&]{other.save(key,first,false);});
+    reject([&]{flow.save(key,first,true);});
+    QSqlQuery q(QSqlDatabase::database("adscale"));
+    expect(q.exec("CREATE TEMP TRIGGER stop_audit BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'full'); END"),"inject write fault");
+    reject([&]{flow.save(key,first,false);});
+    expect(flow.list().first().items.first().rev==1,"failed audit left draft");
+    q.exec("DROP TRIGGER stop_audit");
+    auto &ess=t.items[1];
+    expect(!ScoreEngine::evaluate("ESS","1.0",{}),"missing score");
+    for(int i=1;i<=8;++i)ess.input.answers[QString::number(i)]=3;
+    expect(ScoreEngine::evaluate("ESS","1.0",ess.input.answers)==24,"max");
+    ess.input.answers["1"]=4;
+    expect(!ScoreEngine::evaluate("ESS","1.0",ess.input.answers),"range");
+    for(int i=1;i<=8;++i)ess.input.answers[QString::number(i)]=0;
+    expect(ScoreEngine::evaluate("ESS","1.0",ess.input.answers)==0,"zero");
+    flow.save(key,ess,true);
+    QSqlDatabase::database("adscale").close();expect(initializeDatabase(),"reopen");
+    expect(flow.list().first().items.first().input.answers["1"]==0,"lost zero");
+    MainWindow w(nullptr,&records,false);w.resize(1320,800);w.show();
+    auto grab=[](QWidget *widget,QString file){
+        QApplication::processEvents();
+        if(qEnvironmentVariableIsSet("AD_CAPTURE"))
+            expect(widget->grab().save(qEnvironmentVariable("AD_CAPTURE")+file+".png"),"capture");
+    };
+    grab(&w,"patients");
+    QTimer::singleShot(0,[&]{
+        auto d=QApplication::activeModalWidget();
+        auto l=d->findChild<QListWidget*>("scalePicker");
+        for(int i=0;i<l->count();++i)if(i==0 || i==3)l->item(i)->setCheckState(Qt::Checked);
+        grab(d,"create");button(*d,"创建任务")->click();
+    });
+    button(w,"创建评估任务")->click();
+    expect(flow.list().size()==2,"create UI");
+    button(w,"草稿管理")->click();grab(&w,"drafts");
+    bool autosaved=false;
+    QTimer::singleShot(100,[&]{
+        auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        d->resize(1320,820);
+        for(auto b:d->findChildren<QPushButton*>())if(b->text()=="展开摘要")b->click();
+        auto field=d->findChild<QLineEdit*>("3-2");
+        field->setText("2");
+        QTimer::singleShot(2400,d,[&,d]{
+            auto draft=flow.list({},key).first().items.first();
+            autosaved=draft.input.answers["3-2"]==2;
+            grab(d,"editor");
+            d->reject();
+        });
+    });
+    button(w,"打开量表")->click();expect(autosaved,"autosave failed");
+    bool switched=false;
+    QTimer::singleShot(80,[&]{
+        auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        auto field=d->findChild<QLineEdit*>("3-2");
+        if(!field || field->text()!="2"){d->reject();return;}
+        field->setText("1");
+        auto nav=d->findChild<QListWidget*>();
+        for(int n=0;n<nav->count();++n)if(nav->item(n)->data(Qt::UserRole)=="ESS"){
+            QTimer::singleShot(80,[&]{
+                auto next=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                switched=next && next->findChild<QLineEdit*>("8") && flow.list({},key).first().items.first().input.answers["3-2"]==1;
+                if(next)next->reject();
+            });
+            nav->itemActivated(nav->item(n));return;
+        }
+        d->reject();
+    });
+    button(w,"打开量表")->click();expect(switched,"switch failed");
+    t=flow.list({},key).first();
+    t.items[0].input.answers=completeAnswers();
+    flow.save(key,t.items[0],true);
+    flow.submit(t);
+    reject([&]{flow.submit(t);});reject([&]{flow.save(key,t.items[0],false);});
+    QSqlQuery check(QSqlDatabase::database("adscale"));
+    expect(check.exec("SELECT count(*) FROM scale_response") && check.next() && !check.value(0).toInt(),"early publication");
+    expect(!check.exec("DELETE FROM audit_events"),"audit delete");
+    button(w,"评估任务")->click();grab(&w,"tasks");
+    button(w,"量表目录")->click();grab(&w,"catalog");
+    button(w,"查询与统计")->click();grab(&w,"search");
 }
 
 int main(int argc, char* argv[])
@@ -309,6 +424,36 @@ int main(int argc, char* argv[])
         QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyhbd.ttc");
     }
     try {
+        if(app.arguments().contains("--migration")){
+            QTemporaryDir dir;
+            expect(dir.isValid(),"temp");
+            auto path=dir.filePath("ad-scale.db");
+            expect(initializeDatabase(dir.path()),"init");
+            RecordService records;
+            expect(seedDemoHospitals(),"seed");
+            auto patient=require(records.savePatient({{},"DEMO-H001","OLD","旧库演示",Sex::Unknown,{}}));
+            auto a=require(records.saveAssessment({{},patient.patientId,patient.hospitalId,"MOCAB","1.0",QDate::currentDate(),completeAnswers()},SaveMode::Submit));
+            auto db=QSqlDatabase::database("adscale");
+            QSqlQuery q(db);
+            for(auto table:{"workflow_version","task_items","tasks","visits","task_templates"})
+                expect(q.exec("DROP TABLE "+QString(table)),"prepare legacy");
+            db.close();
+            expect(initializeDatabase(dir.path()) && initializeDatabase(dir.path()),"migration");
+            expect(require(records.getAssessment(a.assessmentId)).answers==a.answers,"lost data");
+            QSqlQuery fresh(db);
+            expect(fresh.exec("SELECT count(*) FROM task_items WHERE assessment IS NOT NULL") && fresh.next() && fresh.value(0)==1,"duplicate migration");
+            fresh.finish();
+            expect(fresh.exec("SELECT count(*) FROM scale_response") && fresh.next() && fresh.value(0)==1,"lost public");
+            fresh.finish();
+            auto backups=QDir(dir.path()).entryList({"*.bak"});
+            expect(backups.size()==1,"backup");
+            db.close();
+            QTemporaryDir restore;
+            expect(QFile::copy(dir.filePath(backups.first()),restore.filePath("ad-scale.db")),"restore");
+            expect(initializeDatabase(restore.path()) && require(records.getAssessment(a.assessmentId)).answers==a.answers,"restore read");
+            db.close();
+            return 0;
+        }
         if (app.arguments().size() == 5 && app.arguments().at(1) == "--verify-restart") {
             expect(initializeDatabase(), "restart database initialization failed");
             RecordService records;
@@ -321,6 +466,7 @@ int main(int argc, char* argv[])
         qputenv("AD_SCALE_DATA_DIR", QDir::current().relativeFilePath(database.path()).toUtf8());
         expect(initializeDatabase() && seedDemoHospitals(), "database/fixture initialization failed");
         RecordService records;
+        if(app.arguments().contains("--workflow")){workflowTest(records);return 0;}
         if (app.arguments().contains("--entry")) {
             testEntry(records);
             QSqlDatabase::database("adscale",false).close();
@@ -372,7 +518,8 @@ int main(int argc, char* argv[])
             "restart integration verification failed");
         qInfo() << "PASS: SQLite -> query page -> statistics -> JSON/Excel, including process restart";
         return 0;
-    } catch (const std::exception& error) {
+    } catch(const QString &error){qCritical()<<error;return 1;}
+    catch (const std::exception& error) {
         qCritical() << "FAIL:" << error.what();
         return 1;
     }

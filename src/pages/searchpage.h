@@ -16,6 +16,7 @@ public:
         AdScale::IReportService* reports = nullptr, bool demo = false);
 
     bool refresh();
+    void selectPatient(const QString &id);
 
 private:
     enum class ExportFormat { Json, Excel };

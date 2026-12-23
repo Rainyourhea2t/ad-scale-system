@@ -44,3 +44,22 @@ CREATE TABLE IF NOT EXISTS assessments (
 -- 方便按患者查询其历次量表记录。
 CREATE INDEX IF NOT EXISTS idx_assessments_patient
 ON assessments(patientId);
+-- Local workflow only. Candidate answers never enter scale_response before archival.
+CREATE TABLE IF NOT EXISTS visits(
+ id TEXT PRIMARY KEY, patient TEXT NOT NULL REFERENCES patients(patientId),
+ site TEXT NOT NULL REFERENCES hospitals(hospitalId), day TEXT);
+CREATE TABLE IF NOT EXISTS tasks(
+ id TEXT PRIMARY KEY, visit TEXT NOT NULL REFERENCES visits(id), kind TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('open','pending','legacy')), created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS task_items(
+ task TEXT NOT NULL REFERENCES tasks(id), scale TEXT NOT NULL, version TEXT NOT NULL,
+ position INTEGER NOT NULL, assessment TEXT UNIQUE REFERENCES assessments(assessmentId),
+ answers TEXT NOT NULL DEFAULT '{}', day TEXT, rev INTEGER NOT NULL DEFAULT 0,
+ complete INTEGER NOT NULL DEFAULT 0, scroll INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY(task,scale), UNIQUE(task,position));
+CREATE TABLE IF NOT EXISTS task_templates(
+ site TEXT REFERENCES hospitals(hospitalId), name TEXT NOT NULL, codes TEXT NOT NULL, PRIMARY KEY(site,name));
+CREATE TABLE IF NOT EXISTS audit_events(
+ id INTEGER PRIMARY KEY, actor TEXT NOT NULL, at TEXT NOT NULL, target TEXT NOT NULL,
+ action TEXT NOT NULL, beforeValue TEXT, afterValue TEXT, reason TEXT);
+CREATE TABLE IF NOT EXISTS workflow_version(v INTEGER PRIMARY KEY);
