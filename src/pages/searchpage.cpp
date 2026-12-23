@@ -1,3 +1,4 @@
+#include "storage/access.h"
 #include "searchpage.h"
 #include <QCheckBox>
 #include <QComboBox>
@@ -132,6 +133,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
             auto path=QFileDialog::getSaveFileName(this,"导出公共结果","public-v1.0.0",
                 "统一结果库 v1.0.0 (*.sqlite);;JSON (*.json)",&selected);
             if (path.isEmpty()) return;
+            if(!Access::admin() || !Access::logFile(path,"申请公共库导出")){showMessage("需要管理员权限");return;}
             if (selected.contains("*.sqlite")) {
                 if (!path.endsWith(".sqlite",Qt::CaseInsensitive)) path+=".sqlite";
                 QStringList ids;
@@ -147,6 +149,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
                 int skipped=0;
                 for (const auto &id:ids) if (!covered.contains(id)) ++skipped;
                 auto error=Unified::exportDatabase(QSqlDatabase::database("adscale",false),ids,path);
+                if(error.isEmpty() && !Access::logFile(path,"完成公共库导出"))error="文件已写入，审计记录失败";
                 showMessage(error.isEmpty()?QString("已导出统一结果库 v1.0.0，%1 次评估有公共结果，%2 次无有效公共答卷。")
                     .arg(ids.size()-skipped).arg(skipped):error);
                 return;

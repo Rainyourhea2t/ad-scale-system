@@ -77,3 +77,12 @@ CREATE TABLE IF NOT EXISTS followups(
  id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES tasks(id), due TEXT NOT NULL,
  owner TEXT NOT NULL, note TEXT, outcome TEXT, visit TEXT UNIQUE REFERENCES visits(id));
 CREATE UNIQUE INDEX IF NOT EXISTS followup_once ON followups(source,due) WHERE outcome IS NULL;
+
+CREATE TABLE IF NOT EXISTS departments(id TEXT PRIMARY KEY,site TEXT NOT NULL REFERENCES hospitals(hospitalId),name TEXT NOT NULL, UNIQUE(site,name));
+CREATE TABLE IF NOT EXISTS accounts(login TEXT PRIMARY KEY,display TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('管理员','评估员','审核医生','科研员')),site TEXT NOT NULL REFERENCES hospitals(hospitalId),department TEXT REFERENCES departments(id),salt BLOB NOT NULL,verifier BLOB NOT NULL,enabled INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS site_grants(login TEXT REFERENCES accounts(login),site TEXT REFERENCES hospitals(hospitalId),untilDay TEXT NOT NULL,PRIMARY KEY(login,site));
+CREATE TABLE IF NOT EXISTS catalog_versions(code TEXT,version TEXT,digest TEXT NOT NULL,enabled INTEGER DEFAULT 1,PRIMARY KEY(code,version));
+CREATE TABLE IF NOT EXISTS study_keys(patient TEXT PRIMARY KEY REFERENCES patients(patientId),token TEXT UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS qc_notes(issue TEXT PRIMARY KEY,actor TEXT,stamp TEXT,note TEXT);
+CREATE INDEX IF NOT EXISTS visit_site ON visits(site,patient);
+CREATE INDEX IF NOT EXISTS archive_id ON archived_forms(assessment,edition);

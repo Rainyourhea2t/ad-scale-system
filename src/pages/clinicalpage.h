@@ -188,6 +188,10 @@ class ClinicalPage final : public QWidget {
         auto filter=new QComboBox;filter->addItems({"全部审核","待审核 / 待归档","已归档","退回 / 更正"});
         head->addWidget(filter);
         auto role=new QComboBox;role->addItems({"评估员 · 只读","审核医生 · 本地演示"});head->addWidget(role);
+        if(Access::enforced){
+            role->clear();role->addItem(Access::role());
+            role->setEnabled(false);
+        }
         auto layout=new QHBoxLayout;body->addLayout(layout,1);
         auto g=grid({"患者","评估日期","类型","状态"});layout->addWidget(g,1);
         auto right=panel(layout,350);
@@ -208,15 +212,19 @@ class ClinicalPage final : public QWidget {
         auto decide=[=](QString event){
             if(g->currentRow()<0)return;
             auto t=list.at(g->currentRow());
-            if(role->currentIndex()!=1)throw QString("请先选择本地审核医生身份");
+            if(Access::enforced?Access::role()!="审核医生":role->currentIndex()!=1)throw QString("请先选择本地审核医生身份");
             if(event=="archived" && QMessageBox::question(this,"确认归档",t.name+" 的整组结果将正式生效。继续？")!=QMessageBox::Yes)return;
-            Flow doctor({"reviewer",session.site,true,true});
+            Flow doctor({Access::enforced?Access::login:"reviewer",session.site,true,true});
             doctor.decide(t,event,note->toPlainText(),items->currentData().toString());route(7);
         };
         auto pass=action(actions,"审核通过",[=]{decide("approved");},"primary");
         auto back=action(actions,"退回所选表",[=]{decide("returned");});
         auto archive=action(actions,"正式归档",[=]{decide("archived");},"primary");
         auto fix=action(actions,"授权更正所选表",[=]{decide("correction");});
+        if(Access::enforced && Access::role()!="审核医生"){
+            for(auto b:{pass,back,archive,fix})b->setDisabled(true);
+            note->setReadOnly(true);note->setPlaceholderText("审核归档需使用审核医生账号登录");
+        }
         auto modify=action(actions,"返回任务修改",[this]{route(1);});
         auto report=action(right,"查看归档报告",[this]{route(10);});
         auto refresh=[=]{

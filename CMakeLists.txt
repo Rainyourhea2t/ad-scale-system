@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Sql PrintSupport)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Sql PrintSupport Network)
 
 include(FetchContent)
 if(POLICY CMP0135)
@@ -25,7 +25,7 @@ add_library(ad-scale-reports STATIC
     src/reports/excelreport.h
 )
 target_include_directories(ad-scale-reports PUBLIC src)
-target_link_libraries(ad-scale-reports PUBLIC Qt6::Core PRIVATE QXlsx::QXlsx)
+target_link_libraries(ad-scale-reports PUBLIC Qt6::Core Qt6::Sql PRIVATE QXlsx::QXlsx)
 
 set(AD_SCALE_RULES
     src/storage/scales/mocab-1.0.json
@@ -54,6 +54,7 @@ set(AD_SCALE_RULES
 add_executable(ad-scale-system WIN32
     src/main.cpp
     src/mainwindow.cpp
+    src/pages/research.cpp
     src/storage/clinical.cpp
     src/reports/clinicalreport.cpp
     src/pages/entry.cpp
@@ -78,13 +79,13 @@ qt_add_resources(ad-scale-system "clinic_fixture" PREFIX "/fixtures"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/sample-data/mocab-v1"
     FILES sample-data/mocab-v1/mocab-demo-v1.json)
 target_include_directories(ad-scale-system PRIVATE src)
-target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::PrintSupport Qt6::Sql ad-scale-reports)
+target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Network Qt6::PrintSupport Qt6::Sql ad-scale-reports)
 
 #将建表语句编入程序，运行时无需依赖工作目录。
 qt_add_resources(ad-scale-system "storage_schema"
     PREFIX "/storage"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-    FILES src/storage/unified/spec/sqlite.sql src/storage/unified/rules.json src/storage/schema.sql ${AD_SCALE_RULES}
+    FILES src/storage/unified/spec/verify-sqlite.sql src/storage/unified/spec/sqlite.sql src/storage/unified/rules.json src/storage/schema.sql ${AD_SCALE_RULES}
 )
 
 foreach(target IN ITEMS ad-scale-system ad-scale-reports)
@@ -116,7 +117,7 @@ if(AD_SCALE_BUILD_TESTS)
         qt_add_resources(${test_target} "${resource_name}"
             PREFIX "/storage"
             BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/storage"
-            FILES src/storage/unified/spec/sqlite.sql src/storage/unified/rules.json src/storage/schema.sql ${AD_SCALE_RULES}
+            FILES src/storage/unified/spec/verify-sqlite.sql src/storage/unified/spec/sqlite.sql src/storage/unified/rules.json src/storage/schema.sql ${AD_SCALE_RULES}
         )
         if(MSVC)
             target_compile_options(${test_target} PRIVATE /utf-8 /W4)
@@ -138,6 +139,7 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
     target_sources(record-report-integration-test PRIVATE
         src/mainwindow.cpp
+    src/pages/research.cpp
     src/storage/clinical.cpp
     src/reports/clinicalreport.cpp
     src/pages/entry.cpp
@@ -145,7 +147,10 @@ if(AD_SCALE_BUILD_TESTS)
         src/pages/searchpage.cpp
     )
     target_link_libraries(record-report-integration-test PRIVATE
-        Qt6::Widgets Qt6::PrintSupport ad-scale-reports QXlsx::QXlsx)
+        Qt6::Widgets Qt6::Network Qt6::PrintSupport ad-scale-reports QXlsx::QXlsx)
+    target_compile_definitions(record-report-integration-test PRIVATE AD_ACCESS_TEST)
+    add_test(NAME access COMMAND record-report-integration-test --access)
+    set_tests_properties(access PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 240)
     add_test(NAME clinical-cycle COMMAND record-report-integration-test --clinical)
     set_tests_properties(clinical-cycle PROPERTIES TIMEOUT 90 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME migration COMMAND record-report-integration-test --migration)

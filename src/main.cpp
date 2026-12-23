@@ -69,9 +69,14 @@ int main(int argc, char* argv[])
         return 1;
     }
     if (seedDemo) {
+        try{if(Access::run("SELECT 1 FROM accounts").next())return 2;}catch(...){return 2;}
         return seedDemoHospitals() ? 0 : 1;
     }
 
+    if(!demo){
+        try{if(!Research::authenticate(clinic))return 0;}
+        catch(const QString &e){QMessageBox::critical(nullptr,"登录失败",e);return 3;}
+    }
     std::unique_ptr<AdScale::IRecordService> records;
     if (demo) {
         records = std::make_unique<AdScale::DemoRecordService>();
@@ -83,11 +88,11 @@ int main(int argc, char* argv[])
     window.show();
 #ifdef AD_WORKSTATION_TESTS
     if(clinic && qEnvironmentVariableIsSet("AD_DEMO_SMOKE")){
-        window.resize(1320,800);
+        window.resize(qEnvironmentVariable("AD_WIDTH","1320").toInt(),800);
         QTimer::singleShot(400,&window,[&]{
             auto prefix=qEnvironmentVariable("AD_DEMO_SMOKE");
             bool ok=window.grab().save(prefix);
-            for(auto b:window.findChildren<QPushButton*>()){
+            for(auto b:window.findChildren<QPushButton*>("nav")){
                 if(b->objectName()!="nav" || b->text()=="医生工作台")continue;
                 b->click();
                 QApplication::processEvents();

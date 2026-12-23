@@ -85,6 +85,7 @@ static void printText(const QString &html,QPrinter &p){
     doc.print(&p);
 }
 bool pdfFile(QString html,QString path){
+    if(!Access::clinical() || !Access::logFile(path,"申请导出报告"))return false;
     if(html.isEmpty() || path.isEmpty())return false;
     QTemporaryFile tmp;
     if(!tmp.open())return false;

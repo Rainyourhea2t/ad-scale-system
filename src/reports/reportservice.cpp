@@ -1,3 +1,4 @@
+#include "storage/access.h"
 #include "reportservice.h"
 #include "excelreport.h"
 #include <QJsonArray>
@@ -134,6 +135,7 @@ Result<Statistics> ReportService::summarize(const AssessmentFilter& filter)
 Result<TransferSummary> ReportService::exportData(
     const AssessmentFilter& filter, const QString& filePath)
 {
+    if(!Access::admin() || !Access::logFile(filePath,"申请导出 exportData"))return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     const auto records = records_.findAssessments(filter);
     if (!records.ok()) {
         return {records.code, records.message, records.fieldErrors, {}};
@@ -177,12 +179,14 @@ Result<TransferSummary> ReportService::exportData(
     summary.hospitalCount = hospitals.size();
     summary.patientCount = patients.size();
     summary.assessmentCount = assessments.size();
+    if(!Access::logFile(filePath,"完成 JSON 导出"))return {ErrorCode::StorageError,"文件已写入，审计记录失败",{}, {}};
     return {ErrorCode::Ok, {}, {}, summary};
 }
 
 Result<TransferSummary> ReportService::exportExcel(
     const AssessmentFilter& filter, const QString& filePath)
 {
+    if(!Access::admin() || !Access::logFile(filePath,"申请导出 exportExcel"))return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     const auto records = records_.findAssessments(filter);
     if (!records.ok()) {
         return {records.code, records.message, records.fieldErrors, {}};
@@ -191,8 +195,10 @@ Result<TransferSummary> ReportService::exportExcel(
     if (!references.ok()) {
         return {references.code, references.message, references.fieldErrors, {}};
     }
-    return writeExcelReport(filePath, *records.data, references.data->patients,
+    auto result=writeExcelReport(filePath, *records.data, references.data->patients,
         references.data->hospitals, summarizeRecords(*records.data));
+    if(result.ok() && !Access::logFile(filePath,"完成 Excel 导出"))return {ErrorCode::StorageError,"文件已写入，审计记录失败",{}, {}};
+    return result;
 }
 
 } // namespace AdScale

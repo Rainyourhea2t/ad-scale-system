@@ -43,7 +43,7 @@ void Workflow::decide(const Task &snapshot,QString action,QString note,QString c
         }else code.clear();
         if(action=="archived")publishTask(t);
         event(t,action,note,code,t.condition);
-        audit(t.id,action,t.state,note);
+        audit(t.id,action,t.state,reopen?"open":action,note);
     });
 }
 void Workflow::publishTask(const Task &t){
@@ -160,7 +160,7 @@ void Workflow::revisePlan(QString id,QDate due,QString reason,bool cancel){
             auto day=cancel?f.due:due.toString(Qt::ISODate);
             if(sql("UPDATE followups SET outcome=?,due=?,note=? WHERE id=? AND outcome IS NULL",
                 {cancel?QVariant("取消"):QVariant(),day,f.note+" · "+reason,id}).numRowsAffected()!=1)break;
-            audit(id,cancel?"cancel":"reschedule",f.due,day+" "+reason);
+            audit(id,cancel?"cancel":"reschedule",f.due,day,reason);
             return;
         }
         throw QString("随访已处理或无权访问");

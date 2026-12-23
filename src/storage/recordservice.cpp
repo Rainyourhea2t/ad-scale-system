@@ -1,3 +1,4 @@
+#include "access.h"
 #include "unified/writer.h"
 #include "recordservice.h"
 #include "assessmentvalidation.h"
@@ -138,7 +139,7 @@ Result<QList<Hospital>> RecordService::listHospitals()
         Hospital hospital;
         hospital.hospitalId = query.value(0).toString();
         hospital.name = query.value(1).toString();
-        hospitals.append(hospital);
+        if(Access::allowed(hospital.hospitalId))hospitals.append(hospital);
     }
 
     result.code = ErrorCode::Ok;
@@ -149,6 +150,7 @@ Result<QList<Hospital>> RecordService::listHospitals()
 
 Result<Patient> RecordService::savePatient(const PatientInput& input)
 {
+    if(!Access::edit() || !Access::allowed(input.hospitalId))return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     Result<Patient> result;
     // 先检查页面传来的资料，不合格时不写入数据库。
     const QString name = input.name.trimmed();
@@ -278,6 +280,7 @@ Result<Patient> RecordService::savePatient(const PatientInput& input)
     query.bindValue(QStringLiteral(":birthDate"), patient.birthDate.isValid()
                     ? QVariant(patient.birthDate.toString(Qt::ISODate)) : QVariant());
     query.bindValue(QStringLiteral(":updatedAt"), patient.updatedAt.toString(Qt::ISODateWithMs));
+    try {Access::actor();} catch(const QString &err){return fail(ErrorCode::StorageError,err);}
     if (!query.exec()) {
         return fail(ErrorCode::StorageError, QStringLiteral("保存患者失败：") + query.lastError().text());
     }
@@ -293,6 +296,7 @@ Result<Patient> RecordService::savePatient(const PatientInput& input)
 
 Result<Patient> RecordService::getPatient(const QString& patientId)
 {
+    if(!Access::clinical())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     Result<Patient> result;
     if (patientId.trimmed().isEmpty()) {
         result.code = ErrorCode::ValidationError;
@@ -323,11 +327,15 @@ Result<Patient> RecordService::getPatient(const QString& patientId)
         result.message = QStringLiteral("患者不存在");
         return result;
     }
-    return readPatientRow(query);
+    auto found=readPatientRow(query);
+    if(found.ok() && !Access::allowed(found.data->hospitalId))return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
+    return found;
 }
 
 Result<QList<Patient>> RecordService::findPatients(const PatientFilter& filter)
 {
+    if(!Access::clinical())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
+    auto scope=Access::sites();
     Result<QList<Patient>> result;
     QSqlDatabase db = QSqlDatabase::database("adscale", false);
     if (!db.isOpen()) {
@@ -383,7 +391,7 @@ Result<QList<Patient>> RecordService::findPatients(const PatientFilter& filter)
             result.message = patient.message;
             return result;
         }
-        patients.append(*patient.data);
+        if(!Access::enforced || scope.contains(patient.data->hospitalId))patients.append(*patient.data);
     }
     if (query.lastError().isValid()) {
         result.message = QStringLiteral("读取患者查询结果失败：") + query.lastError().text();
@@ -397,6 +405,8 @@ Result<QList<Patient>> RecordService::findPatients(const PatientFilter& filter)
 
 Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, SaveMode mode)
 {
+    if(!Access::edit() || !Access::allowed(input.hospitalId))return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
+    if(Access::enforced && !getPatient(input.patientId).ok())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     Result<Assessment> result;
     const QString patientId = input.patientId.trimmed();
     const QString hospitalId = input.hospitalId.trimmed();
@@ -466,6 +476,7 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
     };
 
     const bool isNew = input.assessmentId.isEmpty();
+    if(isNew && !Access::active(scaleCode,input.scaleVersion))return {ErrorCode::Conflict,"该量表版本已停用",{}, {}};
     Assessment assessment;
     if (isNew) {
         assessment.assessmentId = QUuid::createUuid().toString(QUuid::WithoutBraces);
@@ -563,6 +574,7 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
         const auto error = Unified::changeState(db, assessment.assessmentId, input.expectedRevision, true);
         if (!error.isEmpty()) return fail(ErrorCode::StorageError, error);
     }
+    try {Access::audit(assessment.assessmentId,"历史评估保存",{},scaleCode);} catch(const QString &err){return fail(ErrorCode::StorageError,err);}
     if (!db.commit()) {
         return fail(ErrorCode::StorageError, QStringLiteral("提交量表保存事务失败：") + db.lastError().text());
     }
@@ -579,6 +591,7 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
 
 Result<Assessment> RecordService::getAssessment(const QString& assessmentId)
 {
+    if(!Access::clinical())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     Result<Assessment> result;
     if (assessmentId.trimmed().isEmpty()) {
         result.code = ErrorCode::ValidationError;
@@ -613,11 +626,15 @@ Result<Assessment> RecordService::getAssessment(const QString& assessmentId)
         result.message = QStringLiteral("量表记录不存在");
         return result;
     }
-    return readAssessmentRow(query);
+    auto found=readAssessmentRow(query);
+    if(found.ok() && !Access::allowed(found.data->hospitalId))return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
+    return found;
 }
 
 Result<QList<Assessment>> RecordService::findAssessments(const AssessmentFilter& filter)
 {
+    if(!Access::clinical())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
+    auto scope=Access::sites();
     Result<QList<Assessment>> result;
     if (filter.dateFrom.isValid() && filter.dateTo.isValid() && filter.dateFrom > filter.dateTo) {
         result.fieldErrors.append({QStringLiteral("dateFrom"), QStringLiteral("起始日期不能晚于结束日期")});
@@ -681,7 +698,7 @@ Result<QList<Assessment>> RecordService::findAssessments(const AssessmentFilter&
             result.message = assessment.message;
             return result;
         }
-        assessments.append(*assessment.data);
+        if(!Access::enforced || scope.contains(assessment.data->hospitalId))assessments.append(*assessment.data);
     }
     if (query.lastError().isValid()) {
         result.message = QStringLiteral("读取量表查询结果失败：") + query.lastError().text();

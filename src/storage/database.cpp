@@ -57,10 +57,10 @@ bool initializeDatabase(QString dataDir)
     version.finish();
     bool workflow = db.tables().contains("workflow_version");
     if (workflow && (!version.exec("SELECT max(v) FROM workflow_version") || !version.next()
-                     || (version.value(0).toInt()!=1 && version.value(0).toInt()!=2))) return false;
-    bool phaseTwo=workflow && version.value(0).toInt()==2;
+                     || (version.value(0).toInt()!=1 && version.value(0).toInt()!=2 && version.value(0).toInt()!=3))) return false;
+    bool currentVersion=workflow && version.value(0).toInt()==3;
     version.finish();
-    if (db.tables().contains("assessments") && (!upgraded || !phaseTwo)) {
+    if (db.tables().contains("assessments") && (!upgraded || !currentVersion)) {
         QSqlQuery backup(db);
         if (!backup.prepare("VACUUM INTO ?")) return false;
         backup.addBindValue(databasePath+".pre-unified-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddhhmmsszzz")+".bak");
@@ -125,15 +125,21 @@ bool initializeDatabase(QString dataDir)
 
 
     const QStringList steps{
-        "INSERT OR IGNORE INTO workflow_version VALUES(2)",
+        "INSERT OR IGNORE INTO workflow_version VALUES(3)",
+        "INSERT OR IGNORE INTO study_keys SELECT patientId,hex(randomblob(16)) FROM patients",
+        "CREATE TRIGGER IF NOT EXISTS assign_study_key AFTER INSERT ON patients BEGIN INSERT INTO study_keys VALUES(NEW.patientId,hex(randomblob(16))); END",
+        "CREATE TABLE IF NOT EXISTS current_actor(id INTEGER PRIMARY KEY,actor TEXT)",
+        "INSERT OR IGNORE INTO current_actor VALUES(1,'local')",
+        "DROP TRIGGER IF EXISTS patient_created",
+        "DROP TRIGGER IF EXISTS patient_updated",
         "CREATE TRIGGER IF NOT EXISTS archive_freeze BEFORE UPDATE ON archived_forms BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS archive_keep BEFORE DELETE ON archived_forms BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS review_freeze BEFORE UPDATE ON review_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS review_keep BEFORE DELETE ON review_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS immutable_event BEFORE UPDATE ON audit_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS keep_event BEFORE DELETE ON audit_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
-        "CREATE TRIGGER IF NOT EXISTS patient_created AFTER INSERT ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,afterValue) VALUES('local',NEW.createdAt,NEW.patientId,'create_patient',json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate,NEW.hospitalId)); END",
-        "CREATE TRIGGER IF NOT EXISTS patient_updated AFTER UPDATE ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,beforeValue,afterValue) VALUES('local',NEW.updatedAt,NEW.patientId,'update_patient',json_array(OLD.name,OLD.localPatientNo,OLD.sex,OLD.birthDate),json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate)); END"
+        "CREATE TRIGGER IF NOT EXISTS patient_created AFTER INSERT ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,afterValue) VALUES((SELECT actor FROM current_actor WHERE id=1),NEW.createdAt,NEW.patientId,'create_patient',json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate,NEW.hospitalId)); END",
+        "CREATE TRIGGER IF NOT EXISTS patient_updated AFTER UPDATE ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,beforeValue,afterValue) VALUES((SELECT actor FROM current_actor WHERE id=1),NEW.updatedAt,NEW.patientId,'update_patient',json_array(OLD.name,OLD.localPatientNo,OLD.sex,OLD.birthDate),json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate)); END"
     };
     for (const auto &sql:steps) if (!query.exec(sql)) {
         qWarning()<<query.lastError(); db.rollback(); return false;
@@ -145,7 +151,7 @@ bool initializeDatabase(QString dataDir)
             "INSERT INTO task_items(task,scale,version,position,assessment) SELECT 'legacy-'||assessmentId,scaleCode,scaleVersion,0,assessmentId FROM assessments"
         }) if (!query.exec(sql)) { qWarning()<<query.lastError(); db.rollback(); return false; }
     }
-    if (!phaseTwo) {
+    if (!currentVersion) {
         if (!query.exec("PRAGMA foreign_key_check") || query.next() ||
             !query.exec("PRAGMA quick_check") || !query.next() || query.value(0)!="ok") {
             db.rollback(); return false;

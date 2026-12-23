@@ -1,3 +1,4 @@
+#include "access.h"
 #pragma once
 #include "assessmentvalidation.h"
 #include <QtSql>
@@ -63,6 +64,10 @@ class Workflow {
     Session session;
     QSqlDatabase db=QSqlDatabase::database("adscale",false);
     QSqlQuery sql(QString statement,QVariantList args={}) const {
+        if(Access::enforced){
+            Access::check(session.actor==Access::login && Access::clinical() && Access::allowed(session.site));
+            if(session.reviewer)Access::check(Access::role()=="审核医生");
+        }
         QSqlQuery q(db);
         if(!q.prepare(statement)) throw q.lastError().text();
         for(auto &a:args) q.addBindValue(a);
@@ -70,6 +75,7 @@ class Workflow {
         return q;
     }
     void change(const std::function<void()> &body){
+        if(Access::enforced && !session.reviewer)Access::check(Access::edit());
         if(!session.writable || session.actor.isEmpty() || session.site.isEmpty()) throw QString("当前会话没有写入权限");
         if(!db.transaction()) throw db.lastError().text();
         try {body(); if(!db.commit()) throw db.lastError().text();}
@@ -77,9 +83,9 @@ class Workflow {
     }
     void publishTask(const Task &t);
     void event(const Task &t,QString action,QString note,QString scale={},QString condition={});
-    void audit(QString id,QString action,QString before={},QString after={}){
-        sql("INSERT INTO audit_events(actor,at,target,action,beforeValue,afterValue) VALUES(?,?,?,?,?,?)",
-            {session.actor,QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs),id,action,before,after});
+    void audit(QString id,QString action,QString before={},QString after={},QString reason={}){
+        sql("INSERT INTO audit_events(actor,at,target,action,beforeValue,afterValue,reason) VALUES(?,?,?,?,?,?,?)",
+            {session.actor,QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs),id,action,before,after,reason});
     }
 public:
     explicit Workflow(Session s):session(s){}
@@ -109,7 +115,7 @@ public:
             sql("INSERT INTO tasks VALUES(?,?,?,'open',?)",{id,id,kind,QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)});
             int pos=0;
             for(auto code:codes){
-                if(ScaleCatalog::resolve(code).isEmpty()) throw QString("缺少量表定义 ")+code;
+                if(!Access::active(code,"1.0") || ScaleCatalog::resolve(code).isEmpty()) throw QString("缺少量表定义 ")+code;
                 sql("INSERT INTO task_items(task,scale,version,position,day) VALUES(?,?,'1.0',?,?)",{id,code,pos++,day.toString(Qt::ISODate)});
             }
             if(!saveAs.trimmed().isEmpty())
@@ -191,7 +197,7 @@ public:
                 throw QString("提交冲突");
             if(!reason.trimmed().isEmpty())notes+="\n修改原因 · "+reason.trimmed();
             event(task,"pending",notes.trimmed(),{},condition.trimmed());
-            audit(snapshot.id,"submit","open","pending");
+            audit(snapshot.id,"submit","open","pending",reason);
         });
     }
 };

@@ -1,3 +1,4 @@
+#include "pages/research.h"
 #include <QFontDatabase>
 #include "mainwindow.h"
 #include "pages/searchpage.h"
@@ -633,6 +634,7 @@ int main(int argc, char* argv[])
         qputenv("AD_SCALE_DATA_DIR", QDir::current().relativeFilePath(database.path()).toUtf8());
         expect(initializeDatabase() && seedDemoHospitals(), "database/fixture initialization failed");
         RecordService records;
+        if(app.arguments().contains("--access")){Research::testAccess(records);QSqlDatabase::database("adscale").close();return 0;}
         if(app.arguments().contains("--clinical")){testClinical(records);return 0;}
         if(app.arguments().contains("--workflow")){workflowTest(records);return 0;}
         if (app.arguments().contains("--entry")) {

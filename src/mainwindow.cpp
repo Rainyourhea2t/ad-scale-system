@@ -1,3 +1,4 @@
+#include "pages/research.h"
 #include "pages/workstationtheme.h"
 #include "mainwindow.h"
 #include "pages/patientpage.h"
@@ -47,7 +48,7 @@ QString status(const Task &t){
     for(auto &i:t.items) if(i.rev)return "填写中";
     return "未开始";
 }
-QStringList titles{"患者档案","评估任务","查询与统计","草稿管理","量表目录","医生工作台","随访管理","审核归档","历史评估","趋势分析","评估报告"};
+QStringList titles{"患者档案","评估任务","查询与统计","草稿管理","量表目录","医生工作台","随访管理","审核归档","历史评估","趋势分析","评估报告","科研数据中心","数据质量","医院与科室","用户与权限","操作审计","版本管理"};
 class Desk final:public QWidget {
     IRecordService &records;
     bool demo;
@@ -70,7 +71,7 @@ class Desk final:public QWidget {
     QLabel *reviewNote=textNote();
     static QLabel *textNote(){auto l=label({},"hint");l->setWordWrap(true);return l;}
     QList<Task> rows;
-    Session session() const{return {"local",site->currentData().toString(),!demo};}
+    Session session() const{return {Access::enforced?Access::login:"local",site->currentData().toString(),!demo};}
     Workflow workflow() const{return Workflow(session());}
     template<class F> void attempt(F fn){
         try{fn();}catch(const QString &error){QMessageBox::warning(this,"操作未完成",error);}
@@ -142,6 +143,7 @@ class Desk final:public QWidget {
         auto title=label("选择量表    ·    组合仅用于录入，不代表诊疗方案","hint");layout->addWidget(title);
         auto list=new QListWidget;list->setObjectName("scalePicker");layout->addWidget(list,1);
         for(auto code:ScaleCatalog::codes()){
+            if(!Access::active(code,"1.0"))continue;
             auto item=new QListWidgetItem(code+"     "+ScaleCatalog::resolve(code)["title"].toString(),list);
             item->setData(Qt::UserRole,code);item->setCheckState(Qt::Unchecked);
         }
@@ -191,20 +193,34 @@ class Desk final:public QWidget {
         for(auto &i:t.items){
             if(!i.complete && next<0)next=parts->count();
             auto code=i.input.scaleCode;
+            if(!Access::active(code,"1.0"))continue;
             auto item=new QListWidgetItem(code+"     "+(i.complete?"已完成":i.rev?"填写中":"未开始")+"\n"+
                 ScaleCatalog::resolve(code)["title"].toString(),parts);
             item->setData(Qt::UserRole,code);
         }
         parts->setCurrentRow(qMax(0,next));open->setEnabled(true);
-        open->setText(t.state!="open"?"查看量表":"打开量表");
-        send->setEnabled(t.state=="open" && next<0);
+        open->setText(!Access::edit() || t.state!="open"?"查看量表":"打开量表");
+        send->setEnabled(Access::edit() && t.state=="open" && next<0);
+    }
+    QWidget *console=nullptr;
+    bool permitted(int i){
+        if(demo)return i==2;
+        if(!Access::enforced)return i<11;
+        if(Access::admin())return true;
+        if(Access::role()=="科研员")return i==11;
+        return i<11 && i!=2 && Access::clinical();
     }
     void go(int index,QString filter={},int report=0){
-        if(demo && index!=2)return;
+        if(!permitted(index))return;
         taskFilter=filter;
         if(index<8 || filter=="all")recordId.clear();
         sites();feedback->clear();
         if(nav->button(index))nav->button(index)->setChecked(true);
+        if(index>=11){
+            auto old=console;console=Research::page(index);pages->addWidget(console);pages->setCurrentWidget(console);
+            if(old){pages->removeWidget(old);old->deleteLater();}
+            return;
+        }
         if(index>=5){
             auto old=clinical;
             clinical=new ClinicalPage(records,session(),patient,taskId,recordId,edition,index,titles[index],filter,report,[this,index](int dest){
@@ -240,14 +256,15 @@ public:
         auto collapse=button("导航","menu");bar->addWidget(collapse);
         bar->addWidget(label("AD   临床认知评估管理平台","brand"));bar->addStretch();
         sites();site->setMinimumWidth(184);site->setObjectName("site");
-        bar->addWidget(site);bar->addWidget(label(demo?"只读演示":"本地评估员","user"));
+        bar->addWidget(site);bar->addWidget(label(demo?"只读演示":Access::enforced?Access::login+" · "+Access::role():"本地评估员","user"));
         root->addWidget(top);
         auto middle=new QHBoxLayout;middle->setSpacing(0);root->addLayout(middle,1);
         auto rail=new QFrame;rail->setFixedWidth(184);rail->setObjectName("rail");
         auto links=new QVBoxLayout(rail);links->setContentsMargins(10,20,10,16);
         links->setSpacing(5);
-        for(int i:{5,0,1,6,3,7,4,8,9,10,2}){
-            if(demo && i!=2)continue;
+        for(int i:{5,0,1,6,3,7,4,8,9,10,2,11,12,13,14,15,16}){
+            if(!permitted(i))continue;
+            if(i==11 || i==13)links->addWidget(label(i==11?"科研与质控":"系统管理","group"));
             if(i==5 || i==3 || i==8)links->addWidget(label(i==5?"临床工作台":i==3?"量表评估中心":"临床结果与数据","group"));
             auto b=button(titles[i],"nav");b->setCheckable(true);links->addWidget(b);nav->addButton(b,i);
         }
@@ -279,6 +296,7 @@ public:
         patients->setObjectName("patientTable");
         right->addWidget(label("患者详情","hint"));right->addWidget(detail);right->addWidget(info);
         right->addWidget(modify);right->addWidget(start);
+        for(auto b:{create,modify,start})b->setEnabled(Access::edit());
         auto past=button("查看历史与报告");right->addWidget(past);
         connect(past,&QPushButton::clicked,this,[this]{if(!patient.isEmpty())go(8);});
         right->addSpacing(6);
@@ -312,6 +330,7 @@ public:
         connect(open,&QPushButton::clicked,this,[this]{
             if(!parts->currentItem())return;
             auto task=rows.at(tasks->currentRow());auto svc=workflow();
+            if(!Access::edit())task.state="readonly";
             editTask(this,records,svc,task,parts->currentItem()->data(Qt::UserRole).toString());
             showTasks();
         });
@@ -349,10 +368,10 @@ public:
         });
         scales->selectRow(0);
         root->addWidget(feedback);
-        connect(site,&QComboBox::currentIndexChanged,this,[this]{patient.clear();taskId.clear();keyword->clear();go(demo?2:5);});
+        connect(site,&QComboBox::currentIndexChanged,this,[this]{patient.clear();taskId.clear();keyword->clear();go(demo?2:Access::role()=="科研员"?11:5);});
         connect(pages,&QStackedWidget::currentChanged,this,[this](int i){if(i==2)search->refresh();});
-        if(!demo)showPatients();
-        go(demo?2:5);
+        if(!demo && Access::clinical())showPatients();
+        go(demo?2:Access::role()=="科研员"?11:5);
     }
 };
 }

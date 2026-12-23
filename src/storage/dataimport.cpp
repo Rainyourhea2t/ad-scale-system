@@ -1,3 +1,4 @@
+#include "access.h"
 #include "unified/writer.h"
 #include "recordservice.h"
 #include "assessmentvalidation.h"
@@ -267,6 +268,7 @@ void insertObjects(QSqlDatabase& db, const QString& table, const QStringList& fi
 
 Result<TransferSummary> RecordService::importData(const QString& filePath)
 {
+    if(!Access::admin())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     try {
         auto package = readPackage(filePath); // Whole-file validation before touching local data.
         auto db = QSqlDatabase::database(QStringLiteral("adscale"), false);
@@ -322,6 +324,8 @@ Result<TransferSummary> RecordService::importData(const QString& filePath)
             for (const auto& conflict : conflicts) ids.append(conflict.field + QStringLiteral("：") + conflict.message);
             throw ImportFailure{ErrorCode::Conflict, QStringLiteral("导入存在冲突，整包未写入：\n") + ids.join('\n'), conflicts};
         }
+        try{Access::actor();Access::audit(QFileInfo(filePath).fileName(),"导入",{},QString::number(newAssessments.size()));}
+        catch(const QString &err){fail(ErrorCode::StorageError,{},err);}
         insertObjects(db, "hospitals", {"hospitalId", "name"}, newHospitals);
         insertObjects(db, "patients", {"patientId", "hospitalId", "localPatientNo", "name", "sex", "birthDate", "createdAt", "updatedAt"}, newPatients);
         insertObjects(db, "assessments", {"assessmentId", "patientId", "hospitalId", "scaleCode", "scaleVersion", "assessmentDate", "status", "answers", "createdAt", "updatedAt"}, newAssessments);

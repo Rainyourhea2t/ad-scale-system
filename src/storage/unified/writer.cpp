@@ -1,3 +1,4 @@
+#include "storage/access.h"
 #include "writer.h"
 #include <QFile>
 #include <QTemporaryDir>
@@ -226,6 +227,7 @@ QString sync(QSqlDatabase db,const QString &id)
 
 QString exportDatabase(QSqlDatabase source, const QStringList &ids, const QString &path)
 {
+    if(!Access::admin())return "需要管理员交换权限";
     if (ids.isEmpty() || !source.isOpen()) return QStringLiteral("没有可导出的评估");
     if (source.databaseName()==":memory:") return QStringLiteral("请使用文件数据库");
     if (QFileInfo::exists(path)) return QStringLiteral("请使用新的文件名，避免覆盖已有数据库");
