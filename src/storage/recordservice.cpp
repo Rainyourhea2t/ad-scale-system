@@ -476,6 +476,11 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
             db.rollback();
             return previous;
         }
+        QSqlQuery lock(db);
+        lock.prepare("SELECT 1 FROM archived_forms WHERE assessment=?");
+        lock.addBindValue(input.assessmentId);
+        if(!lock.exec())return fail(ErrorCode::StorageError,lock.lastError().text());
+        if(lock.next())return fail(ErrorCode::Conflict,"归档结果必须经授权更正","assessmentId");
         assessment = *previous.data;
         if (assessment.status==AssessmentStatus::Submitted && mode==SaveMode::Draft)
             return fail(ErrorCode::Conflict, QStringLiteral("正式记录不能退回草稿"), QStringLiteral("assessmentId"));

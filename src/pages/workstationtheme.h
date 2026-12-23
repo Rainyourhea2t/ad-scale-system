@@ -12,7 +12,7 @@ inline QString workstationTheme(){
     QLabel#sub {font-size:15px;font-weight:600}
     QLabel#foot {background:white;padding:7px 20px;color:#486674}
     QLabel#hint,QLabel#group {color:#647b87;font-size:13px}
-    QLabel#group {padding:16px 12px 6px}
+    QLabel#group {padding:9px 12px 4px}
     QFrame#rail,QFrame#panel {background:white;border:1px solid #dce5e9}
     QLineEdit,QComboBox,QDateEdit,QPushButton {background:white;border:1px solid #cbd9df;border-radius:4px;padding:7px 12px;min-height:19px}
     QLineEdit:focus,QComboBox:focus {border-color:#187580}
@@ -20,7 +20,10 @@ inline QString workstationTheme(){
     QPushButton#menu {background:#163f53;color:white;border:0;font-size:19px}
     QPushButton#primary {background:%1;color:white;border-color:%1;font-weight:600}
     QPushButton#primary:hover {background:#105f67}
-    QPushButton#nav {text-align:left;padding:11px 16px;border:none}
+    QPushButton#metric {background:white;border:0;border-bottom:3px solid #91c5c6;font-size:17px;font-weight:600;color:#145b64}
+    QPushButton#metric:hover {background:#e2f3f3}
+    QTextBrowser,QPlainTextEdit {background:white;border:1px solid #dce5e9}
+    QPushButton#nav {text-align:left;padding:8px 16px;border:none}
     QPushButton#nav:checked {background:#dff1f1;color:#08636b;border-left:3px solid #187580;font-weight:600}
     QPushButton:disabled {background:#ecf1f3;color:#8498a1}
     QTableWidget,QListWidget {border:1px solid #dce5e9;background:white;outline:none;selection-color:#075b62;selection-background-color:#dff1f1}

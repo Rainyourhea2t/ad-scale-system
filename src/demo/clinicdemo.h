@@ -7,7 +7,7 @@
 
 // Build in a new sibling directory; a failed seed cannot replace an existing database.
 inline QString clinicDemoDirectory(){
-    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)+"/clinic-demo-v1";
+    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)+"/clinic-demo-v2";
 }
 inline void openClinicDemo(){
     using namespace AdScale;
@@ -42,6 +42,32 @@ inline void openClinicDemo(){
                         for(int n=1;n<=8;++n)ess.input.answers[QString::number(n)]=n%3;
                         flow.save(id,ess,true);
                     }
+                }
+                Workflow doctor({"reviewer",h.hospitalId,true,true});
+                for(int visit=0;visit<5;++visit){
+                    auto day=QDate::currentDate().addDays(-160+visit*37-i);
+                    auto ref=flow.create(p.patientId,visit?"定期随访":"首次评估",day,{"ESS","FAQ"});
+                    auto group=flow.list({},ref).first();
+                    for(auto &form:group.items){
+                        bool ess=form.input.scaleCode=="ESS";
+                        int sum=0;
+                        for(int n=1;n<=(ess?8:10);++n){
+                            int score=(n+visit+i)%3;
+                            if(n<=visit)score=visit%2?0:2;
+                            form.input.answers[QString::number(n)]=score;sum+=score;
+                        }
+                        form.input.answers["S01"]=sum;
+                        flow.save(ref,form,true);
+                    }
+                    flow.submit(group,"虚构演示 · 已核对纸表分项","常规");
+                    if(visit==4 && i==1)continue;
+                    if(visit==4 && i==2){
+                        doctor.decide(flow.list({},ref).first(),"returned","请核对第 3 项原始记录","ESS");continue;
+                    }
+                    doctor.decide(flow.list({},ref).first(),"approved","已核对分项及记录日期");
+                    if(visit==4 && i==3)continue;
+                    doctor.decide(flow.list({},ref).first(),"archived","");
+                    if(visit==3)flow.plan(ref,QDate::currentDate().addDays(2*i-1),"评估员甲","复测预约");
                 }
                 ++i;
             }

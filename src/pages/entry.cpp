@@ -93,7 +93,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     bar->addStretch();
     bar->addWidget(labelFor("量表评估","activeNav"));
     bar->addStretch();
-    bar->addWidget(labelFor(task?(readOnly?"待审核  /  只读":task->kind+"  /  "+QString::number(task->done())+" 项已完成"):readOnly?"已提交  /  只读":input.expectedRevision>0?"更正正式记录":
+    bar->addWidget(labelFor(task?(readOnly?"量表复核  /  只读":task->kind+"  /  "+QString::number(task->done())+" 项已完成"):readOnly?"已提交  /  只读":input.expectedRevision>0?"更正正式记录":
         input.assessmentId.isEmpty()?"新建评估":"继续草稿"));
     bar->addStretch();
     bar->addWidget(labelFor(person.name.left(14)+"    "+(person.localPatientNo.isEmpty()?person.patientId.left(8):person.localPatientNo.left(16))));
@@ -319,7 +319,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             }
         }
         QString state=filled==0?"未填写":filled==total?"已填完":"填写中";
-        if (current) current->setText(input.scaleCode+" "+form["title"].toString()+"\n"+(readOnly?(task?"待审核":"已提交"):state));
+        if (current) current->setText(input.scaleCode+" "+form["title"].toString()+"\n"+(readOnly?(task?"只读":"已提交"):state));
         count->setText(QString("%1 / %2 项").arg(filled).arg(total));
         meter->setRange(0,must);
         meter->setValue(must-missing.size());
@@ -849,7 +849,7 @@ void editTask(QWidget *owner, AdScale::IRecordService &records, Workflow &flow, 
     while(!code.isEmpty()){
         auto pos=std::find_if(task.items.begin(),task.items.end(),[&](const TaskItem &part){return part.input.scaleCode==code;});
         if(pos==task.items.end()) return;
-        code=runEditor(owner,records,pos->input,task.state!="open",&flow,&task,&*pos);
+        code=runEditor(owner,records,pos->input,!task.editable(code),&flow,&task,&*pos);
     }
 }
 void viewRecord(QWidget *owner,AdScale::IRecordService &records,const Assessment &r){

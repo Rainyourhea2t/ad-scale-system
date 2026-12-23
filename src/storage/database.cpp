@@ -57,9 +57,10 @@ bool initializeDatabase(QString dataDir)
     version.finish();
     bool workflow = db.tables().contains("workflow_version");
     if (workflow && (!version.exec("SELECT max(v) FROM workflow_version") || !version.next()
-                     || version.value(0).toInt()!=1)) return false;
+                     || (version.value(0).toInt()!=1 && version.value(0).toInt()!=2))) return false;
+    bool phaseTwo=workflow && version.value(0).toInt()==2;
     version.finish();
-    if (db.tables().contains("assessments") && (!upgraded || !workflow)) {
+    if (db.tables().contains("assessments") && (!upgraded || !phaseTwo)) {
         QSqlQuery backup(db);
         if (!backup.prepare("VACUUM INTO ?")) return false;
         backup.addBindValue(databasePath+".pre-unified-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddhhmmsszzz")+".bak");
@@ -124,7 +125,11 @@ bool initializeDatabase(QString dataDir)
 
 
     const QStringList steps{
-        "INSERT OR IGNORE INTO workflow_version VALUES(1)",
+        "INSERT OR IGNORE INTO workflow_version VALUES(2)",
+        "CREATE TRIGGER IF NOT EXISTS archive_freeze BEFORE UPDATE ON archived_forms BEGIN SELECT RAISE(ABORT,'immutable'); END",
+        "CREATE TRIGGER IF NOT EXISTS archive_keep BEFORE DELETE ON archived_forms BEGIN SELECT RAISE(ABORT,'immutable'); END",
+        "CREATE TRIGGER IF NOT EXISTS review_freeze BEFORE UPDATE ON review_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
+        "CREATE TRIGGER IF NOT EXISTS review_keep BEFORE DELETE ON review_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS immutable_event BEFORE UPDATE ON audit_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS keep_event BEFORE DELETE ON audit_events BEGIN SELECT RAISE(ABORT,'immutable'); END",
         "CREATE TRIGGER IF NOT EXISTS patient_created AFTER INSERT ON patients BEGIN INSERT INTO audit_events(actor,at,target,action,afterValue) VALUES('local',NEW.createdAt,NEW.patientId,'create_patient',json_array(NEW.name,NEW.localPatientNo,NEW.sex,NEW.birthDate,NEW.hospitalId)); END",
@@ -139,6 +144,8 @@ bool initializeDatabase(QString dataDir)
             "INSERT INTO tasks SELECT 'legacy-'||assessmentId,'legacy-'||assessmentId,'历史记录','legacy',createdAt FROM assessments",
             "INSERT INTO task_items(task,scale,version,position,assessment) SELECT 'legacy-'||assessmentId,scaleCode,scaleVersion,0,assessmentId FROM assessments"
         }) if (!query.exec(sql)) { qWarning()<<query.lastError(); db.rollback(); return false; }
+    }
+    if (!phaseTwo) {
         if (!query.exec("PRAGMA foreign_key_check") || query.next() ||
             !query.exec("PRAGMA quick_check") || !query.next() || query.value(0)!="ok") {
             db.rollback(); return false;

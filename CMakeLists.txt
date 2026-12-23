@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Sql)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Sql PrintSupport)
 
 include(FetchContent)
 if(POLICY CMP0135)
@@ -54,6 +54,8 @@ set(AD_SCALE_RULES
 add_executable(ad-scale-system WIN32
     src/main.cpp
     src/mainwindow.cpp
+    src/storage/clinical.cpp
+    src/reports/clinicalreport.cpp
     src/pages/entry.cpp
     src/mainwindow.h
     src/pages/patientpage.cpp
@@ -76,7 +78,7 @@ qt_add_resources(ad-scale-system "clinic_fixture" PREFIX "/fixtures"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/sample-data/mocab-v1"
     FILES sample-data/mocab-v1/mocab-demo-v1.json)
 target_include_directories(ad-scale-system PRIVATE src)
-target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Sql ad-scale-reports)
+target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::PrintSupport Qt6::Sql ad-scale-reports)
 
 #将建表语句编入程序，运行时无需依赖工作目录。
 qt_add_resources(ad-scale-system "storage_schema"
@@ -136,12 +138,16 @@ if(AD_SCALE_BUILD_TESTS)
     add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
     target_sources(record-report-integration-test PRIVATE
         src/mainwindow.cpp
+    src/storage/clinical.cpp
+    src/reports/clinicalreport.cpp
     src/pages/entry.cpp
         src/pages/patientpage.cpp
         src/pages/searchpage.cpp
     )
     target_link_libraries(record-report-integration-test PRIVATE
-        Qt6::Widgets ad-scale-reports QXlsx::QXlsx)
+        Qt6::Widgets Qt6::PrintSupport ad-scale-reports QXlsx::QXlsx)
+    add_test(NAME clinical-cycle COMMAND record-report-integration-test --clinical)
+    set_tests_properties(clinical-cycle PROPERTIES TIMEOUT 90 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME migration COMMAND record-report-integration-test --migration)
     set_tests_properties(migration PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME workflow COMMAND record-report-integration-test --workflow)

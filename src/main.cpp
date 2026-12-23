@@ -88,7 +88,7 @@ int main(int argc, char* argv[])
             auto prefix=qEnvironmentVariable("AD_DEMO_SMOKE");
             bool ok=window.grab().save(prefix);
             for(auto b:window.findChildren<QPushButton*>()){
-                if(b->objectName()!="nav" || b->text()=="患者档案")continue;
+                if(b->objectName()!="nav" || b->text()=="医生工作台")continue;
                 b->click();
                 QApplication::processEvents();
                 ok &= window.grab().save(prefix+"-"+b->text()+".png");

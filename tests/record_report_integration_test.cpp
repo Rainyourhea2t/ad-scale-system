@@ -26,10 +26,14 @@
 #include <QSqlDatabase>
 #include <QStackedWidget>
 #include "storage/workflow.h"
+#include "reports/clinicalreport.h"
 QWidget *createEntry(QWidget *,AdScale::IRecordService &);
 #include <QTableWidget>
 #include <QTemporaryDir>
 #include <QTextEdit>
+#include <QTextBrowser>
+#include <QPlainTextEdit>
+#include "storage/unified/writer.h"
 #include <QTimer>
 #include <xlsxdocument.h>
 #include <stdexcept>
@@ -313,6 +317,19 @@ void testEntry(RecordService &records)
     flow.submit(task);
     expect(flow.list().first().done()==21,"21 scale task");
     expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()==24,"task leaked into public");
+    query.finish();
+    Workflow reviewer({"reviewer",saved.first().hospitalId,true,true});
+    reviewer.decide(flow.list({},id).first(),"approved","逐项核对");
+    reviewer.decide(flow.list({},id).first(),"archived","");
+    QStringList archiveIds;
+    for(auto &r:flow.history(saved.first().patientId))if(r.task==id)archiveIds<<r.id;
+    expect(archiveIds.size()==21,"incomplete archived task");
+    expect(query.exec("SELECT count(*) FROM scale_response") && query.next() && query.value(0).toInt()==48,"21 archived response count");
+    query.finish();
+    if(qEnvironmentVariableIsSet("AD_CAPTURE")){
+        auto dest=qEnvironmentVariable("AD_CAPTURE")+"archived21.sqlite";
+        if(!QFileInfo::exists(dest))expect(Unified::exportDatabase(QSqlDatabase::database("adscale"),archiveIds,dest).isEmpty(),"archive export");
+    }
 
 }
 
@@ -414,6 +431,136 @@ void workflowTest(RecordService &records){
     button(w,"查询与统计")->click();grab(&w,"search");
 }
 
+void testClinical(RecordService &records){
+    auto p=require(records.savePatient({{},"DEMO-H001","001","模拟患者丙",Sex::Female,QDate(1960,1,1)}));
+    Workflow user({"local",p.hospitalId,true}),doctor({"doctor",p.hospitalId,true,true});
+    Workflow self({"local",p.hospitalId,true,true}),outside({"doctor","DEMO-H002",true,true});
+    auto refuse=[](auto f){try{f();}catch(const QString&){return;}throw std::runtime_error("expected rejection");};
+    auto day=QDate::currentDate().addDays(-60);
+    auto key=user.create(p.patientId,"首次评估",day,{"MOCAB","ESS"});
+    auto get=[&]{return user.list({},key).first();};
+    auto t=get();
+    t.items[0].input.answers=completeAnswers();
+    for(int n=1;n<=8;++n)t.items[1].input.answers[QString::number(n)]=0;
+    for(auto &a:t.items)user.save(key,a,true);
+    user.submit(t,"初次备注","条件 A");
+    auto pending=get();
+    refuse([&]{user.decide(pending,"approved","意见");});
+    refuse([&]{self.decide(pending,"approved","意见");});
+    refuse([&]{outside.decide(pending,"approved","意见");});
+    refuse([&]{doctor.decide(pending,"archived","");});
+    refuse([&]{doctor.decide(pending,"returned","","ESS");});
+    doctor.decide(pending,"returned","复核分项","ESS");
+    t=get();
+    refuse([&]{user.save(key,t.items[0],true);});
+    user.save(key,t.items[1],true);
+    refuse([&]{user.submit(t);});
+    user.submit(t,"复核后备注","条件 A","原答核对无误");
+    refuse([&]{doctor.decide(pending,"approved","过期");});
+    doctor.decide(get(),"approved","核对完成");
+    auto count=[](QString table){
+        QSqlQuery q(QSqlDatabase::database("adscale"));
+        if(!q.exec("SELECT count(*) FROM "+table) || !q.next())throw QString("查询失败");
+        return q.value(0).toInt();
+    };
+    expect(!count("scale_response") && !count("assessments"),"published before archive");
+    QSqlQuery q(QSqlDatabase::database("adscale"));
+    expect(q.exec("CREATE TEMP TRIGGER fail_second BEFORE INSERT ON scale_response WHEN NEW.scale_code='ess' BEGIN SELECT RAISE(ABORT,'failure'); END"),"inject");
+    refuse([&]{doctor.decide(get(),"archived","");});
+    expect(get().state=="approved" && !count("assessments") && !count("scale_response") && !count("archived_forms"),"partial archive");
+    q.exec("DROP TRIGGER fail_second");
+    auto approved=get();doctor.decide(approved,"archived","");
+    refuse([&]{doctor.decide(approved,"archived","");});
+    expect(get().state=="archived" && count("assessments")==2 && count("scale_response")==2,"archive");
+    auto old=user.history(p.patientId);
+    auto original=Clinical::document(old,1);
+    expect(original.contains("复核后备注") && original.contains("核对完成"),"report metadata");
+    t=get();
+    expect(!records.saveAssessment(t.items.first().input,SaveMode::Submit).ok(),"bypassed archive");
+    refuse([&]{user.save(key,t.items.first(),false);});
+    doctor.decide(get(),"correction","更正原始抄录","ESS");
+    t=get();t.items[1].input.answers["1"]=2;
+    user.save(key,t.items[1],true);user.submit(t,"更正备注","条件 A","按原表修正");
+    expect(Clinical::document(user.history(p.patientId),1)==original,"previous effective changed");
+    doctor.decide(get(),"approved","更正已核对");doctor.decide(get(),"archived","");
+    expect(count("scale_response")==2 && count("archived_forms")==4,"duplicate public answers");
+    expect(!q.exec("DELETE FROM archived_forms"),"archive mutable");
+    expect(q.exec("SELECT revision FROM scale_response WHERE scale_code='ess'") && q.next() && q.value(0)==2,"public revision");
+    q.finish();
+    auto plan=user.plan(key,QDate::currentDate().addDays(-3),"评估员甲","预约");
+    refuse([&]{user.plan(key,QDate::currentDate().addDays(-3),"评估员甲","重复");});
+    user.revisePlan(plan,QDate::currentDate(),"改期",false);
+    auto next=user.arrive(plan);
+    refuse([&]{user.arrive(plan);});
+    auto cancelled=user.plan(key,QDate::currentDate().addDays(30),"甲","复查");
+    user.revisePlan(cancelled,{},"取消",true);
+    refuse([&]{user.arrive(cancelled);});
+    auto follow=user.list({},next).first();
+    expect(follow.patient==p.patientId && follow.items.size()==2,"follow-up lost context");
+    for(int n=0;n<2;++n){
+        follow.items[n].input.answers=t.items[n].input.answers;
+        user.save(next,follow.items[n],true);
+    }
+    user.submit(follow,"定期复测","条件 A");
+    doctor.decide(user.list({},next).first(),"approved","通过");
+    doctor.decide(user.list({},next).first(),"archived","");
+    require(records.savePatient({p.patientId,p.hospitalId,p.localPatientNo,"更新姓名",p.sex,p.birthDate}));
+    QSqlDatabase::database("adscale").close();expect(initializeDatabase(),"restart");
+    auto full=user.history(p.patientId,true);
+    QList<History> previous,compare;
+    for(auto &r:full)if(r.task==key && r.edition==1)previous<<r;
+    expect(Clinical::document(previous,1)==original,"original document lost");
+    for(auto &r:user.history(p.patientId))if(r.code=="ESS")compare<<r;
+    expect(compare.size()==2 && Clinical::comparable(compare[0],compare[1]),"comparable");
+    auto changed=compare[0];changed.condition.clear();
+    expect(!Clinical::comparable(changed,compare[1]),"unknown condition");
+    changed=compare[0];changed.version="2.0";
+    expect(!Clinical::comparable(changed,compare[1]),"different version");
+    expect(outside.history().isEmpty() && outside.plans().isEmpty(),"site isolation");
+    QTemporaryDir dir;
+    for(int type=0;type<3;++type){
+        auto html=Clinical::document(type==0?compare.mid(0,1):type==1?previous:compare,type);
+        if(type==2)expect(html.contains("差值"),"comparison missing differences");
+        auto path=dir.filePath("report.pdf");
+        if(qEnvironmentVariableIsSet("AD_CAPTURE"))path=qEnvironmentVariable("AD_CAPTURE")+QString("report-%1.pdf").arg(type);
+        expect(Clinical::pdfFile(html,path) && QFileInfo(path).size()>2000,"pdf write");
+    }
+    if(qEnvironmentVariableIsSet("AD_CAPTURE")){
+        QStringList ids;
+        for(auto &r:user.history(p.patientId))ids<<r.id;
+        auto dest=qEnvironmentVariable("AD_CAPTURE")+"clinical.sqlite";
+        if(!QFileInfo::exists(dest))expect(Unified::exportDatabase(QSqlDatabase::database("adscale"),ids,dest).isEmpty(),"clinical export");
+    }
+    MainWindow w(nullptr,&records,false);w.resize(1320,800);w.show();
+    for(auto page:{"医生工作台","审核归档","随访管理","历史评估","趋势分析","评估报告"}){
+        button(w,page)->click();QApplication::processEvents();
+    }
+    auto doc=w.findChild<QTextBrowser*>("clinicalDoc");
+    expect(doc && doc->toPlainText().contains("模拟患者丙"),"report page");
+    auto taskId=user.create(p.patientId,"自定义评估",QDate::currentDate(),{"MOCAB"});
+    auto latest=user.list({},taskId).first();latest.items.first().input.answers=completeAnswers();
+    user.save(taskId,latest.items.first(),true);user.submit(latest,"待复核");
+    button(w,"审核归档")->click();
+    auto stack=w.findChild<QStackedWidget*>("workspacePages");
+    auto screen=stack->currentWidget();
+    auto grid=screen->findChild<QTableWidget*>();
+    for(int i=0;i<grid->rowCount();++i)if(grid->item(i,3)->text()=="待审核")grid->selectRow(i);
+    auto assumeRole=[](QWidget *screen){
+        for(auto combo:screen->findChildren<QComboBox*>())if(combo->findText("审核医生 · 本地演示")>=0)combo->setCurrentIndex(1);
+    };
+    assumeRole(screen);
+    for(auto note:screen->findChildren<QPlainTextEdit*>())if(!note->isReadOnly())note->setPlainText("按纸表核对");
+    button(*screen,"审核通过")->click();
+    expect(user.list({},taskId).first().state=="approved","review UI");
+    screen=stack->currentWidget();assumeRole(screen);
+    QTimer::singleShot(100,[]{auto m=qobject_cast<QMessageBox*>(QApplication::activeModalWidget());if(m)m->button(QMessageBox::Yes)->click();});
+    button(*screen,"正式归档")->click();
+    expect(user.list({},taskId).first().state=="archived","archive UI");
+    button(*stack->currentWidget(),"查看归档报告")->click();
+    expect(stack->currentWidget()->findChild<QTextBrowser*>()->toPlainText().contains("按纸表核对"),"archive report context");
+    QTimer::singleShot(500,[]{if(auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget()))d->reject();});
+    button(*stack->currentWidget(),"打印预览")->click();
+}
 int main(int argc, char* argv[])
 {
     qputenv("QT_FORCE_STDERR_LOGGING", "1");
@@ -424,6 +571,26 @@ int main(int argc, char* argv[])
         QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyhbd.ttc");
     }
     try {
+        if(app.arguments().contains("--upgrade-fixture")){
+            QTemporaryDir db;
+            expect(db.isValid() && QFile::copy(app.arguments().last(),db.filePath("ad-scale.db")),"fixture copy");
+            expect(initializeDatabase(db.path()) && initializeDatabase(db.path()),"upgrade phase 1");
+            auto connection=QSqlDatabase::database("adscale");
+            auto backups=QDir(db.path()).entryList({"*.bak"});expect(backups.size()==1,"one backup");
+            QSqlQuery q(connection);
+            q.prepare("ATTACH DATABASE ? AS old");q.addBindValue(db.filePath(backups.first()));
+            expect(q.exec(),"attach backup");
+            for(auto table:{"patients","assessments","tasks","task_items","visits","scale_response","scale_result","unified_history","audit_events"}){
+                QString name=table;
+                for(auto prefix:{"main.","old."}){
+                    auto other=QString(prefix)=="main."?"old.":"main.";
+                    expect(q.exec("SELECT * FROM "+QString(prefix)+name+" EXCEPT SELECT * FROM "+other+name) && !q.next(),"old data changed");
+                }
+            }
+            expect(q.exec("PRAGMA foreign_key_check") && !q.next(),"foreign key");
+            q.finish();connection.close();
+            qInfo()<<"PASS: phase 1 upgrade, backup and repeat, nine tables identical";return 0;
+        }
         if(app.arguments().contains("--migration")){
             QTemporaryDir dir;
             expect(dir.isValid(),"temp");
@@ -435,7 +602,7 @@ int main(int argc, char* argv[])
             auto a=require(records.saveAssessment({{},patient.patientId,patient.hospitalId,"MOCAB","1.0",QDate::currentDate(),completeAnswers()},SaveMode::Submit));
             auto db=QSqlDatabase::database("adscale");
             QSqlQuery q(db);
-            for(auto table:{"workflow_version","task_items","tasks","visits","task_templates"})
+            for(auto table:{"review_events","archived_forms","followups","workflow_version","task_items","tasks","visits","task_templates"})
                 expect(q.exec("DROP TABLE "+QString(table)),"prepare legacy");
             db.close();
             expect(initializeDatabase(dir.path()) && initializeDatabase(dir.path()),"migration");
@@ -466,6 +633,7 @@ int main(int argc, char* argv[])
         qputenv("AD_SCALE_DATA_DIR", QDir::current().relativeFilePath(database.path()).toUtf8());
         expect(initializeDatabase() && seedDemoHospitals(), "database/fixture initialization failed");
         RecordService records;
+        if(app.arguments().contains("--clinical")){testClinical(records);return 0;}
         if(app.arguments().contains("--workflow")){workflowTest(records);return 0;}
         if (app.arguments().contains("--entry")) {
             testEntry(records);

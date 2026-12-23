@@ -63,3 +63,17 @@ CREATE TABLE IF NOT EXISTS audit_events(
  id INTEGER PRIMARY KEY, actor TEXT NOT NULL, at TEXT NOT NULL, target TEXT NOT NULL,
  action TEXT NOT NULL, beforeValue TEXT, afterValue TEXT, reason TEXT);
 CREATE TABLE IF NOT EXISTS workflow_version(v INTEGER PRIMARY KEY);
+
+-- Phase 2. Keep the original task state constraint and the public schema intact.
+CREATE TABLE IF NOT EXISTS review_events(
+ seq INTEGER PRIMARY KEY, task TEXT NOT NULL REFERENCES tasks(id), event TEXT NOT NULL,
+ actor TEXT NOT NULL, stamp TEXT NOT NULL, note TEXT, scale TEXT, conditionLabel TEXT);
+CREATE INDEX IF NOT EXISTS review_task ON review_events(task,seq);
+CREATE TABLE IF NOT EXISTS archived_forms(
+ task TEXT NOT NULL REFERENCES tasks(id), edition INTEGER NOT NULL, scale TEXT NOT NULL,
+ assessment TEXT NOT NULL REFERENCES assessments(assessmentId), revision INTEGER NOT NULL,
+ snapshot TEXT NOT NULL CHECK(json_valid(snapshot)), PRIMARY KEY(task,edition,scale));
+CREATE TABLE IF NOT EXISTS followups(
+ id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES tasks(id), due TEXT NOT NULL,
+ owner TEXT NOT NULL, note TEXT, outcome TEXT, visit TEXT UNIQUE REFERENCES visits(id));
+CREATE UNIQUE INDEX IF NOT EXISTS followup_once ON followups(source,due) WHERE outcome IS NULL;
