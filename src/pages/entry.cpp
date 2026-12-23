@@ -13,6 +13,30 @@ QJsonObject definition(const QString &path)
     return QJsonDocument::fromJson(file.readAll()).object();
 }
 
+class ProgressRing final : public QWidget {
+public:
+    ProgressRing() { setFixedSize(104,104); }
+    void setProgress(int filled,int total) {
+        percent=total?100*filled/total:0;
+        update();
+    }
+protected:
+    void paintEvent(QPaintEvent *) override {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        QRectF circle=rect().adjusted(9,9,-9,-9);
+        painter.setPen(QPen(QColor("#e1e9ed"),8));
+        painter.drawEllipse(circle);
+        painter.setPen(QPen(QColor("#288890"),8));
+        painter.drawArc(circle,90*16,-percent*360*16/100);
+        QFont font=painter.font(); font.setPixelSize(22); font.setBold(true);
+        painter.setFont(font); painter.setPen(QColor("#24788a"));
+        painter.drawText(rect(),Qt::AlignCenter,QString::number(percent)+"%");
+    }
+private:
+    int percent=0;
+};
+
 class EntryDialog final : public QDialog {
 public:
     using QDialog::QDialog;
@@ -58,8 +82,10 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     top->setObjectName("top");
     auto bar=new QHBoxLayout(top);
     bar->setContentsMargins(20,12,20,12);
-    bar->addWidget(labelFor("AD  认知评估","brand"));
-    bar->addSpacing(20);
+    bar->addWidget(labelFor("✚  AD 临床认知评估系统","brand"));
+    bar->addStretch();
+    bar->addWidget(labelFor("量表评估","activeNav"));
+    bar->addStretch();
     bar->addWidget(labelFor(readOnly?"已提交  /  只读":input.expectedRevision>0?"更正正式记录":
         input.assessmentId.isEmpty()?"新建评估":"继续草稿"));
     bar->addStretch();
@@ -68,11 +94,20 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     auto toggle=new QPushButton("收起摘要");
     bar->addWidget(toggle);
     root->addWidget(top);
+    auto context=new QWidget;
+    context->setObjectName("context");
+    auto contextLayout=new QVBoxLayout(context);
+    contextLayout->setContentsMargins(22,9,22,10);
+    contextLayout->setSpacing(4);
+    contextLayout->addWidget(labelFor("患者管理 / 认知评估 / "+form["title"].toString(),"muted"));
+    contextLayout->addWidget(labelFor("患者 "+person.name+" · 本次认知功能评估","h"));
+    root->addWidget(context);
     auto work=new QHBoxLayout;
-    work->setSpacing(0);
+    work->setSpacing(16);
+    work->setContentsMargins(12,14,16,14);
     root->addLayout(work,1);
     auto nav=new QListWidget;
-    nav->setFixedWidth(210);
+    nav->setFixedWidth(228);
     nav->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     nav->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     work->addWidget(nav);
@@ -97,15 +132,16 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             item->setToolTip(d["title"].toString()+" · 双击新建此量表");
             QString state=!history.data?"未知":!latest.contains(code)?"无记录":
                 latest[code].status==AssessmentStatus::Draft?"草稿":"已提交";
-            item->setText(code+"     "+state);
+            item->setText(code+" "+d["title"].toString()+"\n"+state);
             if (code==input.scaleCode) current=item;
         }
     }
     nav->setCurrentItem(current);
     QTimer::singleShot(0,nav,[=]{nav->scrollToItem(current);});
     auto center=new QWidget;
+    center->setObjectName("paper");
     auto layout=new QVBoxLayout(center);
-    layout->setContentsMargins(20,16,18,0);
+    layout->setContentsMargins(18,18,18,12);
     layout->setSpacing(12);
     work->addWidget(center,1);
     auto aside=new QWidget;
@@ -127,7 +163,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     };
     showSide(dialog.width()>=1100);
     QObject::connect(toggle,&QPushButton::clicked,&dialog,[=]{showSide(panel->isHidden());});
-    auto title=labelFor(form["title"].toString(),"title");
+    auto title=labelFor(form["title"].toString()+"（"+input.scaleCode+"）","title");
     title->setWordWrap(true);
     auto heading=new QHBoxLayout;
     heading->addWidget(title,1);
@@ -173,7 +209,9 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     auto meter=new QProgressBar;
     meter->setTextVisible(false);
     meter->setFixedHeight(6);
-    side->addWidget(meter);
+    layout->addWidget(meter);
+    auto ring=new ProgressRing;
+    side->addWidget(ring,0,Qt::AlignHCenter);
     auto required=labelFor("","muted");
     side->addWidget(required);
     auto next=new QPushButton("定位未填必填项");
@@ -208,7 +246,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     auto body = new QWidget;
     auto grid = new QFormLayout(body);
     grid->setContentsMargins(0,0,12,20);
-    grid->setVerticalSpacing(12);
+    grid->setVerticalSpacing(16);
     grid->setHorizontalSpacing(16);
     grid->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
     grid->setFormAlignment(Qt::AlignTop);
@@ -216,7 +254,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     scroll->setFrameShape(QFrame::NoFrame);
     QList<QLabel*> anchors;
 
-    grid->setRowWrapPolicy(QFormLayout::WrapLongRows);
+    grid->setRowWrapPolicy(QFormLayout::WrapAllRows);
     scroll->setWidget(body);
     layout->addWidget(scroll,1);
     auto footer=new QWidget;
@@ -265,10 +303,11 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             }
         }
         QString state=filled==0?"未填写":filled==total?"已填完":"填写中";
-        if (current) current->setText(input.scaleCode+"     "+(readOnly?"已提交":state));
+        if (current) current->setText(input.scaleCode+" "+form["title"].toString()+"\n"+(readOnly?"已提交":state));
         count->setText(QString("%1 / %2 项").arg(filled).arg(total));
         meter->setRange(0,total);
         meter->setValue(filled);
+        ring->setProgress(filled,total);
         required->setText(QString("必填已录 %1 / %2").arg(must-missing.size()).arg(must));
         next->setEnabled(!missing.isEmpty());
         score->setVisible(!summary.isEmpty());
@@ -437,11 +476,11 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         locations.append({id+" "+label->text(),editor});
         label->setTextFormat(Qt::PlainText);
         label->setWordWrap(true);
-        label->setFixedWidth(dialog.width()<980?164:230);
+        label->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
 
         editor->setAccessibleName(label->text());
         label->setBuddy(editor);
-        if (input.scaleCode=="MOCAB" && type=="number" && f["integer"].toBool()
+        if ((input.scaleCode=="MOCAB" || input.scaleCode=="MMSE") && type=="number" && f["integer"].toBool()
             && f["minimum"]==0 && f["maximum"].isDouble() && f["maximum"].toInt()<=5
             && !f.contains("allowedValues") && !extra) {
             auto line=qobject_cast<QLineEdit*>(editor);
@@ -454,11 +493,13 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             for (int n=0;n<=f["maximum"].toInt();++n) {
                 auto value=QString::number(n);
                 auto option=new QPushButton(value);
-                option->setFixedWidth(34);
+                option->setMinimumWidth(44);
+                option->setMinimumHeight(38);
+                option->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
                 option->setCheckable(true);
                 option->setFocusPolicy(Qt::NoFocus);
                 option->setChecked(line->text()==value);
-                options->addWidget(option);
+                options->addWidget(option,1);
                 QObject::connect(line,&QLineEdit::textChanged,option,[=](QString s){option->setChecked(s==value);});
                 QObject::connect(option,&QPushButton::clicked,line,[=]{
                     line->setText(value);
@@ -467,7 +508,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                     line->selectAll();
                 });
             }
-            options->addStretch();
+
             editors[id]=editor;
         }
         if (type=="choice" || (type=="number" && f.contains("sourceOptions"))) label->setText(label->text()+"\n"+f["sourceOptions"].toString());
