@@ -51,6 +51,16 @@ $env:AD_SCALE_DATA_DIR = Join-Path $PWD 'build/course-demo'
 
 在“患者管理”保存患者，双击已有档案可修改。进入“量表填写”选择医院和患者，展开量表下拉框后上下滚动即可查看全部 21 项。选择历史草稿可继续填写。
 
+### VS Code 启动配置
+
+“运行和调试”中提供“临床工作台演示（含完整示例数据）”和“运行量表系统（C++ / Qt）”两种配置，运行前会自动构建。首次使用需将本机 Qt 安装根目录写入用户环境变量 `QT_ROOT`，该目录下应包含 `6.12.0` 和 `Tools`。在 PowerShell 执行以下命令，将示例路径替换为自己的 Qt 路径，然后重启 VS Code：
+
+```powershell
+[Environment]::SetEnvironmentVariable("QT_ROOT", "D:\qt", "User")
+```
+
+选择“临床工作台演示（含完整示例数据）”将以 `--clinic-demo` 启动；首次运行建立独立的虚构演示库，重复启动沿用已有数据。选择“运行量表系统（C++ / Qt）”则打开默认业务库。
+
 ### 两种演示方式
 
 - **验证真实存储**　在正常启动的“查询统计”页选择“导入数据…”，打开 [MoCA-B 仿真包](sample-data/mocab-v1/mocab-demo-v1.json)。包含 2 家虚构医院、10 名患者和 20 条记录，其中 15 条已提交、5 条草稿。重复导入会跳过相同对象。详见[仿真数据说明](sample-data/mocab-v1/README.md)。

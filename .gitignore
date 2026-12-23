@@ -2,8 +2,6 @@
 /out/
 /CMakeUserPresets.json
 /.vscode/settings.json
-/.vscode/launch.json
-/.vscode/tasks.json
 /data/
 *.db
 *.db-shm

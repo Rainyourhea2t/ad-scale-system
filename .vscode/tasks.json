@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "配置 Qt 项目",
+      "type": "process",
+      "command": "${env:QT_ROOT}/Tools/CMake_64/bin/cmake.exe",
+      "args": ["--preset", "local-debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "构建 Qt 项目",
+      "type": "process",
+      "command": "${env:QT_ROOT}/Tools/CMake_64/bin/cmake.exe",
+      "args": ["--build", "--preset", "local-debug", "--parallel", "4"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "配置 Qt 项目",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

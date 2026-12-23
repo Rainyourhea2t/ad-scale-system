@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "临床工作台演示（含完整示例数据）",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/local-debug/ad-scale-system.exe",
+      "args": [
+        "--clinic-demo"
+      ],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "${env:QT_ROOT}/Tools/mingw1310_64/bin/gdb.exe",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${env:QT_ROOT}/6.12.0/mingw_64/bin;${env:QT_ROOT}/Tools/mingw1310_64/bin;${env:PATH}"
+        }
+      ],
+      "preLaunchTask": "构建 Qt 项目"
+    },
+    {
+      "name": "运行量表系统（C++ / Qt）",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/local-debug/ad-scale-system.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "${env:QT_ROOT}/Tools/mingw1310_64/bin/gdb.exe",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${env:QT_ROOT}/6.12.0/mingw_64/bin;${env:QT_ROOT}/Tools/mingw1310_64/bin;${env:PATH}"
+        }
+      ],
+      "preLaunchTask": "构建 Qt 项目"
+    }
+  ]
+}
