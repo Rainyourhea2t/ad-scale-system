@@ -1,0 +1,12 @@
+scale_response 24
+scale_result 777
+[('adas_cog', 1), ('avlt', 1), ('baseline_profile', 1), ('bnt', 1), ('cdr', 1), ('ecog', 1), ('ess', 1), ('exam_diagnosis', 1), ('faq', 1), ('gds15', 1), ('hama14', 1), ('hamd17', 2), ('handedness', 1), ('mes', 1), ('mmse', 1), ('mocab', 1), ('npi', 1), ('psqi', 1), ('rbdsq', 1), ('scd_q9', 2), ('stt', 1), ('vft', 1)]
+unknown_scale 0
+missing_core 0
+orphan_result 0
+field_mismatch 0
+invalid_option 0
+invalid_number 0
+invalid_choices 0
+invalid_texts 0
+invalid_instances 0
