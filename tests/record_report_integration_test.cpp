@@ -581,7 +581,12 @@ int main(int argc, char* argv[])
             QSqlQuery q(connection);
             q.prepare("ATTACH DATABASE ? AS old");q.addBindValue(db.filePath(backups.first()));
             expect(q.exec(),"attach backup");
-            for(auto table:{"patients","assessments","tasks","task_items","visits","scale_response","scale_result","unified_history","audit_events"}){
+            QStringList tables{"patients","assessments","tasks","task_items","visits","scale_response","scale_result","unified_history","audit_events"};
+            for(auto extra:{"review_events","archived_forms","followups","task_templates","assessment_response_map"}){
+                expect(q.exec("SELECT 1 FROM old.sqlite_master WHERE type='table' AND name='"+QString(extra)+"'"),"backup schema");
+                if(q.next())tables<<extra;
+            }
+            for(auto table:tables){
                 QString name=table;
                 for(auto prefix:{"main.","old."}){
                     auto other=QString(prefix)=="main."?"old.":"main.";
@@ -590,7 +595,7 @@ int main(int argc, char* argv[])
             }
             expect(q.exec("PRAGMA foreign_key_check") && !q.next(),"foreign key");
             q.finish();connection.close();
-            qInfo()<<"PASS: phase 1 upgrade, backup and repeat, nine tables identical";return 0;
+            qInfo()<<"PASS: upgrade, backup and repeat, identical tables"<<tables.size();return 0;
         }
         if(app.arguments().contains("--migration")){
             QTemporaryDir dir;

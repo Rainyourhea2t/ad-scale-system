@@ -1,0 +1,78 @@
+Internal ctest changing into directory: D:/ad-phase3-b3bad06/build/local-debug
+Test project D:/ad-phase3-b3bad06/build/local-debug
+      Start  1: patient-storage
+ 1/13 Test  #1: patient-storage ..................   Passed    0.20 sec
+      Start  2: assessment-query
+ 2/13 Test  #2: assessment-query .................   Passed    0.20 sec
+      Start  3: assessment-storage
+ 3/13 Test  #3: assessment-storage ...............   Passed    0.21 sec
+      Start  4: multi-scale
+ 4/13 Test  #4: multi-scale ......................   Passed    0.60 sec
+      Start  5: data-import
+ 5/13 Test  #5: data-import ......................   Passed    0.72 sec
+      Start  6: simulation-data
+ 6/13 Test  #6: simulation-data ..................   Passed    0.14 sec
+      Start  7: record-report-integration
+ 7/13 Test  #7: record-report-integration ........   Passed    4.93 sec
+      Start  8: access
+ 8/13 Test  #8: access ...........................   Passed   35.66 sec
+      Start  9: clinical-cycle
+ 9/13 Test  #9: clinical-cycle ...................   Passed    1.77 sec
+      Start 10: migration
+10/13 Test #10: migration ........................   Passed    0.16 sec
+      Start 11: workflow
+11/13 Test #11: workflow .........................   Passed    3.80 sec
+      Start 12: entry-flow
+12/13 Test #12: entry-flow .......................   Passed    3.39 sec
+      Start 13: excel-export
+13/13 Test #13: excel-export .....................   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =  51.83 sec
+
+v1 PASS: upgrade, backup and repeat, identical tables 11
+v2 PASS: upgrade, backup and repeat, identical tables 14
+spec
+assessments 1925
+patients 200
+scale_response 2039
+scale_result 21472
+[('adas_cog', 38), ('avlt', 38), ('baseline_profile', 38), ('bnt', 38), ('cdr', 38), ('ecog', 37), ('ess', 575), ('exam_diagnosis', 38), ('faq', 575), ('gds15', 91), ('hama14', 56), ('hamd17', 74), ('handedness', 37), ('mes', 36), ('mmse', 35), ('mocab', 36), ('npi', 36), ('psqi', 37), ('rbdsq', 37), ('scd_q9', 75), ('stt', 37), ('vft', 37)]
+unknown_scale 0
+missing_core 0
+orphan_result 0
+field_mismatch 0
+invalid_option 0
+invalid_number 0
+invalid_choices 0
+invalid_texts 0
+invalid_instances 0
+
+archived21
+scale_response 24
+scale_result 289
+[('adas_cog', 1), ('avlt', 1), ('baseline_profile', 1), ('bnt', 1), ('cdr', 1), ('ecog', 1), ('ess', 1), ('exam_diagnosis', 1), ('faq', 1), ('gds15', 1), ('hama14', 1), ('hamd17', 2), ('handedness', 1), ('mes', 1), ('mmse', 1), ('mocab', 1), ('npi', 1), ('psqi', 1), ('rbdsq', 1), ('scd_q9', 2), ('stt', 1), ('vft', 1)]
+unknown_scale 0
+missing_core 0
+orphan_result 0
+field_mismatch 0
+invalid_option 0
+invalid_number 0
+invalid_choices 0
+invalid_texts 0
+invalid_instances 0
+
+clinical
+scale_response 4
+scale_result 40
+[('ess', 2), ('mocab', 2)]
+unknown_scale 0
+missing_core 0
+orphan_result 0
+field_mismatch 0
+invalid_option 0
+invalid_number 0
+invalid_choices 0
+invalid_texts 0
+invalid_instances 0

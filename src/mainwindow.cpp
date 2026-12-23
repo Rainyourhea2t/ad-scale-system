@@ -217,6 +217,7 @@ class Desk final:public QWidget {
         sites();feedback->clear();
         if(nav->button(index))nav->button(index)->setChecked(true);
         if(index>=11){
+            feedback->setText(index==11?"研究范围按左侧机构多选及当前授权确定，导出时重新校验。":"管理员视图    /    全部机构");
             auto old=console;console=Research::page(index);pages->addWidget(console);pages->setCurrentWidget(console);
             if(old){pages->removeWidget(old);old->deleteLater();}
             return;
@@ -230,7 +231,7 @@ class Desk final:public QWidget {
             });
             pages->addWidget(clinical);pages->setCurrentWidget(clinical);
             if(old){pages->removeWidget(old);old->deleteLater();}
-            feedback->setText(site->currentText()+"    /    "+titles[index]+"     ·     "+(index==7?"本地身份切换仅用于课程演示":"仅显示本院数据"));
+            feedback->setText(site->currentText()+"    /    "+titles[index]+"     ·     "+(index==7 && !Access::enforced?"本地身份切换仅用于课程演示":"仅显示本院数据"));
             return;
         }
         draft=index==3;
@@ -273,7 +274,10 @@ public:
         scroll->setWidgetResizable(true);scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);scroll->setFixedWidth(186);
         middle->addWidget(scroll);middle->addWidget(pages,1);pages->setObjectName("workspacePages");
         connect(collapse,&QPushButton::clicked,this,[=]{scroll->setVisible(!scroll->isVisible());});
-        connect(nav,&QButtonGroup::idClicked,this,[this](int i){go(i);});
+        connect(nav,&QButtonGroup::idClicked,this,[this,scroll](int i){
+            scroll->ensureWidgetVisible(nav->button(i),0,18);
+            go(i);
+        });
         auto addPage=[&](int index,QTableWidget *grid,QWidget *filter,QPushButton *action){
             auto w=new QWidget;auto body=new QVBoxLayout(w);body->setContentsMargins(22,20,22,18);body->setSpacing(16);
             auto controls=new QHBoxLayout;controls->setSpacing(12);

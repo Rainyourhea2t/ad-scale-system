@@ -141,6 +141,7 @@ QList<Followup> Workflow::plans(QString patient) const{
     return result;
 }
 QString Workflow::plan(QString source,QDate due,QString owner,QString note){
+    if(Access::enforced)Access::check(Access::edit() && !session.reviewer);
     auto id=uid();
     change([&]{
         auto rows=list({},source);
@@ -152,6 +153,7 @@ QString Workflow::plan(QString source,QDate due,QString owner,QString note){
     return id;
 }
 void Workflow::revisePlan(QString id,QDate due,QString reason,bool cancel){
+    if(Access::enforced)Access::check(Access::edit() && !session.reviewer);
     change([&]{
         for(const auto &f:plans()){
             if(f.id!=id || !f.outcome.isEmpty())continue;

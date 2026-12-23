@@ -105,6 +105,11 @@ void seed(IRecordService &records){
                             if(j<3)score=v;
                             answers[QString::number(j)]=score;total+=score;
                         }
+                        if(code=="ESS"){
+                            auto scored=ScoreEngine::evaluate(code,part.input.scaleVersion,answers);
+                            if(!scored || *scored!=total)throw QString("ESS 仿真校验失败");
+                            total=*scored;
+                        }
                         answers["S01"]=total;
                     }
                     if(v==2 && i==1){part.input.answers={{"1",0}};entry.save(id,part,false);break;}
@@ -242,12 +247,20 @@ void exportStudy(const Filters &f,QList<int> columns,QString path){
 Matrix quality(){
     check(admin());
     Matrix issues;
-    auto q=run("SELECT a.assessmentId,a.scaleCode,a.scaleVersion,a.answers,a.hospitalId,a.status FROM assessments a");
+    auto q=run("SELECT a.assessmentId,a.scaleCode,a.scaleVersion,a.answers,a.hospitalId,a.status FROM assessments a "
+        "UNION ALL SELECT i.task||'/'||i.scale,i.scale,i.version,i.answers,v.site,CASE WHEN i.complete THEN 'Submitted' ELSE 'Draft' END "
+        "FROM task_items i JOIN tasks t ON t.id=i.task JOIN visits v ON v.id=t.visit WHERE i.rev>0 AND t.state<>'legacy' "
+        "AND coalesce((SELECT event FROM review_events WHERE task=t.id ORDER BY seq DESC LIMIT 1),'')<>'archived'");
     while(q.next()){
         auto doc=QJsonDocument::fromJson(q.value(3).toByteArray());
         auto v=validateAssessmentAnswers(q.value(1).toString(),q.value(2).toString(),doc.object(),q.value(5)=="Submitted"?SaveMode::Submit:SaveMode::Draft);
         if(!doc.isObject() || !v.ok())issues<<QStringList{"错误",q.value(4).toString(),q.value(0).toString(),q.value(1).toString(),v.fieldErrors.value(0).field,v.message+" "+v.fieldErrors.value(0).message};
     }
+    q=run("SELECT a.hospitalId,a.assessmentId,a.scaleCode FROM assessments a JOIN patients p ON p.patientId=a.patientId WHERE p.hospitalId<>a.hospitalId "
+          "UNION ALL SELECT v.site,t.id,i.scale FROM tasks t JOIN visits v ON v.id=t.visit JOIN patients p ON p.patientId=v.patient "
+          "JOIN task_items i ON i.task=t.id LEFT JOIN assessments a ON i.assessment=a.assessmentId WHERE p.hospitalId<>v.site "
+          "OR a.patientId<>v.patient OR a.hospitalId<>v.site OR a.scaleCode<>i.scale OR a.scaleVersion<>i.version");
+    while(q.next())issues<<QStringList{"错误",q.value(0).toString(),q.value(1).toString(),q.value(2).toString(),"关联","机构、患者、量表或版本不匹配"};
     q=run("PRAGMA foreign_key_check");
     while(q.next())issues<<QStringList{"错误","",q.value(1).toString(),q.value(0).toString(),q.value(2).toString(),"外键异常"};
     q=run("SELECT hospitalId,group_concat(assessmentId),scaleCode,assessmentDate FROM assessments WHERE status='Submitted' GROUP BY hospitalId,patientId,scaleCode,assessmentDate HAVING count(*)>1");
@@ -328,10 +341,29 @@ void research(QWidget *w,QVBoxLayout *body){
     for(auto spin:{low,high}){spin->setRange(0,120);bar->addWidget(spin);}high->setValue(120);
     auto summary=new QLabel;summary->setObjectName("sub");work->addWidget(summary);
     auto output=grid(fields);output->setColumnWidth(1,144);
-    for(int i:{0,2,3,4,5,6,7})output->setColumnWidth(i,78);
+    for(int i:{0,2,3,4,5,6,7})output->setColumnWidth(i,70);
+    output->setColumnWidth(2,98);output->setColumnWidth(5,105);
     output->setColumnWidth(8,110);work->addWidget(output,3);
     auto stats=grid({"量表 / 版本","记录","有效","缺失","无总分项","最小","均值","最大"});
-    stats->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);work->addWidget(stats,2);
+    auto distribution=new QLabel;distribution->setWordWrap(true);distribution->setMaximumHeight(58);
+    distribution->setTextFormat(Qt::PlainText);
+    QObject::connect(stats,&QTableWidget::itemSelectionChanged,w,[=]{
+        int row=stats->currentRow();
+        if(row<0 || !stats->item(row,0)){distribution->clear();return;}
+        auto key=stats->item(row,0)->text();
+        QMap<double,int> freq;QMap<QString,int> states;
+        for(int i=0;i<output->rowCount();++i){
+            if(output->item(i,5)->text()+" / "+output->item(i,6)->text()!=key)continue;
+            auto state=output->item(i,8)->text();
+            if(state=="有效")++freq[output->item(i,7)->text().toDouble()];else ++states[state];
+        }
+        QStringList lines;
+        for(auto score:freq.keys())lines<<QString("%1 分 × %2").arg(score).arg(freq[score]);
+        for(auto state:states.keys())lines<<state+" × "+QString::number(states[state]);
+        distribution->setText(key+"    "+lines.join("    "));
+        distribution->setToolTip(distribution->text());
+    });
+    stats->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);work->addWidget(stats,2);work->addWidget(distribution);
     auto filters=[=]{
         Filters f;f.start=start->date();f.end=end->date();f.sex=sex->currentText();f.low=low->value();f.high=high->value();
         for(auto i:hospitals->selectedItems())f.sites<<i->data(Qt::UserRole).toString();
@@ -339,7 +371,7 @@ void research(QWidget *w,QVBoxLayout *body){
         return f;
     };
     auto refresh=[=]{
-        output->setRowCount(0);stats->setRowCount(0);summary->clear();
+        output->setRowCount(0);stats->setRowCount(0);summary->clear();distribution->clear();
         auto rows=queryStudy(filters());fill(output,rows);
         QMap<QString,QList<double>> groups;
         QMap<QString,int> counts,na;
@@ -357,6 +389,7 @@ void research(QWidget *w,QVBoxLayout *body){
                 v.isEmpty()?"—":QString::number(v.first()),v.isEmpty()?"—":QString::number(sum/v.size(),'f',2),v.isEmpty()?"—":QString::number(v.last())};
         }
         fill(stats,totals);
+        for(int i=0;i<stats->rowCount();++i)if(stats->item(i,0)->text().startsWith("ESS /")){stats->selectRow(i);break;}
         summary->setText(QString("去标识化结果    %1 人    %2 份有效记录    %3 组量表版本").arg(patients.size()).arg(rows.size()).arg(counts.size()));
     };
     action(bar,"查询",refresh,true);
@@ -521,7 +554,10 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
         change([&]{run("INSERT OR REPLACE INTO qc_notes VALUES(?,?,?,?)",{row.join("|"),login,QDateTime::currentDateTimeUtc().toString(Qt::ISODate),note});audit(row[2],"质控复核",{},note);});
     });
     action(controls,"刷新",reload);
-    if(index==15)view->setColumnWidth(0,190);
+    if(index==15)view->setColumnWidth(0,196);
+    if(index==16)view->setColumnWidth(3,430);
+    if(index==13)view->setColumnWidth(2,300);
+    if(index==14)view->setColumnWidth(3,170);
     reload();
 }
 }
@@ -560,9 +596,14 @@ void testAccess(IRecordService &records){
     denied([&]{Workflow({"entry1","SIM-1",true,true}).list();},"冒用审核");
     run("UPDATE catalog_versions SET enabled=0 WHERE code='ESS'");
     Workflow wf({"entry1","SIM-1",true});
+    AssessmentInput disabled={{},one,"SIM-1","ESS","1.0",QDate::currentDate(),validAnswers("ESS")};
+    expect(records.saveAssessment(disabled,SaveMode::Draft).code==ErrorCode::Conflict,"旧入口停用");
+    expect(db.transaction(),"拒绝后事务未释放");db.rollback();
     denied([&]{wf.create(one,"首次评估",QDate::currentDate(),{"ESS"});},"停用量表");
     run("UPDATE catalog_versions SET enabled=1 WHERE code='ESS'");
     wf.create(one,"首次评估",QDate::currentDate(),{"ESS"});
+    expect(records.saveAssessment(disabled,SaveMode::Submit).code==ErrorCode::Conflict,"不能直接发布");
+    auto filtered=f;filtered.sex="女";filtered.codes={"ESS"};filtered.sites={"SIM-1"};
     enter("review1");
     expect(!records.savePatient({{},"SIM-1","X","测试",Sex::Unknown,{}}).ok(),"审核员写入");
     Workflow doctor({"review1","SIM-1",true,true});
@@ -574,6 +615,11 @@ void testAccess(IRecordService &records){
     expect(reviewed,"审核");
     enter("study1");
     expect(!records.getPatient(one).ok() && !records.findAssessments({}).ok(),"科研原始数据");
+    auto women=queryStudy(filtered);
+    expect(!women.isEmpty(),"组合查询");
+    for(auto &row:women)expect(row[3]=="女" && row[5]=="ESS" && row[0]=="SIM-1","组合过滤");
+    filtered.low=119;expect(queryStudy(filtered).isEmpty(),"年龄过滤");
+    filtered.low=0;filtered.start=filtered.end;expect(queryStudy(filtered).isEmpty(),"日期过滤");
     auto rows=queryStudy(f);
     expect(rows.size()==460 && rows.first()[1].size()>=32,"跨院汇总 "+QString::number(rows.size()));
     QTemporaryDir tmp;auto path=tmp.filePath("study.csv");

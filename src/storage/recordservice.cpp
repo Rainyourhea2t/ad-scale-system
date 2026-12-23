@@ -476,7 +476,11 @@ Result<Assessment> RecordService::saveAssessment(const AssessmentInput& input, S
     };
 
     const bool isNew = input.assessmentId.isEmpty();
-    if(isNew && !Access::active(scaleCode,input.scaleVersion))return {ErrorCode::Conflict,"该量表版本已停用",{}, {}};
+    try{
+        if(isNew && !Access::active(scaleCode,scaleVersion))return fail(ErrorCode::Conflict,"该量表版本已停用");
+        if(Access::enforced && mode==SaveMode::Submit && !Access::admin())
+            return fail(ErrorCode::Conflict,"请在评估任务中送审");
+    }catch(const QString &err){return fail(ErrorCode::StorageError,err);}
     Assessment assessment;
     if (isNew) {
         assessment.assessmentId = QUuid::createUuid().toString(QUuid::WithoutBraces);

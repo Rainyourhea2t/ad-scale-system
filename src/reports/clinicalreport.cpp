@@ -100,9 +100,12 @@ bool pdfFile(QString html,QString path){
     auto data=bytes.readAll();
     QSaveFile target(path);
     return data.startsWith("%PDF-") && data.trimmed().endsWith("%%EOF") && target.open(QIODevice::WriteOnly)
-        && target.write(data)==data.size() && target.commit();
+        && target.write(data)==data.size() && target.commit() && Access::logFile(path,"完成报告导出");
 }
 void output(QWidget *parent,QString html,bool pdf){
+    if(!Access::clinical() || (!pdf && !Access::logFile("report","打印预览"))){
+        QMessageBox::warning(parent,"报告","账号权限或审计检查失败");return;
+    }
     if(html.isEmpty())return;
     if(pdf){
         auto path=QFileDialog::getSaveFileName(parent,"导出临床报告","评估报告.pdf","PDF (*.pdf)");

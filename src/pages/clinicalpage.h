@@ -139,7 +139,7 @@ class ClinicalPage final : public QWidget {
         if(d.exec())route(6);
     }
     void followups(QString mode){
-        action(head,"预约随访",[this]{schedule();},"primary");
+        action(head,"预约随访",[this]{schedule();},"primary")->setEnabled(Access::edit());
         auto filter=new QComboBox;filter->addItems({"全部随访","七天内及逾期","待到诊","已到诊","已取消"});head->insertWidget(2,filter);
         auto list=flow.plans();auto g=grid({"患者","预约日期","责任人","状态","备注"});body->addWidget(g,1);
         int focus=-1;
@@ -165,6 +165,9 @@ class ClinicalPage final : public QWidget {
             auto f=list.at(g->currentRow());patient=f.patient;task=f.source;
         });
         action(actions,"来源报告",[=]{auto f=current();patient=f.patient;task=f.source;route(10);});
+        if(mode=="soon")filter->setCurrentIndex(1);
+        else if(!list.isEmpty() && (focus>=0 || patient.isEmpty()))g->selectRow(qMax(0,focus));
+        if(!Access::edit())return;
         for(bool cancel:{false,true})action(actions,cancel?"取消随访":"调整日期",[=]{
             auto f=current();if(!f.outcome.isEmpty())throw QString("随访已处理");
             QDialog d(this);d.setWindowTitle(cancel?"取消随访":"调整日期");
@@ -181,8 +184,6 @@ class ClinicalPage final : public QWidget {
             if(f.visit.isEmpty() && QMessageBox::question(this,"确认到诊",f.name+" 已到诊，沿用来源量表组合创建今日任务？")!=QMessageBox::Yes)return;
             task=f.visit.isEmpty()?flow.arrive(f.id):f.visit;patient=f.patient;route(1);
         },"primary");
-        if(mode=="soon")filter->setCurrentIndex(1);
-        else if(!list.isEmpty() && (focus>=0 || patient.isEmpty()))g->selectRow(qMax(0,focus));
     }
     void review(QString mode){
         auto filter=new QComboBox;filter->addItems({"全部审核","待审核 / 待归档","已归档","退回 / 更正"});
