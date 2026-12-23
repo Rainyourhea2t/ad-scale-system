@@ -1,3 +1,4 @@
+#include <QFontDatabase>
 #include "mainwindow.h"
 #include "pages/searchpage.h"
 #include "reports/reportservice.h"
@@ -218,6 +219,19 @@ void testEntry(RecordService &records)
             QTimer::singleShot(0,[&] {
                 auto dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
                 if (!dialog) return;
+                if (!submit && code=="MOCAB")
+                {
+                    dialog->resize(1320,820);
+                    for (auto b:dialog->findChildren<QPushButton*>())
+                        if (b->text()=="展开摘要") b->click();
+                    button(*dialog,"1")->click();
+                    expect(dialog->findChild<QLineEdit*>("1")->text()=="1","quick score missing");
+                    dialog->findChild<QLineEdit*>("3-2")->setText("2");
+                    button(*dialog,"定位未填必填项")->click();
+                    QApplication::processEvents();
+                    if (qEnvironmentVariableIsSet("AD_CAPTURE"))
+                        dialog->grab().save(qEnvironmentVariable("AD_CAPTURE")+code+".png");
+                }
                 QFile file(":/storage/scales/"+code.toLower()+"-1.0.json");
                 if (!file.open(QIODevice::ReadOnly)) { dialog->reject(); return; }
                 const auto fields=QJsonDocument::fromJson(file.readAll()).object()["fields"].toArray();
@@ -267,6 +281,10 @@ void testEntry(RecordService &records)
                     }
                     dialog->reject();
                 });
+                if (submit) QTimer::singleShot(0,dialog,[] {
+                    auto box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+                    if (box && box->windowTitle()=="确认提交") box->button(QMessageBox::Yes)->click();
+                });
                 button(*dialog,submit?"正式提交":"保存草稿")->click();
                 completed=dialog->result()==QDialog::Accepted;
             });
@@ -286,6 +304,10 @@ int main(int argc, char* argv[])
     qputenv("QT_FORCE_STDERR_LOGGING", "1");
     QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication app(argc, argv);
+    if (qEnvironmentVariableIsSet("AD_CAPTURE")) {
+        QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyh.ttc");
+        QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyhbd.ttc");
+    }
     try {
         if (app.arguments().size() == 5 && app.arguments().at(1) == "--verify-restart") {
             expect(initializeDatabase(), "restart database initialization failed");

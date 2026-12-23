@@ -2,6 +2,7 @@
 #include <QtWidgets>
 #include "storage/assessmentvalidation.h"
 #include <cmath>
+#include "entry_style.h"
 using namespace AdScale;
 
 namespace {
@@ -12,22 +13,178 @@ QJsonObject definition(const QString &path)
     return QJsonDocument::fromJson(file.readAll()).object();
 }
 
-void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bool readOnly)
+class EntryDialog final : public QDialog {
+public:
+    using QDialog::QDialog;
+    bool dirty=false;
+    void reject() override {
+        if (!dirty || QMessageBox::question(this,"放弃修改？","未保存的内容将丢失。确定离开当前量表？",
+            QMessageBox::Yes|QMessageBox::No,QMessageBox::No)==QMessageBox::Yes)
+            QDialog::reject();
+    }
+};
+
+QString category(const QString &code)
+{
+    if (code=="SCD" || code=="SCDQ9" || code=="CDR") return "筛查与分期";
+    if (QStringList{"ESS","PSQI","RBDSQ"}.contains(code)) return "睡眠";
+    if (QStringList{"GDS","HAMA","HAMD17","NPI"}.contains(code)) return "情绪与行为";
+    if (QStringList{"EHI","FAQ","ECOG"}.contains(code)) return "日常功能与利手";
+    return "认知功能";
+}
+
+QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input, bool readOnly)
 {
     const auto form = definition(":/storage/scales/"+input.scaleCode.toLower()+"-1.0.json");
-    QDialog dialog(owner);
+    EntryDialog dialog(owner);
+    dialog.setObjectName("workspace");
     dialog.setWindowTitle(form["title"].toString());
-    dialog.resize(850,660);
-    auto layout = new QVBoxLayout(&dialog);
-    auto date = new QDateEdit(input.assessmentDate.isValid()?input.assessmentDate:QDate::currentDate());
+    dialog.resize(QSize(1320,820).boundedTo(dialog.screen()->availableGeometry().size()-QSize(32,72)));
+    dialog.setStyleSheet(entryStyle);
+    auto patient=service.getPatient(input.patientId);
+    if (!patient.data) { QMessageBox::warning(owner,"无法读取患者",patient.message); return {}; }
+    const auto &person=*patient.data;
+    auto labelFor=[](QString text,QString name="") {
+        auto l=new QLabel;
+        l->setTextFormat(Qt::PlainText);
+        l->setText(text);
+        l->setObjectName(name);
+        return l;
+    };
+    auto root=new QVBoxLayout(&dialog);
+    root->setContentsMargins(0,0,0,0);
+    root->setSpacing(0);
+    auto top=new QWidget;
+    top->setObjectName("top");
+    auto bar=new QHBoxLayout(top);
+    bar->setContentsMargins(20,12,20,12);
+    bar->addWidget(labelFor("AD  认知评估","brand"));
+    bar->addSpacing(20);
+    bar->addWidget(labelFor(readOnly?"已提交  /  只读":input.expectedRevision>0?"更正正式记录":
+        input.assessmentId.isEmpty()?"新建评估":"继续草稿"));
+    bar->addStretch();
+    bar->addWidget(labelFor(person.name.left(14)+"    "+(person.localPatientNo.isEmpty()?person.patientId.left(8):person.localPatientNo.left(16))));
+    bar->addSpacing(12);
+    auto toggle=new QPushButton("收起摘要");
+    bar->addWidget(toggle);
+    root->addWidget(top);
+    auto work=new QHBoxLayout;
+    work->setSpacing(0);
+    root->addLayout(work,1);
+    auto nav=new QListWidget;
+    nav->setFixedWidth(210);
+    nav->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    nav->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    work->addWidget(nav);
+    AssessmentFilter filter;
+    filter.patientId=input.patientId;
+    filter.hospitalId=input.hospitalId;
+    auto history=service.findAssessments(filter);
+    QMap<QString,Assessment> latest;
+    if (history.data) for (const auto &r:*history.data)
+        if (!latest.contains(r.scaleCode) || latest[r.scaleCode].updatedAt<r.updatedAt) latest[r.scaleCode]=r;
+    QDir dir(":/storage/scales");
+    QListWidgetItem *current=nullptr;
+    for (QString group:{"认知功能","筛查与分期","日常功能与利手","情绪与行为","睡眠"}) {
+        auto heading=new QListWidgetItem(group,nav);
+        heading->setFlags(Qt::NoItemFlags);
+        for (auto file:dir.entryList({"*.json"},QDir::Files)) {
+            auto d=definition(dir.filePath(file));
+            auto code=d["scaleCode"].toString();
+            if (category(code)!=group) continue;
+            auto item=new QListWidgetItem(nav);
+            item->setData(Qt::UserRole,code);
+            item->setToolTip(d["title"].toString()+" · 双击新建此量表");
+            QString state=!history.data?"未知":!latest.contains(code)?"无记录":
+                latest[code].status==AssessmentStatus::Draft?"草稿":"已提交";
+            item->setText(code+"     "+state);
+            if (code==input.scaleCode) current=item;
+        }
+    }
+    nav->setCurrentItem(current);
+    QTimer::singleShot(0,nav,[=]{nav->scrollToItem(current);});
+    auto center=new QWidget;
+    auto layout=new QVBoxLayout(center);
+    layout->setContentsMargins(20,16,18,0);
+    layout->setSpacing(12);
+    work->addWidget(center,1);
+    auto aside=new QWidget;
+    aside->setObjectName("aside");
+    aside->setMinimumWidth(208);
+    auto side=new QVBoxLayout(aside);
+    side->setContentsMargins(18,20,18,16);
+    side->setSpacing(13);
+    auto panel=new QScrollArea;
+    panel->setWidgetResizable(true);
+    panel->setFixedWidth(238);
+    panel->setFrameShape(QFrame::NoFrame);
+    panel->setWidget(aside);
+    panel->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    work->addWidget(panel);
+    auto showSide=[=](bool on) {
+        panel->setVisible(on);
+        toggle->setText(on?"收起摘要":"展开摘要");
+    };
+    showSide(dialog.width()>=1100);
+    QObject::connect(toggle,&QPushButton::clicked,&dialog,[=]{showSide(panel->isHidden());});
+    auto title=labelFor(form["title"].toString(),"title");
+    title->setWordWrap(true);
+    auto heading=new QHBoxLayout;
+    heading->addWidget(title,1);
+    heading->addWidget(labelFor(input.scaleCode+"   v"+input.scaleVersion,"muted"));
+    layout->addLayout(heading);
+    auto date=new QDateEdit(input.assessmentDate.isValid()?input.assessmentDate:QDate::currentDate());
     date->setCalendarPopup(true);
     date->setDisplayFormat("yyyy-MM-dd");
     date->setEnabled(!readOnly);
-    auto patient = service.getPatient(input.patientId);
-    if (!patient.data) return;
-    const auto &person = *patient.data;
-    layout->addWidget(new QLabel(person.name+"    "+form["title"].toString()+"    评估日期"));
-    layout->addWidget(date);
+    auto tools=new QHBoxLayout;
+    auto sections=new QComboBox;
+    sections->setMinimumContentsLength(5);
+    sections->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    tools->addWidget(sections,2);
+    auto find=new QLineEdit;
+    find->setPlaceholderText("查找题号或题目，回车定位");
+    find->setClearButtonEnabled(true);
+    tools->addWidget(find,3);
+    tools->addWidget(labelFor("评估日期","muted"));
+    tools->addWidget(date);
+    layout->addLayout(tools);
+    side->addWidget(labelFor("患者信息","h"));
+    auto detail=[&](QString text) {
+        auto l=labelFor(text);
+        l->setWordWrap(true);
+        l->setToolTip(text);
+        l->setMinimumWidth(0);
+        l->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
+        side->addWidget(l);
+    };
+    detail(person.name+"    "+(person.sex==Sex::Male?"男":person.sex==Sex::Female?"女":"性别未知"));
+    detail(person.localPatientNo.isEmpty()?"系统编号    "+person.patientId.left(8)+"…":"院内编号    "+person.localPatientNo);
+    side->itemAt(side->count()-1)->widget()->setToolTip(person.patientId);
+    detail("出生    "+(person.birthDate.isValid()?person.birthDate.toString(Qt::ISODate):"未登记"));
+    QString hospital=input.hospitalId;
+    auto hospitals=service.listHospitals();
+    if (hospitals.data) for (auto h:*hospitals.data) if (h.hospitalId==hospital) hospital=h.name;
+    detail("医院    "+hospital);
+    side->addSpacing(10);
+    side->addWidget(labelFor("填写进度","h"));
+    auto count=labelFor("","count");
+    side->addWidget(count);
+    auto meter=new QProgressBar;
+    meter->setTextVisible(false);
+    meter->setFixedHeight(6);
+    side->addWidget(meter);
+    auto required=labelFor("","muted");
+    side->addWidget(required);
+    auto next=new QPushButton("定位未填必填项");
+    side->addWidget(next);
+    auto score=labelFor("","h");
+    score->setWordWrap(true);
+    side->addWidget(score);
+    side->addStretch();
+    auto tip=labelFor("目录显示同院最近记录。双击其他量表可新建评估。","muted");
+    tip->setWordWrap(true);
+    side->addWidget(tip);
     if (input.assessmentId.isEmpty() && input.scaleCode=="SCD") {
         input.answers["P01"]=person.name;
         if (person.birthDate.isValid()) input.answers["A3"]=person.birthDate.toString(Qt::ISODate);
@@ -45,23 +202,46 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
         layout->addWidget(new QLabel("每个动作按左手 / 右手填写 2/0、1/1 或 0/2。"));
     if (input.scaleCode=="RBDSQ")
         layout->addWidget(new QLabel("逐项填写是（1）或否（0）。第 6 题主项和四个子项分别照录，总分按纸表录入。"));
-    auto find=new QLineEdit;
-    find->setPlaceholderText("查找题号或题目，按回车跳到下一处");
-    layout->addWidget(find);
+    for (auto l:center->findChildren<QLabel*>(Qt::FindDirectChildrenOnly)) l->setWordWrap(true);
     auto scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     auto body = new QWidget;
     auto grid = new QFormLayout(body);
+    grid->setContentsMargins(0,0,12,20);
+    grid->setVerticalSpacing(12);
+    grid->setHorizontalSpacing(16);
+    grid->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+    grid->setFormAlignment(Qt::AlignTop);
+    grid->setLabelAlignment(Qt::AlignLeft|Qt::AlignVCenter);
+    scroll->setFrameShape(QFrame::NoFrame);
+    QList<QLabel*> anchors;
+
     grid->setRowWrapPolicy(QFormLayout::WrapLongRows);
     scroll->setWidget(body);
-    layout->addWidget(scroll);
-    auto progress = new QLabel;
-    layout->addWidget(progress);
+    layout->addWidget(scroll,1);
+    auto footer=new QWidget;
+    footer->setObjectName("footer");
+    auto bottom=new QHBoxLayout(footer);
+    bottom->setContentsMargins(20,11,20,11);
+    root->addWidget(footer);
+    auto progress=labelFor("","muted");
+    progress->setWordWrap(true);
+    bottom->addWidget(progress,1);
+    auto message=labelFor("","error");
+    message->setWordWrap(true);
+    message->hide();
+    layout->addWidget(message);
     QMap<QString,QWidget*> editors;
     QMap<QString,std::function<QJsonValue()>> readers;
     auto fields = entryFields(input.scaleCode,form["fields"].toArray());
     if (input.scaleCode=="SCD") input.answers=normalizeResidents(input.answers);
+    bool ready=false;
+    QStringList missing;
     auto refresh = [&] {
+        if (ready) { dialog.dirty=true; message->hide(); }
+        missing.clear();
+        int must=0;
+        QString summary;
         int filled=0, total=0;
         for (const auto &item : fields) {
             auto f=item.toObject();
@@ -74,10 +254,27 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
             editors[id]->setEnabled(enabled);
             if (enabled) {
                 ++total;
-                if (!readers[id]().isNull()) ++filled;
+                auto answer=readers[id]();
+                if (!answer.isNull()) ++filled;
+                if (f["required"].toBool()) {
+                    ++must;
+                    if (answer.isNull()) missing.append(id);
+                }
+                if (f["label"].toString().contains("总分") && answer.isDouble())
+                    summary+=f["label"].toString()+"  "+QString::number(answer.toDouble())+"\n";
             }
         }
-        progress->setText(QString("已填写 %1 / %2 项").arg(filled).arg(total));
+        QString state=filled==0?"未填写":filled==total?"已填完":"填写中";
+        if (current) current->setText(input.scaleCode+"     "+(readOnly?"已提交":state));
+        count->setText(QString("%1 / %2 项").arg(filled).arg(total));
+        meter->setRange(0,total);
+        meter->setValue(filled);
+        required->setText(QString("必填已录 %1 / %2").arg(must-missing.size()).arg(must));
+        next->setEnabled(!missing.isEmpty());
+        score->setVisible(!summary.isEmpty());
+        score->setText("手录分数\n"+summary.trimmed());
+        progress->setText(QString("%1    ·    已录 %2 / %3 项     * 必填剩余 %4 项")
+            .arg(readOnly?"只读":dialog.dirty?"未保存":state).arg(filled).arg(total).arg(missing.size()));
     };
     QString section;
     QList<QPair<QString,QWidget*>> locations;
@@ -86,13 +283,27 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
         const auto id=f["id"].toString(), type=f["type"].toString();
         auto value=input.answers.value(id);
         const bool extra=f["supplemental"].toBool();
-        if (extra && section!=f["source"].toString()) {
-            section=f["source"].toString();
-            grid->addRow(new QLabel("<b>纸表补录 · "+section+"（选填）</b>"));
+        QString groupName=extra?"纸表补录 · "+f["source"].toString()+"（选填）":"量表条目";
+        if (!extra && input.scaleCode=="SCD") groupName=id.left(1)+" 组";
+        if (!extra && input.scaleCode=="MOCAB") {
+            const QString part=id.section('-',0,0);
+            if (part=="1" || part=="3") groupName="执行功能与词语流畅性";
+            else if (part=="4") groupName="定向";
+            else if (part=="5" || part=="6") groupName="计算与抽象";
+            else if (part=="7" || part=="8") groupName="延迟回忆与视知觉";
+            else if (part=="9") groupName="命名";
+            else if (part=="10") groupName="注意";
+            else groupName="测试时间与总分";
         }
-        if (!extra && input.scaleCode=="SCD" && section!=id.left(1)) {
-            section=id.left(1);
-            grid->addRow(new QLabel("<b>"+section+" 组</b>"));
+        if (section!=groupName || locations.size()%15==0) {
+            section=groupName;
+            auto text=section;
+            if (sections->findText(section)>=0) text+=QString("（第 %1 项起）").arg(locations.size()+1);
+            auto anchor=labelFor(text,"section");
+            anchor->setWordWrap(true);
+            anchors.append(anchor);
+            sections->addItem(text);
+            grid->addRow(anchor);
         }
         QWidget *editor=nullptr;
         if (extra && (type=="text" || type=="texts")) {
@@ -226,7 +437,39 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
         locations.append({id+" "+label->text(),editor});
         label->setTextFormat(Qt::PlainText);
         label->setWordWrap(true);
-        label->setMaximumWidth(420);
+        label->setFixedWidth(dialog.width()<980?164:230);
+
+        editor->setAccessibleName(label->text());
+        label->setBuddy(editor);
+        if (input.scaleCode=="MOCAB" && type=="number" && f["integer"].toBool()
+            && f["minimum"]==0 && f["maximum"].isDouble() && f["maximum"].toInt()<=5
+            && !f.contains("allowedValues") && !extra) {
+            auto line=qobject_cast<QLineEdit*>(editor);
+            editor=new QWidget;
+            auto options=new QHBoxLayout(editor);
+            options->setContentsMargins(0,0,0,0);
+            line->setFixedWidth(50);
+            line->setPlaceholderText("分值");
+            options->addWidget(line);
+            for (int n=0;n<=f["maximum"].toInt();++n) {
+                auto value=QString::number(n);
+                auto option=new QPushButton(value);
+                option->setFixedWidth(34);
+                option->setCheckable(true);
+                option->setFocusPolicy(Qt::NoFocus);
+                option->setChecked(line->text()==value);
+                options->addWidget(option);
+                QObject::connect(line,&QLineEdit::textChanged,option,[=](QString s){option->setChecked(s==value);});
+                QObject::connect(option,&QPushButton::clicked,line,[=]{
+                    line->setText(value);
+                    option->setChecked(true);
+                    line->setFocus();
+                    line->selectAll();
+                });
+            }
+            options->addStretch();
+            editors[id]=editor;
+        }
         if (type=="choice" || (type=="number" && f.contains("sourceOptions"))) label->setText(label->text()+"\n"+f["sourceOptions"].toString());
         const bool group=input.scaleCode=="MOCAB" && (id.startsWith("4-") || id.startsWith("6-") || id.startsWith("9-"));
         if (!group && !f.contains("parts") && (extra || type!="multiChoice")) {
@@ -234,6 +477,8 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
             auto row=new QHBoxLayout(wrapper);
             row->setContentsMargins(0,0,0,0);
             auto state=new QComboBox;
+            state->setFixedWidth(124);
+            state->setAccessibleName(display+" 答题状态");
             state->addItem("正常录入");
             const QStringList states={"blank","unknown","not_tested","not_checked","not_obtained","not_applicable",
                 "na","skipped","refused","unable","no_informant","informant_refused"};
@@ -258,6 +503,46 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
         } else grid->addRow(label,editor);
     }
     refresh();
+    ready=true;
+    if (!readOnly) {
+        for (auto line:body->findChildren<QLineEdit*>()) {
+            QObject::connect(line,&QLineEdit::returnPressed,&dialog,[line,body]{
+                auto w=line->nextInFocusChain();
+                while (w!=line) {
+                    if (body->isAncestorOf(w) && w->isEnabled() && w->isVisible()
+                        && (w->focusPolicy()&Qt::TabFocus) && qobject_cast<QLineEdit*>(w)) {
+                        w->setFocus();
+                        static_cast<QLineEdit*>(w)->selectAll();
+                        break;
+                    }
+                    w=w->nextInFocusChain();
+                }
+            });
+        }
+    }
+    QObject::connect(date,&QDateEdit::dateChanged,&dialog,refresh);
+    for (auto box:body->findChildren<QCheckBox*>())
+        QObject::connect(box,&QCheckBox::clicked,&dialog,[&]{dialog.dirty=true;refresh();});
+    auto locate=[&](QWidget *w) {
+        if (!w) return;
+        scroll->ensureWidgetVisible(w,10,80);
+        if (w->focusPolicy()!=Qt::NoFocus) w->setFocus();
+        else for (auto child:w->findChildren<QWidget*>())
+            if (child->isEnabled() && child->focusPolicy()!=Qt::NoFocus) { child->setFocus(); break; }
+    };
+    QObject::connect(next,&QPushButton::clicked,&dialog,[&,last=QString()]() mutable {
+        if (missing.isEmpty()) return;
+        last=missing[(missing.indexOf(last)+1)%missing.size()];
+        locate(editors.value(last));
+    });
+    QObject::connect(sections,&QComboBox::activated,&dialog,[=](int i){
+        scroll->verticalScrollBar()->setValue(anchors.at(i)->y());
+    });
+    QObject::connect(scroll->verticalScrollBar(),&QScrollBar::valueChanged,&dialog,[=](int y){
+        int i=0;
+        while (i+1<anchors.size() && anchors[i+1]->y()<=y+4) ++i;
+        sections->setCurrentIndex(i);
+    });
     QObject::connect(find,&QLineEdit::returnPressed,&dialog,[&,position=-1,previous=QString()]() mutable {
         const auto term=find->text().trimmed();
         if (term.isEmpty()) return;
@@ -267,18 +552,24 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
             position=(position+1)%locations.size();
             if (!locations[position].first.contains(term,Qt::CaseInsensitive)) continue;
             scroll->ensureWidgetVisible(locations[position].second,20,90);
-            progress->setText(locations[position].first.left(78));
+            message->setText(locations[position].first.left(78)); message->show();
             return;
         }
-        progress->setText("未找到对应题目");
+        message->setText("未找到对应题目"); message->show();
     });
     if (readOnly) body->setEnabled(false);
     auto actions=new QDialogButtonBox(QDialogButtonBox::Close);
-    layout->addWidget(actions);
+    actions->button(QDialogButtonBox::Close)->setText(readOnly?"关闭":"取消");
+    bottom->addWidget(actions);
     QObject::connect(actions,&QDialogButtonBox::rejected,&dialog,&QDialog::reject);
     if (!readOnly) for (auto mode:{SaveMode::Draft,SaveMode::Submit}) {
         if (input.expectedRevision>0 && mode==SaveMode::Draft) continue;
         auto button=actions->addButton(mode==SaveMode::Draft?"保存草稿":"正式提交",QDialogButtonBox::ActionRole);
+        if (mode==SaveMode::Submit) {
+            button->setObjectName("primary");
+            button->style()->unpolish(button);
+            button->style()->polish(button);
+        }
         QObject::connect(button,&QPushButton::clicked,&dialog,[&,mode] {
             input.assessmentDate=date->date();
             for (auto it=editors.begin();it!=editors.end();++it)
@@ -287,6 +578,18 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
                 if (it.key().startsWith("paper.") && answer.isNull()) input.answers.remove(it.key());
                 else input.answers[it.key()]=answer;
             }
+            auto checked=validateAssessmentAnswers(input.scaleCode,input.scaleVersion,input.answers,mode);
+            if (!checked.ok()) {
+                auto err=checked.fieldErrors.value(0);
+                locate(editors.value(err.field.section('.',1)));
+                message->setText(err.message.isEmpty()?checked.message:err.message);
+                message->show();
+                return;
+            }
+            if (mode==SaveMode::Submit && QMessageBox::question(&dialog,"确认提交",
+                person.name+"  ·  "+hospital+"  ·  "+input.scaleCode+"  ·  "+date->text()+
+                (input.expectedRevision>0?"\n确认更正这份已提交记录？":"\n提交后将转为只读，修改需走更正流程。"),
+                QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) return;
             auto result=service.saveAssessment(input,mode);
             if (result.ok()) { dialog.accept(); return; }
             QString message=result.message;
@@ -299,11 +602,40 @@ void editForm(QWidget *owner, IRecordService &service, AssessmentInput input, bo
             QMessageBox::warning(&dialog,"保存失败",message);
         });
     }
-    for (auto button:actions->findChildren<QPushButton*>()) {
-        button->setAutoDefault(false);
-        button->setDefault(false);
-    }
+
+    QString switchTo;
+    QObject::connect(nav,&QListWidget::itemActivated,&dialog,[&](QListWidgetItem *item) {
+        auto code=item->data(Qt::UserRole).toString();
+        if (code.isEmpty() || code==input.scaleCode) return;
+        if (QMessageBox::question(&dialog,"切换量表",
+            "为 "+person.name+" 新建 "+code+" 评估？"+(dialog.dirty?QString("\n当前未保存的修改将丢失。"):QString()),
+            QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) {
+            nav->setCurrentItem(current);
+            return;
+        }
+        switchTo=code;
+        dialog.accept();
+    });
+    for (auto button:dialog.findChildren<QPushButton*>()) button->setAutoDefault(false);
     dialog.exec();
+    return switchTo;
+}
+
+void editForm(QWidget *owner,IRecordService &service,AssessmentInput input,bool readOnly)
+{
+    while (true) {
+        auto code=runEditor(owner,service,input,readOnly);
+        if (code.isEmpty()) return;
+        auto scales=owner->findChild<QComboBox*>("entryScale");
+        scales->setCurrentIndex(scales->findData(code));
+        AssessmentInput fresh;
+        fresh.patientId=input.patientId;
+        fresh.hospitalId=input.hospitalId;
+        fresh.scaleCode=code;
+        fresh.scaleVersion="1.0";
+        input=fresh;
+        readOnly=false;
+    }
 }
 }
 
@@ -334,7 +666,7 @@ QWidget *createEntry(QWidget *parent,IRecordService &service)
         auto d=definition(dir.filePath(name));
         scale->addItem(d["scaleCode"].toString()+"   "+d["title"].toString(),d["scaleCode"].toString());
     }
-    scale->setCurrentIndex(scale->findData("SCD"));
+    scale->setCurrentIndex(scale->findData("MOCAB"));
     auto update=[=,&service] {
         history->clear();
         start->setEnabled(patient->currentIndex()>=0);
