@@ -44,6 +44,9 @@ QString editPatient(QWidget *parent,IRecordService &records,QString site,QString
     form->addRow(actions);
     QObject::connect(actions,&QDialogButtonBox::rejected,&d,&QDialog::reject);
     QObject::connect(save,&QPushButton::clicked,&d,[&]{
+        if(name->text().trimmed().isEmpty()){
+            QMessageBox::warning(&d,"必填项未填","请填写姓名后再保存。");return;
+        }
         PatientInput input{id,site,number->text(),name->text(),Sex(sex->currentIndex()),
             birth->date()==birth->minimumDate()?QDate():birth->date()};
         auto result=records.savePatient(input);

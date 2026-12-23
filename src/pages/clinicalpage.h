@@ -78,7 +78,7 @@ class ClinicalPage final : public QWidget {
         for(auto &f:plans)if(f.outcome.isEmpty() && f.due<=limit)++soon;
         head->addWidget(text(today));
         action(head,"刷新",[this]{route(5);});
-        action(head,"患者建档与评估",[this]{route(0);},"primary");
+        if(Access::edit())action(head,"患者建档与评估",[this]{route(0);},"primary");
         auto metrics=new QHBoxLayout;metrics->setSpacing(1);body->addLayout(metrics);
         auto metric=[&](QString name,int n,int index,QString filter={}){
             auto b=action(metrics,name+"\n"+QString::number(n),[this,index,filter]{
@@ -139,7 +139,7 @@ class ClinicalPage final : public QWidget {
         if(d.exec())route(6);
     }
     void followups(QString mode){
-        action(head,"预约随访",[this]{schedule();},"primary")->setEnabled(Access::edit());
+        if(Access::edit())action(head,"预约随访",[this]{schedule();},"primary");
         auto filter=new QComboBox;filter->addItems({"全部随访","七天内及逾期","待到诊","已到诊","已取消"});head->insertWidget(2,filter);
         auto list=flow.plans();auto g=grid({"患者","预约日期","责任人","状态","备注"});body->addWidget(g,1);
         int focus=-1;
@@ -192,6 +192,7 @@ class ClinicalPage final : public QWidget {
         if(Access::enforced){
             role->clear();role->addItem(Access::role());
             role->setEnabled(false);
+            role->setVisible(false);
         }
         auto layout=new QHBoxLayout;body->addLayout(layout,1);
         auto g=grid({"患者","评估日期","类型","状态"});layout->addWidget(g,1);
@@ -222,8 +223,8 @@ class ClinicalPage final : public QWidget {
         auto back=action(actions,"退回所选表",[=]{decide("returned");});
         auto archive=action(actions,"正式归档",[=]{decide("archived");},"primary");
         auto fix=action(actions,"授权更正所选表",[=]{decide("correction");});
-        if(Access::enforced && Access::role()!="审核医生"){
-            for(auto b:{pass,back,archive,fix})b->setDisabled(true);
+        const bool canDecide=!(Access::enforced && Access::role()!="审核医生");
+        if(!canDecide){
             note->setReadOnly(true);note->setPlaceholderText("审核归档需使用审核医生账号登录");
         }
         auto modify=action(actions,"返回任务修改",[this]{route(1);});
@@ -235,8 +236,8 @@ class ClinicalPage final : public QWidget {
             auto t=list.at(n);task=t.id;patient=t.patient;
             title->setText(t.name+"   "+t.number+"    "+state(t));
             for(auto &i:t.items)items->addItem(i.input.scaleCode+"   "+ScaleCatalog::resolve(i.input.scaleCode)["title"].toString(),i.input.scaleCode);
-            view->show();pass->setVisible(t.state=="pending");back->setVisible(t.state=="pending");
-            archive->setVisible(t.state=="approved");fix->setVisible(t.state=="archived");
+            view->show();pass->setVisible(canDecide && t.state=="pending");back->setVisible(canDecide && t.state=="pending");
+            archive->setVisible(canDecide && t.state=="approved");fix->setVisible(canDecide && t.state=="archived");
             modify->setVisible(t.state=="open");report->setVisible(t.state=="archived");
             guard([&]{log->setPlainText(flow.trail(t.id).join("\n\n"));});
         };

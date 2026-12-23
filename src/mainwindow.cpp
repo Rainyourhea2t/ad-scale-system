@@ -71,6 +71,21 @@ class Desk final:public QWidget {
     QLabel *reviewNote=textNote();
     static QLabel *textNote(){auto l=label({},"hint");l->setWordWrap(true);return l;}
     QList<Task> rows;
+    struct NavGroup { QPushButton* header; QList<int> pages; bool open=true; };
+    QList<NavGroup> navGroups;
+    QLineEdit *navFind=nullptr;
+    void applyNavFilter(){
+        const QString key=navFind?navFind->text().trimmed():QString();
+        for(auto &g:navGroups){
+            bool any=false;
+            for(int i:g.pages){auto b=nav->button(i);
+                if(b && (key.isEmpty() || b->text().contains(key,Qt::CaseInsensitive))) any=true;}
+            if(!key.isEmpty() && any) g.open=true;
+            g.header->setVisible(key.isEmpty() || any);
+            for(int i:g.pages) if(auto b=nav->button(i))
+                b->setVisible(g.open && (key.isEmpty() || b->text().contains(key,Qt::CaseInsensitive)));
+        }
+    }
     Session session() const{return {Access::enforced?Access::login:"local",site->currentData().toString(),!demo};}
     Workflow workflow() const{return Workflow(session());}
     template<class F> void attempt(F fn){
@@ -95,7 +110,9 @@ class Desk final:public QWidget {
         }
         if(patients->rowCount())patients->selectRow(focus);
         showPerson();
-        feedback->setText(result.ok()?QString("本院患者   %1 人     ·     双击档案可编辑资料").arg(patients->rowCount()):result.message);
+        feedback->setText(!result.ok()?result.message:patients->rowCount()?
+            QString("本院患者   %1 人     ·     双击档案可编辑资料").arg(patients->rowCount()):
+            QString("暂无患者档案     ·     点右上「＋ 新建患者」开始建档"));
     }
     void showPerson(){
         auto id=selected(patients);if(patient!=id)taskId.clear();patient=id;
@@ -179,7 +196,8 @@ class Desk final:public QWidget {
         });
         if(!rows.isEmpty())tasks->selectRow(focus);
         showParts();
-        feedback->setText((taskFilter=="working"?"进行中    ":taskFilter=="waiting"?"待评估    ":"")+QString("共 %1 项任务     ·     待审核内容仅保存在本地，尚未发布到公共库").arg(rows.size()));
+        feedback->setText(rows.isEmpty()?QString("暂无评估任务     ·     回「患者档案」选中患者后点「创建评估任务」"):
+            (taskFilter=="working"?"进行中    ":taskFilter=="waiting"?"待评估    ":"")+QString("共 %1 项任务     ·     待审核内容仅保存在本地，尚未发布到公共库").arg(rows.size()));
     }
     void showParts(){
         reviewNote->clear();parts->clear();open->setEnabled(false);send->setEnabled(false);person->setText("请选择任务");
@@ -214,8 +232,12 @@ class Desk final:public QWidget {
         if(!permitted(index))return;
         taskFilter=filter;
         if(index<8 || filter=="all")recordId.clear();
-        sites();feedback->clear();
+        sites();feedback->setText("正在加载「"+titles[index]+"」…");
+        if(auto c=findChild<QLabel*>("crumb"))c->setText("   /   "+titles[index]);
         if(nav->button(index))nav->button(index)->setChecked(true);
+        for(auto &g:navGroups) if(g.pages.contains(index)){g.open=true;break;}
+        applyNavFilter();
+        QApplication::processEvents();
         if(index>=11){
             feedback->setText(index==11?"研究范围按左侧机构多选及当前授权确定，导出时重新校验。":"管理员视图    /    全部机构");
             auto old=console;console=Research::page(index);pages->addWidget(console);pages->setCurrentWidget(console);
@@ -255,7 +277,8 @@ public:
         auto top=new QFrame;top->setObjectName("topbar");auto bar=new QHBoxLayout(top);
         bar->setContentsMargins(18,10,22,10);bar->setSpacing(18);
         auto collapse=button("导航","menu");bar->addWidget(collapse);
-        bar->addWidget(label("AD   临床认知评估管理平台","brand"));bar->addStretch();
+        bar->addWidget(label("AD   临床认知评估管理平台","brand"));
+        auto crumb=label({},"crumb");bar->addWidget(crumb);bar->addStretch();
         sites();site->setMinimumWidth(184);site->setObjectName("site");
         bar->addWidget(site);bar->addWidget(label(demo?"只读演示":Access::enforced?Access::login+" · "+Access::role():"本地评估员","user"));
         root->addWidget(top);
@@ -263,12 +286,46 @@ public:
         auto rail=new QFrame;rail->setFixedWidth(184);rail->setObjectName("rail");
         auto links=new QVBoxLayout(rail);links->setContentsMargins(10,20,10,16);
         links->setSpacing(5);
+        navFind=new QLineEdit;navFind->setPlaceholderText("查找功能");navFind->setClearButtonEnabled(true);
+        links->addWidget(navFind);
+        const QStringList groupColors{"#14757b","#3264a8","#7b5296","#b5722a","#4a6273"};
+        auto addGroup=[&](QString name){
+            int gi=navGroups.size();
+            auto header=button("");links->addWidget(header);
+            NavGroup ng;
+            ng.header=header;
+            navGroups.append(ng);
+            auto refresh=[=]{
+                header->setText((navGroups[gi].open?"▾  ":"▸  ")+name);
+                header->setStyleSheet(QString(
+                    "QPushButton{text-align:left;padding:12px 12px 4px;border:none;background:transparent;"
+                    "color:%1;font-size:12px;font-weight:600;}"
+                    "QPushButton:hover{background:#f4f8f9;}").arg(groupColors[gi]));
+            };
+            refresh();
+            connect(header,&QPushButton::clicked,this,[=]{navGroups[gi].open=!navGroups[gi].open;refresh();applyNavFilter();});
+        };
         for(int i:{5,0,1,6,3,7,4,8,9,10,2,11,12,13,14,15,16}){
             if(!permitted(i))continue;
-            if(i==11 || i==13)links->addWidget(label(i==11?"科研与质控":"系统管理","group"));
-            if(i==5 || i==3 || i==8)links->addWidget(label(i==5?"临床工作台":i==3?"量表评估中心":"临床结果与数据","group"));
+            if(i==5)addGroup("临床工作台");
+            if(i==3)addGroup("量表评估中心");
+            if(i==8)addGroup("临床结果与数据");
+            if(i==11)addGroup("科研与质控");
+            if(i==13)addGroup("系统管理");
             auto b=button(titles[i],"nav");b->setCheckable(true);links->addWidget(b);nav->addButton(b,i);
+            const QString col=groupColors.at(qMax(0,qMin(navGroups.size()-1,groupColors.size()-1)));
+            b->setStyleSheet(QString(
+                "QPushButton#nav{text-align:left;padding:7px 14px;border:none;border-radius:5px;color:#213e50;}"
+                "QPushButton#nav:hover{background:#f0f5f6;}"
+                "QPushButton#nav:checked{margin-left:10px;margin-right:8px;background:%1;color:white;"
+                "border-radius:5px;font-weight:600;}").arg(col));
+            if(!navGroups.isEmpty())navGroups.last().pages.append(i);
         }
+        connect(navFind,&QLineEdit::textChanged,this,[this]{applyNavFilter();});
+        connect(navFind,&QLineEdit::returnPressed,this,[this]{
+            for(int i=0;i<17;++i){auto b=nav->button(i);if(b && b->isVisible()){go(i);return;}}
+        });
+        applyNavFilter();
         links->addStretch();links->addWidget(label("统一结果库   v1.0.0","hint"));
         auto scroll=new QScrollArea;scroll->setFrameShape(QFrame::NoFrame);scroll->setWidget(rail);
         scroll->setWidgetResizable(true);scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);scroll->setFixedWidth(186);
@@ -300,7 +357,7 @@ public:
         patients->setObjectName("patientTable");
         right->addWidget(label("患者详情","hint"));right->addWidget(detail);right->addWidget(info);
         right->addWidget(modify);right->addWidget(start);
-        for(auto b:{create,modify,start})b->setEnabled(Access::edit());
+        for(auto b:{create,modify,start})b->setVisible(Access::edit());
         auto past=button("查看历史与报告");right->addWidget(past);
         connect(past,&QPushButton::clicked,this,[this]{if(!patient.isEmpty())go(8);});
         right->addSpacing(6);

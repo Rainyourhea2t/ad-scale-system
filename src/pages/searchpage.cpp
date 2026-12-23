@@ -23,6 +23,7 @@
 #include <QJsonArray>
 #include <QSaveFile>
 #include "storage/unified/writer.h"
+#include "storage/workflow.h"
 using namespace AdScale;
 
 static QJsonArray publicResults(const QList<Assessment> &records,int &details)
@@ -283,6 +284,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     useFrom_->setEnabled(ready);
     useTo_->setEnabled(ready);
     searchButton_->setEnabled(ready);
+    importButton_->setVisible(!demo);
     importButton_->setEnabled(ready && !demo);
     setExportEnabled(false);
     detailButton_->setEnabled(false);
@@ -335,7 +337,8 @@ bool SearchPage::refresh()
 
     QMap<QString, QString> scales;
     for (const auto& assessment : *assessments.data) {
-        scales.insert(assessment.scaleCode, assessment.scaleCode);
+            scales.insert(assessment.scaleCode,
+            assessment.scaleCode+"   "+ScaleCatalog::resolve(assessment.scaleCode)["title"].toString());
     }
     fillChoices(patient_, patientChoices);
     fillChoices(hospital_, hospitalNames_);
@@ -430,7 +433,8 @@ void SearchPage::showResults(const QList<Assessment>& records, const Statistics&
     }
     QStringList byScale;
     for (auto it = statistics.countByScale.cbegin(); it != statistics.countByScale.cend(); ++it) {
-        byScale.append(QStringLiteral("%1 %2 份").arg(it.key()).arg(it.value()));
+        byScale.append(QStringLiteral("%1 %2 份")
+        .arg(ScaleCatalog::resolve(it.key())["title"].toString()).arg(it.value()));
     }
     scaleCounts_->setText(byScale.join(QStringLiteral("　")));
     scaleCounts_->setVisible(!byScale.isEmpty());
@@ -445,7 +449,7 @@ void SearchPage::showResults(const QList<Assessment>& records, const Statistics&
                                             : QStringLiteral("未填写"),
             patientNames_.value(record.patientId, record.patientId),
             hospitalNames_.value(record.hospitalId, record.hospitalId),
-            record.scaleCode, record.scaleVersion, statusName(record.status)
+            ScaleCatalog::resolve(record.scaleCode)["title"].toString(), record.scaleVersion, statusName(record.status)
         };
         for (int column = 0; column < values.size(); ++column) {
             auto* item = new QTableWidgetItem(values.at(column));
@@ -476,7 +480,7 @@ void SearchPage::showDetails()
     auto* heading = plainLabel(&dialog);
     heading->setText(QStringLiteral("%1 · %2　%3").arg(
         patientNames_.value(record.patientId, record.patientId),
-        record.scaleCode, statusName(record.status)));
+        ScaleCatalog::resolve(record.scaleCode)["title"].toString(), statusName(record.status)));
     layout->addWidget(heading);
     auto* metadata = plainLabel(&dialog);
     const QString date = record.assessmentDate.isValid()

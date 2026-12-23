@@ -441,7 +441,7 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
             while(q.next()){
                 QStringList line;for(int i=0;i<q.record().count();++i)line<<q.value(i).toString();rows<<line;
             }
-            info->setText(QString("共 %1 条").arg(rows.size()));
+            info->setText(rows.isEmpty()?QStringLiteral("暂无记录"):QString("共 %1 条").arg(rows.size()));
         }
         fill(view,rows);
     };

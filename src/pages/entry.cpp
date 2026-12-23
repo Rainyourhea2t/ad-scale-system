@@ -234,7 +234,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     score->setWordWrap(true);
     side->addWidget(score);
     side->addStretch();
-    auto tip=labelFor(task?"双击左侧量表切换。编辑停止 2 秒后自动暂存。":"目录显示同院最近记录。","muted");
+    auto tip=labelFor(readOnly?"只读复核 · 内容不可修改":(task?"双击左侧量表切换。编辑停止 2 秒后自动暂存。":"目录显示同院最近记录。"),"muted");
     tip->setWordWrap(true);
     side->addWidget(tip);
     if (input.assessmentId.isEmpty() && input.scaleCode=="SCD") {

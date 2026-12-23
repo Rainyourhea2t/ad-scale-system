@@ -7,11 +7,12 @@ inline QString workstationTheme(){
     QMainWindow,QStackedWidget#workspacePages {background:%2}
     QFrame#topbar {background:#163f53}
     QLabel#brand,QLabel#user {color:white}
+    QLabel#crumb {color:#91c5c6;font-size:13px}
     QLabel#brand,QLabel#name {font-size:18px;font-weight:600}
     QLabel#heading {font-size:23px;font-weight:600}
     QLabel#sub {font-size:15px;font-weight:600}
     QLabel#foot {background:white;padding:7px 20px;color:#486674}
-    QLabel#hint,QLabel#group {color:#647b87;font-size:13px}
+    QLabel#hint,QLabel#group {color:#425e70;font-size:13px;font-weight:600}
     QLabel#group {padding:9px 12px 4px}
     QFrame#rail,QFrame#panel {background:white;border:1px solid #dce5e9}
     QLineEdit,QComboBox,QDateEdit,QPushButton {background:white;border:1px solid #cbd9df;border-radius:4px;padding:7px 12px;min-height:19px}
