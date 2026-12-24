@@ -40,8 +40,15 @@ class ClinicalPage final : public QWidget {
         int r=g->rowCount();g->insertRow(r);int col=0;
         for(auto s:values){
             auto item=new QTableWidgetItem(s);item->setToolTip(s);
-            if(s=="待审核" || s=="已归档" || s=="填写中")item->setForeground(QColor("#087879"));
-            if(s=="逾期" || s=="退回修改")item->setForeground(QColor("#ad512b"));
+            QString fg;
+            if(s=="已归档" || s=="待归档")fg="#1b8a4b";
+            else if(s=="填写中" || s=="待提交" || s=="未开始")fg="#2563a8";
+            else if(s=="待审核" || s=="更正中")fg="#d97706";
+            else if(s=="退回修改" || s=="逾期")fg="#d32f2f";
+            if(!fg.isEmpty()){
+                item->setForeground(QColor(fg));
+                auto f=item->font();f.setBold(true);item->setFont(f);
+            }
             g->setItem(r,col++,item);
         }
     }
@@ -80,17 +87,18 @@ class ClinicalPage final : public QWidget {
         action(head,"刷新",[this]{route(5);});
         if(Access::edit())action(head,"患者建档与评估",[this]{route(0);},"primary");
         auto metrics=new QHBoxLayout;metrics->setSpacing(1);body->addLayout(metrics);
-        auto metric=[&](QString name,int n,int index,QString filter={}){
+        auto metric=[&](QString name,int n,int index,QString filter={},QString accent={}){
             auto b=action(metrics,name+"\n"+QString::number(n),[this,index,filter]{
                 if(index==1 || index==7 || index==6){patient.clear();task.clear();}
                 if(!filter.isEmpty())setProperty("filter",filter);
                 route(index);
             },"metric");
             b->setMinimumHeight(66);
+            if(!accent.isEmpty())b->setStyleSheet(QString("QPushButton#metric{border-bottom:3px solid %1;color:%1}").arg(accent));
         };
         metric("本院患者",people.data->size(),0);metric("有效量表",flow.history().size(),8,"all");
-        metric("待评估",waiting,1,"waiting");metric("进行中",editing,1,"working");
-        metric("待审 / 待归档",review,7,"review");metric("近期随访",soon,6,"soon");
+        metric("待评估",waiting,1,"waiting","#2563a8");metric("进行中",editing,1,"working","#2563a8");
+        metric("待审 / 待归档",review,7,"review","#a86420");metric("近期随访",soon,6,"soon","#d32f2f");
         auto split=new QHBoxLayout;body->addLayout(split,1);
         auto left=new QVBoxLayout;split->addLayout(left,1);
         auto tabs=new QHBoxLayout;left->addLayout(tabs);
@@ -104,6 +112,15 @@ class ClinicalPage final : public QWidget {
         });
         connect(g,&QTableWidget::cellDoubleClicked,this,[this,queue](int r,int){auto t=queue.at(r);selectTask(t,t.state=="open"?1:7);});
         left->addWidget(text("双击待办进入对应任务。进行中含待提交及退回项，近期随访含逾期和未来七天。"));
+        auto legend=new QLabel;
+        legend->setTextFormat(Qt::RichText);
+        legend->setWordWrap(true);
+        legend->setText("<span style='color:#425e70'>状态色：</span>"
+            "<span style='color:#1b8a4b'>■ 归档完成</span>　"
+            "<span style='color:#2563a8'>■ 进行中</span>　"
+            "<span style='color:#a86420'>■ 待审／更正</span>　"
+            "<span style='color:#d32f2f'>■ 退回／逾期</span>");
+        left->addWidget(legend);
         auto right=panel(split,330);right->addWidget(text("近期随访","name"));
         auto due=new QListWidget;right->addWidget(due,2);
         for(auto &f:plans)if(f.outcome.isEmpty() && f.due<=limit){
@@ -225,7 +242,7 @@ class ClinicalPage final : public QWidget {
         auto fix=action(actions,"授权更正所选表",[=]{decide("correction");});
         const bool canDecide=!(Access::enforced && Access::role()!="审核医生");
         if(!canDecide){
-            note->setReadOnly(true);note->setPlaceholderText("审核归档需使用审核医生账号登录");
+            note->setReadOnly(true);note->setPlaceholderText(Access::admin()?"审核操作需由本院审核医生执行":"审核归档需使用审核医生账号登录");
         }
         auto modify=action(actions,"返回任务修改",[this]{route(1);});
         auto report=action(right,"查看归档报告",[this]{route(10);});
