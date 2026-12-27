@@ -158,6 +158,7 @@ if(AD_SCALE_BUILD_TESTS)
     add_test(NAME workflow COMMAND record-report-integration-test --workflow)
     set_tests_properties(workflow PROPERTIES TIMEOUT 80 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME entry-flow COMMAND record-report-integration-test --entry)
+    add_test(NAME trial-isolation COMMAND record-report-integration-test --trial-isolation)
     set_tests_properties(entry-flow PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     set_tests_properties(record-report-integration PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)

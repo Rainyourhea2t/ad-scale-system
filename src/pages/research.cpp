@@ -6,6 +6,7 @@
 namespace Research {
 using namespace Access;
 namespace {
+bool demoSession=false;
 QStringList roles{"评估员","审核医生","科研员","管理员"};
 QByteArray derive(QString password,QByteArray salt){
     return QPasswordDigestor::deriveKeyPbkdf2(QCryptographicHash::Sha256,password.toUtf8(),salt,210000,32);
@@ -136,7 +137,13 @@ void guard(QWidget *w,std::function<void()> fn){
     try{fn();}catch(const QString &err){QMessageBox::warning(w,"操作未完成",err);}
 }
 }
-bool authenticate(bool clinic){
+bool confirmOperator(const QString &password){
+    auto q=run("SELECT salt,verifier FROM accounts WHERE login=? AND enabled=1",{login});
+    return q.next() && derive(password,q.value(0).toByteArray())==q.value(1).toByteArray();
+}
+bool isDemoSession(){return demoSession;}
+bool authenticate(bool clinic,bool trial){
+    demoSession=clinic;
     registerVersions();
     bool initial=!run("SELECT 1 FROM accounts").next();
     QDialog d;
@@ -151,7 +158,8 @@ bool authenticate(bool clinic){
     if(initial)secret->setPlaceholderText("至少 10 位");
     if(clinic){
         layout->addRow(new QLabel("虚构演示 · 机构编号 1 至 5\n评估 entry1    审核 review1    科研 study1    管理 admin1\n演示密码 CourseDemo!26"));
-        id->setText("admin1");secret->setText("CourseDemo!26");
+        if(trial)layout->addRow(new QLabel("临时体验 · 正常退出后清理本次数据，另存的导出文件会保留。"));
+        id->setText(trial?"entry1":"admin1");secret->setText("CourseDemo!26");
     }
     auto enter=new QPushButton(initial?"创建管理员并登录":"登录");layout->addRow(enter);
     QObject::connect(enter,&QPushButton::clicked,&d,[&]{guard(&d,[&]{

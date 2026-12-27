@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "demo/clinicdemo.h"
+#include "demo/trialsession.h"
 #include "demo/demorecordservice.h"
 #include "storage/database.h"
 #include "storage/recordservice.h"
@@ -35,8 +36,12 @@ int main(int argc, char* argv[])
     parser.addOption(demoOption);
     parser.addOption(seedDemoOption);
     parser.addOption(QCommandLineOption("clinic-demo","打开独立的虚构临床工作台"));
+    parser.addOption(QCommandLineOption("trial","在临时副本中体验，正常退出时清理"));
     parser.addOption(QCommandLineOption("archive-clinic-demo","将演示库整体移至同目录的时间戳备份，不删除数据"));
     parser.process(app);
+    const bool trial=parser.isSet("trial");
+    if(trial && (parser.optionNames().size()!=1 || !parser.positionalArguments().isEmpty())) return 2;
+    std::unique_ptr<TrialSession> session;
     if(parser.isSet("archive-clinic-demo")){
         if(parser.isSet("clinic-demo") || parser.isSet(seedDemoOption) || parser.isSet(demoOption))return 2;
         const auto path=clinicDemoDirectory();
@@ -46,10 +51,15 @@ int main(int argc, char* argv[])
         mark.close();
         return QDir().rename(path,path+"-backup-"+QDateTime::currentDateTimeUtc().toString("yyyyMMddHHmmsszzz"))?0:4;
     }
-    const bool clinic=parser.isSet("clinic-demo");
+    const bool clinic=trial || parser.isSet("clinic-demo");
     if(clinic){
         if(parser.isSet(seedDemoOption) || parser.isSet(demoOption))return 2;
-        try {openClinicDemo();}
+        try {
+            if(trial){
+                session=std::make_unique<TrialSession>();
+                session->open(clinicDemoDirectory());
+            }else openClinicDemo();
+        }
         catch(const QString &error){
 #ifdef AD_WORKSTATION_TESTS
             if(qEnvironmentVariableIsSet("AD_DEMO_SMOKE")){
@@ -74,7 +84,7 @@ int main(int argc, char* argv[])
     }
 
     if(!demo){
-        try{if(!Research::authenticate(clinic))return 0;}
+        try{if(!Research::authenticate(clinic,trial))return 0;}
         catch(const QString &e){QMessageBox::critical(nullptr,"登录失败",e);return 3;}
     }
     std::unique_ptr<AdScale::IRecordService> records;
@@ -84,7 +94,8 @@ int main(int argc, char* argv[])
         records = std::make_unique<AdScale::RecordService>();
     }
     MainWindow window(nullptr, records.get(), demo);
-    if(clinic) window.setWindowTitle("虚构演示库   /   "+window.windowTitle());
+    if(trial) window.setWindowTitle("临时体验 · 正常退出后清理   /   "+window.windowTitle());
+    else if(clinic) window.setWindowTitle("虚构演示库   /   "+window.windowTitle());
     window.show();
 #ifdef AD_WORKSTATION_TESTS
     if(clinic && qEnvironmentVariableIsSet("AD_DEMO_SMOKE")){

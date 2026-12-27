@@ -1,4 +1,7 @@
 #include "pages/research.h"
+#include "demo/trialsession.h"
+#include "pages/stepentry.h"
+#include "storage/assessmentvalidation.h"
 #include <QFontDatabase>
 #include "mainwindow.h"
 #include "pages/searchpage.h"
@@ -73,9 +76,9 @@ template<typename T> T* byAccessibleName(QWidget& parent, const QString& name)
 QPushButton* button(QWidget& parent, const QString& text)
 {
     for (auto* widget : parent.findChildren<QPushButton*>()) {
-        if (widget->text() == text) return widget;
+        if (widget->text() == text || (widget->objectName()=="nav" && widget->accessibleName()==text)) return widget;
     }
-    throw std::runtime_error("missing action button");
+    throw std::runtime_error(("missing action button: "+text).toStdString());
 }
 
 void verifyIntegration(RecordService& records, const QString& patientId,
@@ -219,6 +222,47 @@ void testEntry(RecordService &records)
     tabs->setCurrentWidget(page);
     auto scale=page->findChild<QComboBox*>("entryScale");
     expect(scale && scale->count()==21,"missing scales");
+    for(bool family:{false,true}){
+        QLineEdit first,second;
+        first.setObjectName("1");second.setObjectName("2");
+        StepEntry::Editors controls{{"1",&first},{"2",&second}};
+        auto answer=[](QLineEdit &line){
+            return line.text().isEmpty()?QJsonValue():QJsonValue(line.text());
+        };
+        StepEntry::Readers read{{"1",[&]{return answer(first);}},{"2",[&]{return answer(second);}}};
+        QString code=family?"FAQ":"ESS";
+        auto fields=ScaleCatalog::resolve(code)["fields"].toArray();
+        fields=QJsonArray{fields[0],fields[1]};
+        StepEntry::Steps view(&window,code,true,true,fields,controls,read,nullptr);
+        expect(view.start(),"guided start");
+        view.show();
+        QApplication::processEvents();
+        expect(!view.isFullScreen() && !(view.windowFlags() & Qt::FramelessWindowHint)
+               && view.width()<=640 && view.height()<=520,"guided dialog size");
+        view.findChild<QPushButton*>("answer-0")->click();
+        button(view,"下一题")->click();
+        for(auto option:view.findChildren<QPushButton*>())
+            if(option->isVisible() && option->objectName()==(family?"answer-NA":"answer-3"))option->click();
+        expect(first.text()=="0" && second.text()==(family?"NA":"3"),"guided mapping");
+        button(view,"上一题")->click();
+        button(view,"清除本题")->click();
+        expect(first.text().isEmpty() && !second.text().isEmpty(),"guided clear");
+        button(view,"交回评估员")->click();
+        expect(!view.isVisible() && view.result()==QDialog::Accepted,"demo handoff");
+        view.show();
+        expect(view.close() && !view.isVisible(),"demo title bar close");
+        StepEntry::Steps formal(&window,code,true,false,fields,controls,read,nullptr);
+        expect(formal.start(),"formal start");
+        formal.show();
+        QTimer::singleShot(0,[]{
+            auto prompt=qobject_cast<QInputDialog*>(QApplication::activeModalWidget());
+            expect(prompt && prompt->textValue().isEmpty(),"formal password must be empty");
+            prompt->reject();
+        });
+        button(formal,"交回评估员")->click();
+        expect(formal.isVisible(),"formal handoff cancelled");
+        formal.hide();
+    }
     for (int index=0;index<scale->count();++index) {
         const auto code=scale->itemData(index).toString();
         qInfo()<<"Testing form"<<code;
@@ -228,12 +272,129 @@ void testEntry(RecordService &records)
             QTimer::singleShot(0,[&] {
                 auto dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
                 if (!dialog) return;
+                if(!submit){
+                    auto open=dialog->findChild<QPushButton*>("guidedEntry");
+                    expect(open && open->isEnabled(),"missing guided action");
+                    for(int pass=0;pass<(code=="SCD"?2:1);++pass){
+                        bool visited=false;
+                        QTimer::singleShot(0,[&]{
+                            auto popup=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                            expect(popup && popup!=dialog && !popup->isFullScreen(),"guided popup");
+                            auto jump=popup->findChild<QComboBox*>("stepJump");
+                            expect(jump,"unified navigation");
+                            auto original=popup->size();
+                            popup->resize(360,325);
+                            QApplication::processEvents();
+                            for(auto name:{"上一题","清除本题","下一题",open->text().contains("医生") || (code=="SCD" && !pass)?"返回量表":"交回评估员"}){
+                                auto action=button(*popup,name);
+                                expect(popup->rect().contains(QRect(action->mapTo(popup,QPoint()),action->size())),"clipped footer");
+                            }
+                            popup->resize(original);
+                            QApplication::processEvents();
+                            if(jump){
+                                expect(jump->count()>1,"empty guided sequence");
+                                if(pass)expect(jump->count()==9,"SCD handoff");
+                                if(code=="EHI")expect(jump->count()==10,"EHI pair count");
+                                if(code=="GDS")expect(jump->count()==15,"GDS raw count");
+                                if(code=="PSQI")expect(jump->count()==19,"PSQI self count");
+                            }
+                            auto choice=[&](QString value){
+                                for(auto b:popup->findChildren<QPushButton*>())
+                                    if(b->isVisible() && b->property("answer").toString()==value){b->click();return true;}
+                                return false;
+                            };
+                            if(code=="EHI"){
+                                expect(choice("1/1"),"EHI both hands");
+                                button(*popup,"清除本题")->click();
+                                expect(dialog->findChild<QLineEdit*>("F11.1.L")->text().isEmpty() &&
+                                       dialog->findChild<QLineEdit*>("F11.1.R")->text().isEmpty(),"EHI clear pair");
+                                expect(choice("2/0"),"EHI choice");
+                                expect(dialog->findChild<QLineEdit*>("F11.1.L")->text()=="2" &&
+                                       dialog->findChild<QLineEdit*>("F11.1.R")->text()=="0","EHI mapping");
+                            }
+                            if(code=="NPI"){
+                                const int initial=jump->count();
+                                jump->activated(jump->findText("1.present"));
+                                auto present=popup->findChild<QLineEdit*>("1.present");
+                                expect(present,"NPI first symptom");
+                                present->setText("1");
+                                expect(jump->count()==initial+4,"NPI expand four");
+                                button(*popup,"下一题")->click();
+                                auto frequency=popup->findChild<QLineEdit*>("1.frequency");
+                                expect(frequency,"NPI frequency");
+                                frequency->setText("2");
+                                button(*popup,"上一题")->click();
+                                present->setText("0");
+                                expect(jump->count()==initial && !frequency->isEnabled(),"NPI collapse");
+                            }
+                            if(code=="ESS"){
+                                for(int n=0;n<8;++n){
+                                    expect(choice(QString::number(n%4)),"ESS rating");
+                                    if(n<7)button(*popup,"下一题")->click();
+                                }
+                                int sum=0;
+                                for(int n=1;n<=8;++n)sum+=dialog->findChild<QLineEdit*>(QString::number(n))->text().toInt();
+                                expect(sum==12,"ESS transfer");
+                                for(int n=0;n<7;++n)button(*popup,"上一题")->click();
+                            }
+                            if(code=="FAQ"){
+                                expect(choice("0"),"FAQ zero");
+                                button(*popup,"下一题")->click();
+                                expect(choice("NA"),"FAQ NA");
+                                expect(dialog->findChild<QLineEdit*>("1")->text()=="0" &&
+                                       dialog->findChild<QLineEdit*>("2")->text()=="NA" &&
+                                       dialog->findChild<QLineEdit*>("3")->text().isEmpty(),"FAQ zero NA blank");
+                                button(*popup,"上一题")->click();
+                            }
+                            if(code=="GDS"){
+                                expect(choice("1") && dialog->findChild<QComboBox*>("paper.gds15.q1")->currentData()=="1"
+                                    && dialog->findChild<QLineEdit*>("1")->text().isEmpty(),"GDS scoring separation");
+                            }
+                            if(code=="SCDQ9" || pass)expect(choice("2"),"D group");
+                            if(code=="RBDSQ")expect(choice("0"),"RBDSQ zero");
+                            if(code=="ECOG")expect(choice("NA"),"ECOG NA");
+                            if(code=="PSQI"){
+                                auto line=popup->findChild<QLineEdit*>();
+                                expect(line,"PSQI time");
+                                line->setText("22:30");
+                                expect(dialog->findChild<QLineEdit*>("1")->text()=="22:30","PSQI mapping");
+                                button(*popup,"清除本题")->click();
+                                expect(line->text().isEmpty() && dialog->findChild<QLineEdit*>("1")->text().isEmpty(),"PSQI clear");
+                                line->setText("22:30");
+                            }
+                            QApplication::processEvents();
+                            for(auto b:popup->findChildren<QPushButton*>()){
+                                if(!b->isVisible() || !b->property("answer").isValid())continue;
+                                auto label=b->findChild<QLabel*>();
+                                expect(label && label->isVisible() && !label->text().isEmpty(),"answer label missing");
+                                expect((label->palette().color(QPalette::WindowText).lightness()>180)==b->isChecked(),"answer contrast");
+                            }
+                            if(qEnvironmentVariableIsSet("AD_CAPTURE"))
+                                popup->grab().save(qEnvironmentVariable("AD_CAPTURE")+code+QString::number(pass)+"-guided.png");
+                            button(*popup,"下一题")->click();
+                            button(*popup,"上一题")->click();
+                            if(jump){
+                                const auto total=jump->count();
+                                for(int n=0;n<total;++n){
+                                    jump->activated(n);
+                                    expect(jump->currentIndex()==n,"question navigation");
+                                }
+                                qInfo()<<"Guided targets"<<code<<pass<<total;
+                            }
+                            visited=true;
+                            popup->close();
+                        });
+                        if(open->menu())open->menu()->actions().at(pass)->trigger();
+                        else open->click();
+                        expect(visited,"guided popup not opened");
+                    }
+                }
                 if (!submit && code=="MOCAB")
                 {
                     dialog->resize(1320,820);
                     for (auto b:dialog->findChildren<QPushButton*>())
                         if (b->text()=="展开摘要") b->click();
-                    button(*dialog,"1")->click();
+                    button(*dialog->findChild<QLineEdit*>("1")->parentWidget(),"1")->click();
                     expect(dialog->findChild<QLineEdit*>("1")->text()=="1","quick score missing");
                     dialog->findChild<QLineEdit*>("3-2")->setText("2");
                     button(*dialog,"定位未填必填项")->click();
@@ -380,6 +541,16 @@ void workflowTest(RecordService &records){
     QTimer::singleShot(0,[&]{
         auto d=QApplication::activeModalWidget();
         auto l=d->findChild<QListWidget*>("scalePicker");
+        auto all=button(*d,"全选"),clear=button(*d,"清空"),save=button(*d,"创建任务");
+        expect(!save->isEnabled() && !clear->isEnabled(),"empty picker");
+        all->click();
+        for(int i=0;i<l->count();++i)expect(l->item(i)->checkState()==Qt::Checked,"select all");
+        expect(!all->isEnabled() && save->isEnabled(),"full picker");
+        l->item(0)->setCheckState(Qt::Unchecked);
+        expect(all->isEnabled() && clear->isEnabled(),"partial picker");
+        clear->click();
+        for(int i=0;i<l->count();++i)expect(l->item(i)->checkState()==Qt::Unchecked,"clear all");
+        expect(!save->isEnabled(),"empty submission");
         for(int i=0;i<l->count();++i)if(i==0 || i==3)l->item(i)->setCheckState(Qt::Checked);
         grab(d,"create");button(*d,"创建任务")->click();
     });
@@ -391,14 +562,24 @@ void workflowTest(RecordService &records){
         auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget());
         d->resize(1320,820);
         for(auto b:d->findChildren<QPushButton*>())if(b->text()=="展开摘要")b->click();
-        auto field=d->findChild<QLineEdit*>("3-2");
-        field->setText("2");
-        QTimer::singleShot(2400,d,[&,d]{
-            auto draft=flow.list({},key).first().items.first();
-            autosaved=draft.input.answers["3-2"]==2;
-            grab(d,"editor");
-            d->reject();
+        QTimer::singleShot(0,d,[&]{
+            auto popup=QApplication::activeModalWidget();
+            auto jump=popup->findChild<QComboBox*>("stepJump");
+            expect(jump,"missing guided task picker");
+            jump->activated(jump->findText("3-2"));
+            auto field=popup->findChild<QLineEdit*>("3-2");
+            expect(field,"missing guided task field");
+            field->setText("2");
+            QTimer::singleShot(2400,popup,[&,popup]{
+                auto draft=flow.list({},key).first().items.first();
+                autosaved=draft.input.answers["3-2"]==2;
+                popup->close();
+            });
         });
+        d->findChild<QPushButton*>("guidedEntry")->click();
+        expect(d->findChild<QLineEdit*>("3-2")->text()=="2","task control not restored");
+        grab(d,"editor");
+        d->reject();
     });
     button(w,"打开量表")->click();expect(autosaved,"autosave failed");
     bool switched=false;
@@ -572,6 +753,60 @@ int main(int argc, char* argv[])
         QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyhbd.ttc");
     }
     try {
+        if(app.arguments().contains("--trial-isolation")){
+            QTemporaryDir root;
+            expect(root.isValid(),"trial test directory");
+            const auto source=root.filePath("clinic-demo-v3");
+            const auto db=source+"/ad-scale.db";
+            qputenv("AD_SCALE_DATA_DIR",root.filePath("must-not-exist").toUtf8());
+            QString previous;
+            {
+                TrialSession trial;
+                trial.open(source);
+                previous=trial.path();
+                expect(!QFileInfo::exists(source),"created persistent demo");
+                auto q=Access::run("SELECT count(*) FROM tasks");
+                expect(q.next() && q.value(0).toInt()==600,"temporary seed");
+                q.finish();
+                QSqlDatabase::database("adscale").close();
+                expect(QDir().mkpath(source) && QFile::copy(previous+"/ad-scale.db",db),"fixture");
+            }
+            expect(!QFileInfo::exists(previous),"seed cleanup");
+            QFile mark(source+"/fixture-v1");
+            expect(mark.open(QIODevice::WriteOnly) && mark.write("AD-course-1")==11,"marker");
+            mark.close();
+            auto bytes=[&]{
+                QFile f(db);
+                expect(f.open(QIODevice::ReadOnly),"read fixture");
+                return f.readAll();
+            };
+            const auto before=bytes();
+            for(int i=0;i<2;++i){
+                {
+                    TrialSession trial;
+                    trial.open(source);
+                    previous=trial.path();
+                    expect(QSqlDatabase::database("adscale").databaseName()==previous+"/ad-scale.db","unexpected path");
+                    auto q=Access::run("SELECT count(*) FROM accounts WHERE login='entry1' AND enabled=1");
+                    expect(q.next() && q.value(0).toInt()==1,"previous changes leaked");
+                    q.finish();
+                    expect(Access::run("UPDATE accounts SET enabled=0 WHERE login='entry1'").numRowsAffected()==1,"trial write");
+                }
+                expect(!QFileInfo::exists(previous) && bytes()==before,"snapshot cleanup or source changed");
+            }
+            QFile journal(db+"-journal");
+            expect(journal.open(QIODevice::WriteOnly),"journal fixture");
+            journal.close();
+            for(int i=0;i<2;++i){
+                bool stopped=false;
+                try { TrialSession trial; previous=trial.path(); trial.open(source); }
+                catch(const QString &){stopped=true;}
+                expect(stopped && !QFileInfo::exists(previous),"unsafe snapshot accepted");
+                if(!i)expect(journal.remove() && mark.remove(),"remove test marker");
+            }
+            expect(!QFileInfo::exists(root.filePath("must-not-exist")) && bytes()==before,"persistent write");
+            return 0;
+        }
         if(app.arguments().contains("--upgrade-fixture")){
             QTemporaryDir db;
             expect(db.isValid() && QFile::copy(app.arguments().last(),db.filePath("ad-scale.db")),"fixture copy");

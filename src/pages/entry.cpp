@@ -4,6 +4,8 @@
 #include "storage/assessmentvalidation.h"
 #include <cmath>
 #include "entry_style.h"
+#include "guidedentry.h"
+#include "stepentry.h"
 using namespace AdScale;
 
 namespace {
@@ -246,6 +248,20 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         layout->addWidget(new QLabel("N7 合计保存在本地。左右栏分别录入 0–12 的正确数，系统不拆分合计。"));
     if (input.scaleCode=="ECOG")
         layout->addWidget(new QLabel("平均分保存在本地，表内总分按纸表另填。"));
+    if(task && !readOnly){
+        QStringList overlaps;
+        for(const auto &part:task->items){
+            auto code=part.input.scaleCode;
+            if((input.scaleCode=="SCD" && (code=="SCDQ9" || code=="HAMD17")) ||
+               (code=="SCD" && (input.scaleCode=="SCDQ9" || input.scaleCode=="HAMD17")))
+                overlaps << code;
+        }
+        if(!overlaps.isEmpty())
+            layout->addWidget(labelFor("重复录入提醒 · 同一任务中的 "+overlaps.join("、")+
+                " 与本表有重叠题目，请先核对测评来源。各表答案独立保存。","error"));
+    }
+    if (input.scaleCode=="FAQ")
+        layout->addWidget(new QLabel("患者与知情者共同填写。0 独立完成 · 1 需指导 · 2 部分依赖 · 3 完全依赖 · NA 不适用或从不做。"));
     if (input.scaleCode=="ESS")
         layout->addWidget(new QLabel("八项情境分写入公共库，手工总分保存在本地。"));
     if (input.scaleCode=="BNT")
@@ -290,6 +306,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     bool ready=false;
     QStringList missing;
     QTimer autosave;
+    QPointer<StepEntry::Steps> steps;
     autosave.setSingleShot(true);
     auto refresh = [&] {
         if (ready) { dialog.dirty=true; message->hide(); if(task && !readOnly) autosave.start(2000); }
@@ -337,6 +354,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         }
         score->setVisible(!scoring.isEmpty());
         score->setText(scoring.trimmed());
+        if(steps)steps->updateProgress();
         progress->setText(QString("%1    ·    已录 %2 / %3 项     * 必填剩余 %4 项")
             .arg(readOnly?"只读":dialog.dirty?"未保存":state).arg(filled).arg(total).arg(missing.size()));
     };
@@ -505,7 +523,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
 
         editor->setAccessibleName(label->text());
         label->setBuddy(editor);
-        if ((input.scaleCode=="MOCAB" || input.scaleCode=="MMSE") && type=="number" && f["integer"].toBool()
+        if (QStringList{"MOCAB","MMSE","ESS","FAQ"}.contains(input.scaleCode) && type=="number" && f["integer"].toBool()
             && f["minimum"]==0 && f["maximum"].isDouble() && f["maximum"].toInt()<=5
             && !f.contains("allowedValues") && !extra) {
             auto line=qobject_cast<QLineEdit*>(editor);
@@ -515,8 +533,9 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             line->setFixedWidth(50);
             line->setPlaceholderText("分值");
             options->addWidget(line);
-            for (int n=0;n<=f["maximum"].toInt();++n) {
-                auto value=QString::number(n);
+            const int maximum=f["maximum"].toInt();
+            for (int n=0;n<=maximum+int(f["allowNA"].toBool());++n) {
+                auto value=n>maximum?QString("NA"):QString::number(n);
                 auto option=new QPushButton(value);
                 option->setMinimumWidth(44);
                 option->setMinimumHeight(38);
@@ -634,7 +653,17 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 else input.answers[it.key()]=answer;
             }
     };
+    auto checkDate=[&]{
+        if(person.birthDate.isValid() && date->date()<person.birthDate){
+            date->setFocus();
+            message->setText("评估日期早于患者出生日期，请核对。");
+            message->show();
+            return false;
+        }
+        return true;
+    };
     auto persist=[&](bool finish){
+        if(finish && !checkDate())return false;
         autosave.stop();
         collect();
         TaskItem candidate=*slotItem;
@@ -655,6 +684,48 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         }
     }
     auto actions=new QDialogButtonBox(QDialogButtonBox::Close);
+    if(!readOnly){
+        auto code=input.scaleCode;
+        auto guided=actions->addButton(StepEntry::caption(code),QDialogButtonBox::ActionRole);
+        guided->setObjectName("guidedEntry");
+        auto openSteps=[&,code](bool patient){
+            if(code=="ESS" || code=="FAQ"){
+                for(int n=1;n<=(code=="FAQ"?10:8);++n){
+                    const auto id=QString::number(n);
+                    if(!readers.contains(id) || readers[id]().isObject()){
+                        message->setText("请先核对第 "+id+" 项的答题状态。自填模式仅支持正常录入。");
+                        message->show();
+                        locate(editors.value(id));
+                        return;
+                    }
+                }
+            }
+            {
+                StepEntry::Steps page(&dialog,code,patient,Research::isDemoSession() || !Access::enforced,
+                                      fields,editors,readers,grid);
+                if(!page.start()){
+                    message->setText("当前没有可直接填写的题目，请核对适用条件和答题状态。");
+                    message->show();
+                    return;
+                }
+                steps=&page;
+                page.exec();
+                steps=nullptr;
+            }
+            if(task && dialog.dirty && !persist(false))return;
+            QString note=task?"已返回量表，请核对回答和未填项。":"已返回量表，请核对后保存草稿或提交。";
+            if(code=="GDS")note+=" 患者原答与评分分开记录，请按纸表核对各项评分。";
+            if(code=="PSQI")note+=" 请核对同伴观察、文字补录和因子评分。";
+            message->setText(note);
+            message->show();
+        };
+        if(code=="SCD"){
+            auto menu=new QMenu(guided);
+            menu->addAction("医生分段录入",&dialog,[openSteps]{openSteps(false);});
+            menu->addAction("患者自填 D 组（SCD-Q9）",&dialog,[openSteps]{openSteps(true);});
+            guided->setMenu(menu);
+        }else QObject::connect(guided,&QPushButton::clicked,&dialog,[openSteps,code]{openSteps(StepEntry::respondent(code));});
+    }
     actions->button(QDialogButtonBox::Close)->setText(readOnly?"关闭":task?"保存并退出":"取消");
     bottom->addWidget(actions);
     QObject::connect(actions,&QDialogButtonBox::rejected,&dialog,&QDialog::reject);
@@ -668,10 +739,28 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             button->style()->polish(button);
         }
         QObject::connect(button,&QPushButton::clicked,&dialog,[&,mode] {
+            if(mode==SaveMode::Submit && !checkDate())return;
             collect();
             auto checked=validateAssessmentAnswers(input.scaleCode,input.scaleVersion,input.answers,mode);
             if (!checked.ok()) {
-                auto err=checked.fieldErrors.value(0);
+                int row=0;
+                if(checked.fieldErrors.size()>1){
+                    QDialog issues(&dialog);
+                    issues.setWindowTitle(QString("发现 %1 项问题 · 选择一项定位").arg(checked.fieldErrors.size()));
+                    auto box=new QVBoxLayout(&issues);
+                    auto list=new QListWidget;
+                    for(const auto &problem:checked.fieldErrors)list->addItem(problem.message);
+                    list->setCurrentRow(0);
+                    box->addWidget(list);
+                    auto go=new QPushButton("定位并修改");
+                    box->addWidget(go);
+                    QObject::connect(go,&QPushButton::clicked,&issues,&QDialog::accept);
+                    QObject::connect(list,&QListWidget::itemActivated,&issues,&QDialog::accept);
+                    issues.resize(640,360);
+                    if(!issues.exec())return;
+                    row=list->currentRow();
+                }
+                auto err=checked.fieldErrors.value(row);
                 locate(editors.value(err.field.section('.',1)));
                 message->setText(err.message.isEmpty()?checked.message:err.message);
                 message->show();

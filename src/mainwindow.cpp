@@ -167,21 +167,54 @@ class Desk final:public QWidget {
         auto preset=new QComboBox;preset->addItem("手动选择");
         auto map=workflow().templates();preset->addItems(map.keys());
         form->addRow("量表组合",preset);layout->addLayout(form);
-        auto title=label("选择量表    ·    组合仅用于录入，不代表诊疗方案","hint");layout->addWidget(title);
+        auto row=new QHBoxLayout;
+        row->addWidget(label("选择量表 · 组合仅用于录入，不代表诊疗方案","hint"));
+        row->addStretch();
+        auto count=label("","hint");
+        count->setObjectName("scaleCount");
+        row->addWidget(count);
+        auto all=button("全选"),clear=button("清空");
+        for(auto b:{all,clear}){
+            b->setAutoDefault(false);
+            b->setStyleSheet("QPushButton{padding:3px 8px;color:#086c70} QPushButton:disabled{color:#83959e}");
+            row->addWidget(b);
+        }
+        layout->addLayout(row);
         auto list=new QListWidget;list->setObjectName("scalePicker");layout->addWidget(list,1);
         for(auto code:ScaleCatalog::codes()){
             if(!Access::active(code,"1.0"))continue;
             auto item=new QListWidgetItem(code+"     "+ScaleCatalog::resolve(code)["title"].toString(),list);
             item->setData(Qt::UserRole,code);item->setCheckState(Qt::Unchecked);
         }
-        connect(preset,&QComboBox::currentIndexChanged,&d,[&]{
-            for(int i=0;i<list->count();++i){
-                auto w=list->item(i);
-                w->setCheckState(map.value(preset->currentText()).contains(w->data(Qt::UserRole).toString())?Qt::Checked:Qt::Unchecked);
-            }
-        });
         auto name=new QLineEdit;name->setPlaceholderText("可选 · 输入名称，另存为本院常用组合");layout->addWidget(name);
         auto save=button("创建任务","primary");layout->addWidget(save);
+        auto refreshSelection=[&](bool manual){
+            if(manual){
+                QSignalBlocker guard(preset);
+                preset->setCurrentIndex(0);
+            }
+            int n=0;
+            for(int i=0;i<list->count();++i)n+=list->item(i)->checkState()==Qt::Checked;
+            count->setText(QString("已选 %1/%2").arg(n).arg(list->count()));
+            all->setEnabled(n<list->count());
+            clear->setEnabled(n>0);
+            save->setEnabled(n>0);
+        };
+        auto applySelection=[&](bool manual,bool selectAll){
+            QSignalBlocker guard(list);
+            const auto codes=map.value(preset->currentText());
+            for(int i=0;i<list->count();++i){
+                auto item=list->item(i);
+                bool checked=manual?selectAll:(preset->currentIndex()>0 && codes.contains(item->data(Qt::UserRole).toString()));
+                item->setCheckState(checked?Qt::Checked:Qt::Unchecked);
+            }
+            refreshSelection(manual);
+        };
+        connect(all,&QPushButton::clicked,&d,[&]{applySelection(true,true);});
+        connect(clear,&QPushButton::clicked,&d,[&]{applySelection(true,false);});
+        connect(list,&QListWidget::itemChanged,&d,[&]{refreshSelection(true);});
+        connect(preset,&QComboBox::currentIndexChanged,&d,[&]{applySelection(false,false);});
+        refreshSelection(false);
         connect(save,&QPushButton::clicked,&d,[&]{attempt([&]{
             QStringList codes;
             for(int i=0;i<list->count();++i)if(list->item(i)->checkState()==Qt::Checked)codes<<list->item(i)->data(Qt::UserRole).toString();
@@ -331,6 +364,7 @@ public:
             if(i==11)addGroup("科研与质控");
             if(i==13)addGroup("系统管理");
             auto b=button(navIcons.value(i)+"  "+titles[i],"nav");b->setCheckable(true);links->addWidget(b);nav->addButton(b,i);
+            b->setAccessibleName(titles[i]);
             const QString col=groupColors.at(qMax(0,qMin(navGroups.size()-1,groupColors.size()-1)));
             b->setStyleSheet(QString(
                 "QPushButton#nav{text-align:left;padding:7px 14px;border:none;border-radius:5px;color:#213e50;}"
