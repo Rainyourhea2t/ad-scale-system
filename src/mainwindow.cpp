@@ -1,4 +1,5 @@
 #include "pages/research.h"
+#include "storage/snapshots.h"
 #include "pages/workstationtheme.h"
 #include "mainwindow.h"
 #include "pages/patientpage.h"
@@ -497,4 +498,85 @@ MainWindow::MainWindow(QWidget *parent,IRecordService *records,bool demo):QMainW
     reports_.emplace(*records);
     setStyleSheet(workstationTheme());
     setCentralWidget(new Desk(*records,*reports_,demo));
+    if(!demo && Access::enforced && Access::admin()){
+        auto tools=menuBar()->addMenu("数据维护");
+        tools->addAction("立即备份",this,[this]{
+            try{
+                auto name=Snapshots::save();
+                QMessageBox::information(this,"备份成功","完整性检查通过。备份包含账号及患者数据，请妥善保管。\n"+Snapshots::directory()+"/"+name);
+            }catch(const QString &e){QMessageBox::warning(this,"备份失败",e);}
+        });
+        tools->addAction("恢复备份…",this,[this]{
+            try{
+                auto names=Snapshots::names();
+                if(names.isEmpty())throw QString("当前库还没有备份。");
+                QStringList labels;
+                for(auto name:names)labels<<name.left(22)+(name.contains("-before-")?" 恢复前自动备份 ":" 手动备份 ")+name.right(15);
+                bool ok=false;
+                auto selected=QInputDialog::getItem(this,"恢复备份","选择本库备份（年月日-时分秒-毫秒）",labels,0,false,&ok);
+                if(!ok || QMessageBox::question(this,"确认恢复","将先备份当前库，再回退全部数据、账号及权限。恢复后需要使用备份中的账号重新登录。继续？",
+                    QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes)return;
+                Snapshots::restore(names.at(labels.indexOf(selected)));
+                QMessageBox::information(this,"恢复完成","已保留恢复前的备份。请重新登录。");
+                QCoreApplication::exit(42);
+            }catch(const QString &e){QMessageBox::warning(this,"恢复提示",e);}
+        });
+    }
+    auto manual=menuBar()->addAction("操作手册");
+    manual->setShortcut(QKeySequence::HelpContents);
+    connect(manual,&QAction::triggered,this,[this]{
+        QFile file(":/manual.md");
+        if(!file.open(QIODevice::ReadOnly))return;
+        QDialog dialog(this);
+        dialog.setWindowTitle("操作手册");
+        auto layout=new QVBoxLayout(&dialog);
+        auto search=new QLineEdit;
+        search->setPlaceholderText("搜索手册全文，回车查找下一处");
+        search->setClearButtonEnabled(true);
+        layout->addWidget(search);
+        auto split=new QSplitter;
+        auto chapters=new QListWidget;
+        auto view=new QTextBrowser;
+        view->setMarkdown(QString::fromUtf8(file.readAll()));
+        for(auto b=view->document()->begin();b.isValid();b=b.next()){
+            if(b.blockFormat().headingLevel()!=2)continue;
+            auto item=new QListWidgetItem(b.text(),chapters);
+            item->setData(Qt::UserRole,b.position());
+        }
+        split->addWidget(chapters);
+        split->addWidget(view);
+        split->setSizes({230,630});
+        split->setStretchFactor(1,1);
+        layout->addWidget(split);
+        auto footer=new QHBoxLayout;
+        auto status=new QLabel("选择章节或搜索关键词");
+        auto close=new QPushButton("关闭");
+        close->setAutoDefault(false);
+        footer->addWidget(status,1);
+        footer->addWidget(close);
+        layout->addLayout(footer);
+        connect(close,&QPushButton::clicked,&dialog,&QDialog::accept);
+        connect(chapters,&QListWidget::currentRowChanged,&dialog,[=](int index){
+            if(index<0)return;
+            auto cursor=view->textCursor();
+            cursor.setPosition(chapters->item(index)->data(Qt::UserRole).toInt());
+            view->setTextCursor(cursor);
+            auto bar=view->verticalScrollBar();
+            bar->setValue(bar->value()+view->cursorRect().top()-6);
+            status->setText(chapters->item(index)->text());
+        });
+        connect(search,&QLineEdit::returnPressed,&dialog,[=]{
+            auto term=search->text().trimmed();
+            if(term.isEmpty())return;
+            chapters->clearSelection();
+            chapters->setCurrentRow(-1);
+            if(!view->find(term)){
+                view->moveCursor(QTextCursor::Start);
+                if(!view->find(term)){status->setText("未找到，请换一个关键词");return;}
+            }
+            status->setText("已定位，按回车继续查找");
+        });
+        dialog.resize(QSize(900,660).boundedTo(screen()->availableGeometry().size()-QSize(50,100)));
+        dialog.exec();
+    });
 }

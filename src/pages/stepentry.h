@@ -16,6 +16,43 @@ inline QString caption(const QString &code){
     if(code=="CDR" || code=="NPI")return "医生访谈填写";
     return "医生引导填写";
 }
+inline void showHelp(QWidget *owner,const QString &code,int options=-1){
+    auto form=AdScale::ScaleCatalog::resolve(code);
+    QString note="请按原量表操作说明施测并照录，图片题使用纸表。";
+    if(respondent(code))note="请按题意回答，不能确定时请评估员协助。未填写和零分含义不同。";
+    if(code=="GDS")note="根据过去一周作答。是非原答与评分分开，由评估员核对分值。";
+    if(code=="PSQI")note="按过去一个月回答。用 24 小时制填写时间，分钟和小时分开。另核对同伴观察和因子分。";
+    if(code=="SCD")note="医生可按分组跳转。患者入口仅显示 D 组九道自评题。注意与独立量表重复的项目。";
+    if(code=="ECOG")note="由知情者比较患者现在与十年前的表现，不能判断时按原表选择 NA。";
+    if(code=="FAQ")note="患者与知情者共同填写。NA 表示不适用或从不做，不能用零分代替。";
+    if(code=="EHI")note="每个动作选择习惯用手，系统会同步左右手两个字段。";
+    if(code=="NPI")note="先录入症状有无，存在时再录频率、严重度等关联项。";
+    if(code=="ESS")note="请根据 8 种情境逐项选择打瞌睡的可能性。零分表示不会打瞌睡，留空表示尚未回答。";
+    QDialog info(owner);
+    info.setWindowTitle("量表说明");
+    auto layout=new QVBoxLayout(&info);
+    auto view=new QTextBrowser;
+    view->setStyleSheet("QTextBrowser{background:white;color:#18384c;border:0;padding:8px}");
+    view->document()->setDefaultStyleSheet("h2{color:#096864;margin-bottom:8px} p{margin:6px 0} b{color:#086866}");
+    auto section=[](QString name,QString text){return "<p><b>"+name+"</b></p><p>"+text.toHtmlEscaped().replace("\n","<br>")+"</p>";};
+    if(options<0)options=QMap<QString,int>{{"ESS",4},{"FAQ",5},{"ECOG",5},{"EHI",3},{"RBDSQ",2},{"GDS",2}}.value(code,-1);
+    QString keys="Alt + ←　上一题　　 Alt + →　下一题";
+    if(options>0)keys+=QString("\nAlt + 1～%1　按选项位置作答并前进，数字不代表分值。").arg(qMin(options,9));
+    else if(options<0 && respondent(code))keys+="\n选项题用 Alt 加选项序号作答，输入框直接打字。";
+    keys+="\n最后一题不会自动提交。";
+    view->setHtml("<h2>"+form["title"].toString().toHtmlEscaped()+" · "+code+"</h2>"+
+        section("填写方式",caption(code)+"\n"+note)+section("逐题快捷键",keys)+
+        section("保存方式","评估任务停手约 2 秒后自动暂存。普通录入请手动保存。")+
+        section("量表来源",form["source"].toString()));
+    layout->addWidget(view);
+    auto close=new QPushButton("我知道了");
+    layout->addWidget(close,0,Qt::AlignRight);
+    QObject::connect(close,&QPushButton::clicked,&info,&QDialog::accept);
+    auto size=owner->screen()->availableGeometry().size()-QSize(48,90);
+    view->document()->setTextWidth(qMin(570,size.width())-56);
+    info.resize(QSize(570,int(view->document()->size().height())+104).boundedTo(size));
+    info.exec();
+}
 
 // Whitelist respondent fields. Leave clinician scoring, identities and free-text
 // release decisions in the original editor.
@@ -61,10 +98,14 @@ class Steps final : public EntryPopup {
     QGridLayout *actions=new QGridLayout;
     QPushButton *done=new QPushButton;
     int columns=0;
+    inline static bool largeText=false;
 
     void resizeEvent(QResizeEvent *event) override{
         EntryPopup::resizeEvent(event);
-        const int count=width()<475?2:4;
+        arrangeFooter();
+    }
+    void arrangeFooter(){
+        const int count=width()<(largeText?570:475)?2:4;
         if(columns==count)return;
         columns=count;
         int i=0;
@@ -168,6 +209,7 @@ class Steps final : public EntryPopup {
                 auto b=new QPushButton;
                 b->setObjectName("answer-"+pair[0].toString());
                 b->setAccessibleName(label);
+                b->setToolTip(QString("Alt+%1  选取并前进").arg(choices.size()+1));
                 auto caption=new QLabel(label);
                 caption->setTextFormat(Qt::PlainText);
                 caption->setWordWrap(true);
@@ -253,6 +295,15 @@ public:
         jump->setItemDelegate(new QuestionList(jump));
         auto header=new QHBoxLayout;
         header->addWidget(status,1);
+        auto large=new QPushButton("大字");
+        large->setAutoDefault(false);
+        large->setCheckable(true);
+        large->setChecked(largeText);
+        header->addWidget(large);
+        auto help=new QPushButton("帮助");
+        help->setAutoDefault(false);
+        header->addWidget(help);
+        connect(help,&QPushButton::clicked,this,[this]{showHelp(this,code,choices.size());});
         header->addWidget(jump);
         jump->setMinimumWidth(120);
         outer->addLayout(header);
@@ -274,6 +325,31 @@ public:
         done->setObjectName("return");
         for(auto b:{back,clear,next,done})b->setAutoDefault(false);
         outer->addLayout(actions);
+        const auto baseStyle=styleSheet();
+        auto applySize=[this,baseStyle](bool on){
+            largeText=on;
+            arrangeFooter();
+            auto css=baseStyle;
+            if(on)css.replace("16px","20px").replace("38px","46px");
+            setStyleSheet(css);
+            title->setStyleSheet(on?"font-size:25px;font-weight:bold":"font-size:20px;font-weight:bold");
+            status->setStyleSheet("color:#096c69;font-weight:bold;font-size:15px");
+        };
+        connect(large,&QPushButton::toggled,this,applySize);
+        applySize(largeText);
+        auto shortcut=[this](QKeySequence key,auto fn){
+            auto hotkey=new QShortcut(key,this);
+            hotkey->setAutoRepeat(false);
+            connect(hotkey,&QShortcut::activated,this,fn);
+        };
+        shortcut(QKeySequence::HelpContents,[help]{help->click();});
+        shortcut(QKeySequence("Alt+Left"),[this]{back->click();});
+        shortcut(QKeySequence("Alt+Right"),[this]{next->click();});
+        for(int i=0;i<9;++i)shortcut(QKeySequence(QString("Alt+%1").arg(i+1)),[this,i]{
+            if(i>=choices.size())return;
+            choices[i]->click();
+            next->click();
+        });
         connect(jump,&QComboBox::activated,this,[this](int i){select(active.value(i));});
         connect(back,&QPushButton::clicked,this,[this]{select(active.value(active.indexOf(current)-1));});
         connect(next,&QPushButton::clicked,this,[this]{select(active.value(active.indexOf(current)+1));});

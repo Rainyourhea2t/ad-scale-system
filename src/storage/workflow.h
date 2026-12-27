@@ -155,6 +155,62 @@ public:
         }
         return out;
     }
+    struct Reuse {
+        QJsonObject patch;
+        QStringList lines;
+    };
+    static Reuse preview(const AssessmentInput &from,const AssessmentInput &to){
+        Reuse out;
+        if(from.patientId!=to.patientId || from.hospitalId!=to.hospitalId ||
+           from.assessmentDate!=to.assessmentDate || from.scaleVersion!="1.0" || to.scaleVersion!="1.0")return out;
+        auto code=from.scaleCode=="SCD"?to.scaleCode:to.scaleCode=="SCD"?from.scaleCode:QString();
+        if(code!="SCDQ9" && code!="HAMD17")return out;
+        auto fields=ScaleCatalog::resolve(code)["fields"].toArray();
+        auto baseline=ScaleCatalog::resolve("SCD")["fields"].toArray();
+        for(const auto &v:fields){
+            auto f=v.toObject();
+            auto key=f["id"].toString();
+            if(!baseline.contains(v) || key.endsWith("_SCORE"))continue;
+            auto a=from.answers.value(key),b=to.answers.value(key);
+            if(code=="SCDQ9"){
+                if(!key.startsWith("D0") || !a.isString() || !f["options"].toArray().contains(a))continue;
+            }else if(!key.startsWith("F9.") || !a.isDouble() || a.toInt(-1)<0 || a.toInt()>f["maximum"].toInt())continue;
+            bool empty=b.isNull() || b.isUndefined();
+            if(empty)out.patch.insert(key,a);
+            out.lines<<key+" "+f["label"].toString()+"  "+a.toVariant().toString()+
+                (empty?" → 填入空项":a==b?" · 已相同":" · 冲突，保留原答");
+        }
+        return out;
+    }
+    void reuse(QString id,TaskItem &target,QString source,int revision,QJsonObject expected){
+        auto &in=target.input;
+        QJsonObject updated;
+        change([&]{
+            auto tasks=list({},id);
+            if(tasks.isEmpty() || session.reviewer || !tasks.first().editable(in.scaleCode))
+                throw QString("任务不可编辑");
+            const auto &items=tasks.first().items;
+            auto find=[&](QString code)->TaskItem{
+                for(const auto &item:items)if(item.input.scaleCode==code)return item;
+                throw QString("量表不属于本任务");
+            };
+            auto src=find(source),dst=find(in.scaleCode);
+            if(src.rev!=revision || dst.rev!=target.rev || dst.input.patientId!=in.patientId ||
+               dst.input.hospitalId!=in.hospitalId || expected.isEmpty() ||
+               preview(src.input,dst.input).patch!=expected)throw QString("没有可复用项或记录已变化，请重新打开核对");
+            updated=dst.input.answers;
+            for(auto key:expected.keys())updated.insert(key,expected.value(key));
+            auto json=QString::fromUtf8(QJsonDocument(updated).toJson(QJsonDocument::Compact));
+            auto q=sql("UPDATE task_items SET answers=?,rev=rev+1,complete=0 WHERE task=? AND scale=? AND rev=?",
+                       {json,id,in.scaleCode,target.rev});
+            if(q.numRowsAffected()!=1)throw QString("记录已变化");
+            audit(id+"/"+in.scaleCode,"reuse",QString::fromUtf8(QJsonDocument(dst.input.answers).toJson(QJsonDocument::Compact)),
+                  json,source+" rev "+QString::number(revision)+" "+expected.keys().join(","));
+        });
+        in.answers=updated;
+        ++target.rev;
+        target.complete=false;
+    }
     void save(QString id,TaskItem &item,bool finish){
         auto &in=item.input;
         change([&]{

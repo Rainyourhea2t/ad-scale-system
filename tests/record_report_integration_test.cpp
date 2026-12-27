@@ -43,11 +43,12 @@ QWidget *createEntry(QWidget *,AdScale::IRecordService &);
 #include <stdexcept>
 
 using namespace AdScale;
+void editTask(QWidget*,IRecordService&,Workflow&,Task&,QString);
 
 namespace {
 void expect(bool condition, const char* message)
 {
-    if (!condition) throw std::runtime_error(message);
+    if (!condition) { qCritical()<<message; throw std::runtime_error(message); }
 }
 
 template<typename T> T require(const Result<T>& result)
@@ -188,6 +189,10 @@ void verifyIntegration(RecordService& records, const QString& patientId,
         if (!dialog) return;
         dialog->selectFile(importPath);
         fileSelected = QMetaObject::invokeMethod(dialog, "accept", Qt::DirectConnection);
+        QTimer::singleShot(0,&window,[]{
+            auto preview=QApplication::activeModalWidget();
+            if(preview && preview->windowTitle()=="导入预览")button(*preview,"确认导入")->click();
+        });
     });
     button(*search, QStringLiteral("导入数据…"))->click();
     bool importReported = false;
@@ -198,6 +203,34 @@ void verifyIntegration(RecordService& records, const QString& patientId,
     expect(fileSelected && importReported && table->rowCount() == 1
         && require(reports.summarize({})).assessmentCount == 3,
         "query page import action failed to report duplicates or preserve filtered results");
+
+    QFile conflict(exports.filePath("conflict.json"));
+    expect(conflict.open(QIODevice::WriteOnly),"conflict sample");
+    conflict.write(R"({"schemaVersion":1,"hospitals":[{"hospitalId":"DEMO-H002","name":"虚构测试名称"}],"patients":[],"assessments":[]})");
+    conflict.close();
+    bool conflictShown=false;
+    QTimer::singleShot(0,&window,[&]{
+        auto picker=qobject_cast<QFileDialog*>(QApplication::activeModalWidget());
+        if(!picker)return;
+        picker->selectFile(conflict.fileName());
+        QMetaObject::invokeMethod(picker,"accept",Qt::DirectConnection);
+        QTimer::singleShot(0,&window,[&]{
+            auto preview=QApplication::activeModalWidget();
+            if(!preview)return;
+            auto detail=preview->findChild<QPlainTextEdit*>();
+            if(detail){
+                auto text=detail->toPlainText();
+                conflictShown=text.contains("本地名称") && text.contains("演示医院乙") && text.contains("虚构测试名称")
+                    && text.contains("DEMO-H002") && !text.contains("hospitals.");
+                for(auto b:preview->findChildren<QPushButton*>())if(b->text()=="确认导入")conflictShown=false;
+                if(qEnvironmentVariableIsSet("AD_CAPTURE"))preview->grab().save(qEnvironmentVariable("AD_CAPTURE")+"conflict.png");
+            }
+            preview->close();
+        });
+    });
+    button(*search,"导入数据…")->click();
+    expect(conflictShown,"hospital conflict preview");
+    expect(Access::run("SELECT 1 FROM hospitals WHERE hospitalId='DEMO-H002' AND name='演示医院乙'").next(),"conflict changed hospital");
 
     QSqlDatabase::database(QStringLiteral("adscale"), false).close();
     expect(!search->refresh() && table->rowCount() == 0 && !exportButton->isEnabled(),
@@ -222,6 +255,34 @@ void testEntry(RecordService &records)
     tabs->setCurrentWidget(page);
     auto scale=page->findChild<QComboBox*>("entryScale");
     expect(scale && scale->count()==21,"missing scales");
+    bool manualOk=false;
+    QTimer::singleShot(0,&window,[&]{
+        auto d=QApplication::activeModalWidget();
+        auto chapters=d->findChild<QListWidget*>();
+        auto view=d->findChild<QTextBrowser*>();
+        auto search=d->findChild<QLineEdit*>();
+        if(chapters && chapters->count()==7 && view && search){
+            bool linked=true;
+            for(int i=0;i<7;++i){
+                chapters->setCurrentRow(i);
+                linked &= view->textCursor().block().text()==chapters->item(i)->text();
+            }
+            search->setText("不存在的测试词XYZ");
+            search->returnPressed();
+            bool miss=false;
+            for(auto label:d->findChildren<QLabel*>())miss|=label->text().contains("未找到");
+            chapters->setCurrentRow(5);
+            search->setText("临时体验");
+            search->returnPressed();
+            auto first=view->textCursor().position();
+            search->returnPressed();
+            manualOk=linked && miss && view->textCursor().selectedText()=="临时体验" && first!=view->textCursor().position();
+            if(qEnvironmentVariableIsSet("AD_CAPTURE"))d->grab().save(qEnvironmentVariable("AD_CAPTURE")+"manual.png");
+        }
+        d->close();
+    });
+    for(auto action:window.menuBar()->actions())if(action->text()=="操作手册")action->trigger();
+    expect(manualOk,"manual chapters and search");
     for(bool family:{false,true}){
         QLineEdit first,second;
         first.setObjectName("1");second.setObjectName("2");
@@ -280,6 +341,26 @@ void testEntry(RecordService &records)
                         QTimer::singleShot(0,[&]{
                             auto popup=qobject_cast<QDialog*>(QApplication::activeModalWidget());
                             expect(popup && popup!=dialog && !popup->isFullScreen(),"guided popup");
+                            {
+                                bool correct=false;
+                                int choices=0;
+                                for(auto b:popup->findChildren<QPushButton*>())
+                                    if(b->isVisible() && b->property("answer").isValid())++choices;
+                                QTimer::singleShot(0,popup,[&]{
+                                    auto help=QApplication::activeModalWidget();
+                                    auto text=help->findChild<QTextBrowser*>();
+                                    auto s=text?text->toPlainText():QString();
+                                    correct=s.contains(code) && s.contains("填写方式") && s.contains("保存方式")
+                                        && s.contains("量表来源") && s.contains("逐题快捷键") &&
+                                        (choices?s.contains(QString("1～%1").arg(choices)):!s.contains("1～9"));
+                                    if(qEnvironmentVariableIsSet("AD_CAPTURE"))help->grab().save(qEnvironmentVariable("AD_CAPTURE")+code+QString::number(pass)+"-help.png");
+                                    button(*help,"我知道了")->click();
+                                });
+                                button(*popup,"帮助")->click();
+                                expect(correct,"scale help text or shortcut range");
+                                popup->activateWindow();
+                                QApplication::processEvents();
+                            }
                             auto jump=popup->findChild<QComboBox*>("stepJump");
                             expect(jump,"unified navigation");
                             auto original=popup->size();
@@ -328,14 +409,33 @@ void testEntry(RecordService &records)
                                 expect(jump->count()==initial && !frequency->isEnabled(),"NPI collapse");
                             }
                             if(code=="ESS"){
+                                button(*popup,"大字")->click();
+                                QApplication::processEvents();
+                                if(qEnvironmentVariableIsSet("AD_CAPTURE"))popup->grab().save(qEnvironmentVariable("AD_CAPTURE")+"large.png");
+                                button(*popup,"大字")->click();
+                                QElapsedTimer timer;
+                                timer.start();
                                 for(int n=0;n<8;++n){
                                     expect(choice(QString::number(n%4)),"ESS rating");
                                     if(n<7)button(*popup,"下一题")->click();
                                 }
+                                const auto clickTime=timer.nsecsElapsed();
                                 int sum=0;
                                 for(int n=1;n<=8;++n)sum+=dialog->findChild<QLineEdit*>(QString::number(n))->text().toInt();
                                 expect(sum==12,"ESS transfer");
                                 for(int n=0;n<7;++n)button(*popup,"上一题")->click();
+                                for(int i=0;i<8;++i)dialog->findChild<QLineEdit*>(QString::number(i+1))->clear();
+                                QApplication::processEvents();
+                                timer.restart();
+                                for(int n=0;n<8;++n){
+                                    for(auto type:{QEvent::KeyPress,QEvent::KeyRelease}){
+                                        QKeyEvent event(type,Qt::Key_1+n%4,Qt::AltModifier);
+                                        QApplication::sendEvent(popup,&event);
+                                    }
+                                    expect(dialog->findChild<QLineEdit*>(QString::number(n+1))->text()==QString::number(n%4),"ESS keyboard transfer");
+                                }
+                                qInfo()<<"ESS mouse_ns"<<clickTime<<"keyboard_ns"<<timer.nsecsElapsed();
+                                jump->activated(0);
                             }
                             if(code=="FAQ"){
                                 expect(choice("0"),"FAQ zero");
@@ -611,6 +711,46 @@ void workflowTest(RecordService &records){
     button(w,"评估任务")->click();grab(&w,"tasks");
     button(w,"量表目录")->click();grab(&w,"catalog");
     button(w,"查询与统计")->click();grab(&w,"search");
+    auto pairId=flow.create(id,"自定义评估",QDate::currentDate(),{"SCD","SCDQ9","HAMD17"});
+    auto pair=flow.list({},pairId).first();
+    auto &base=pair.items[0],&shortForm=pair.items[1],&ham=pair.items[2];
+    for(int i=1;i<=9;++i)base.input.answers["D0"+QString::number(i)]="1";
+    for(int i=1;i<=17;++i)base.input.answers["F9."+QString::number(i)]=0;
+    base.input.answers["D_SCORE"]=9;
+    flow.save(pairId,base,false);
+    expect(Workflow::preview(base.input,shortForm.input).patch.size()==9,"nine matches");
+    shortForm.input.answers={{"D01","2"},{"D02",QJsonObject{{"answer_state","refused"}}}};
+    flow.save(pairId,shortForm,false);
+    auto patch=Workflow::preview(base.input,shortForm.input).patch;
+    expect(patch.size()==7 && !patch.contains("D01") && !patch.contains("D02"),"preserve answers");
+    reject([&]{flow.reuse(pairId,shortForm,"SCD",0,patch);});
+    reject([&]{flow.reuse(key,shortForm,"SCD",base.rev,patch);});
+    reject([&]{other.reuse(pairId,shortForm,"SCD",base.rev,patch);});
+    QTimer::singleShot(0,[&]{
+        auto editor=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        auto reuse=editor->findChild<QPushButton*>("reuseSCD");
+        expect(reuse,"missing reuse");
+        QTimer::singleShot(0,[]{button(*QApplication::activeModalWidget(),"独立填写")->click();});
+        reuse->click();
+        expect(!shortForm.input.answers.contains("D03"),"cancel copied answers");
+        QTimer::singleShot(0,[]{button(*QApplication::activeModalWidget(),"确认复用")->click();});
+        reuse->click();
+        QTimer::singleShot(0,[]{
+            auto reopened=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            expect(reopened && reopened->findChild<QComboBox*>("D03")->currentData()=="1","reuse display");
+            reopened->reject();
+        });
+    });
+    editTask(&w,records,flow,pair,"SCDQ9");
+    expect(flow.list({},pairId).first().items[1].input.answers["D03"]=="1","saved reuse");
+    patch=Workflow::preview(base.input,ham.input).patch;
+    expect(patch.size()==17 && patch["F9.1"]==0,"zero score");
+    flow.reuse(pairId,ham,"SCD",base.rev,patch);
+    base.input.answers={};
+    expect(Workflow::preview(ham.input,base.input).patch.size()==17,"reverse");
+    base.input.assessmentDate=QDate::currentDate().addDays(-1);
+    expect(Workflow::preview(ham.input,base.input).patch.isEmpty(),"date mismatch");
+
 }
 
 void testClinical(RecordService &records){

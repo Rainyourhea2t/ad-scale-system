@@ -268,6 +268,10 @@ void insertObjects(QSqlDatabase& db, const QString& table, const QStringList& fi
 
 Result<TransferSummary> RecordService::importData(const QString& filePath)
 {
+    return reviewImport(filePath,{});
+}
+Result<TransferSummary> RecordService::reviewImport(const QString& filePath,ConfirmImport confirm)
+{
     if(!Access::admin())return {ErrorCode::Conflict,"账号或机构权限不足",{}, {}};
     try {
         auto package = readPackage(filePath); // Whole-file validation before touching local data.
@@ -281,6 +285,11 @@ Result<TransferSummary> RecordService::importData(const QString& filePath)
         QList<FieldError> conflicts;
         const auto compare = [&](const QString& path, const QJsonObject& incoming, const QJsonObject& local) {
             if (incoming == local) ++summary.skippedObjectCount;
+            else if(path.startsWith("hospitals.")){
+                auto clean=[](QString s){return s.simplified();};
+                conflicts.append({path,"医院编号相同，名称不同\n本地名称　"+clean(local["name"].toString())+
+                    "\n导入名称　"+clean(incoming["name"].toString())});
+            }
             else conflicts.append({path, QStringLiteral("同编号内容不同，需人工确认；本次不覆盖")});
         };
         for (auto it = package.hospitals.cbegin(); it != package.hospitals.cend(); ++it) {
@@ -319,6 +328,12 @@ Result<TransferSummary> RecordService::importData(const QString& filePath)
             else if (existing.code == ErrorCode::NotFound) newAssessments.insert(it.key(), it.value());
             else throw ImportFailure{existing.code, existing.message, existing.fieldErrors};
         }
+        summary.hospitalCount = newHospitals.size();
+        summary.patientCount = newPatients.size();
+        summary.assessmentCount = newAssessments.size();
+        // Review exactly the validated in-memory package, before any write or audit.
+        if(confirm && !confirm(summary,conflicts) && conflicts.isEmpty())
+            return {ErrorCode::Conflict,"已取消导入，未写入数据。",{},{}};
         if (!conflicts.isEmpty()) {
             QStringList ids;
             for (const auto& conflict : conflicts) ids.append(conflict.field + QStringLiteral("：") + conflict.message);
@@ -336,9 +351,6 @@ Result<TransferSummary> RecordService::importData(const QString& filePath)
         }
         if (!db.commit()) fail(ErrorCode::StorageError, {}, QStringLiteral("导入事务提交失败：") + db.lastError().text());
         transaction.active = false;
-        summary.hospitalCount = newHospitals.size();
-        summary.patientCount = newPatients.size();
-        summary.assessmentCount = newAssessments.size();
         return {ErrorCode::Ok, QStringLiteral("导入完成"), {}, summary};
     } catch (const ImportFailure& error) {
         return {error.code, error.message, error.fields, {}};

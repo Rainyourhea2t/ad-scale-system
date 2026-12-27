@@ -183,6 +183,10 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     title->setWordWrap(true);
     auto heading=new QHBoxLayout;
     heading->addWidget(title,1);
+    auto help=new QPushButton("量表说明");
+    help->setShortcut(QKeySequence::HelpContents);
+    QObject::connect(help,&QPushButton::clicked,&dialog,[&]{StepEntry::showHelp(&dialog,input.scaleCode);});
+    heading->addWidget(help);
     heading->addWidget(labelFor(input.scaleCode+"   v"+input.scaleVersion,"muted"));
     layout->addLayout(heading);
     auto date=new QDateEdit(input.assessmentDate.isValid()?input.assessmentDate:QDate::currentDate());
@@ -248,17 +252,28 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         layout->addWidget(new QLabel("N7 合计保存在本地。左右栏分别录入 0–12 的正确数，系统不拆分合计。"));
     if (input.scaleCode=="ECOG")
         layout->addWidget(new QLabel("平均分保存在本地，表内总分按纸表另填。"));
+    QMap<QString,QPushButton*> reuseButtons;
     if(task && !readOnly){
         QStringList overlaps;
         for(const auto &part:task->items){
             auto code=part.input.scaleCode;
             if((input.scaleCode=="SCD" && (code=="SCDQ9" || code=="HAMD17")) ||
                (code=="SCD" && (input.scaleCode=="SCDQ9" || input.scaleCode=="HAMD17")))
+            {
                 overlaps << code;
+                auto button=new QPushButton("核对并复用 "+code);
+                button->setObjectName("reuse"+code);
+                reuseButtons.insert(code,button);
+
+            }
         }
-        if(!overlaps.isEmpty())
+        if(!overlaps.isEmpty()){
+            auto links=new QHBoxLayout;
+            for(auto button:reuseButtons)links->addWidget(button);
+            layout->addLayout(links);
             layout->addWidget(labelFor("重复录入提醒 · 同一任务中的 "+overlaps.join("、")+
                 " 与本表有重叠题目，请先核对测评来源。各表答案独立保存。","error"));
+        }
     }
     if (input.scaleCode=="FAQ")
         layout->addWidget(new QLabel("患者与知情者共同填写。0 独立完成 · 1 需指导 · 2 部分依赖 · 3 完全依赖 · NA 不适用或从不做。"));
@@ -308,6 +323,23 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     QTimer autosave;
     QPointer<StepEntry::Steps> steps;
     autosave.setSingleShot(true);
+    QMap<QString,QPushButton*> overview;
+    if(input.scaleCode=="CDR" || input.scaleCode=="AVLTH"){
+        auto matrix=new QGridLayout;
+        layout->insertLayout(layout->indexOf(scroll),matrix);
+        int n=0;
+        for(auto value:fields){
+            auto field=value.toObject();
+            auto key=field["id"].toString();
+            if(field["supplemental"].toBool() || (input.scaleCode=="CDR" && !key.toInt()))continue;
+            auto jump=new QPushButton;
+            jump->setObjectName("overview_"+key);
+            jump->setProperty("caption",input.scaleCode=="CDR"?field["label"].toString():"第 "+key.mid(1)+" 轮");
+            overview.insert(key,jump);
+            matrix->addWidget(jump,n/3,n%3);
+            ++n;
+        }
+    }
     auto refresh = [&] {
         if (ready) { dialog.dirty=true; message->hide(); if(task && !readOnly) autosave.start(2000); }
         missing.clear();
@@ -326,6 +358,10 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             if (enabled) {
                 ++total;
                 auto answer=readers[id]();
+                if(auto jump=overview.value(id)){
+                    auto text=answer.isObject()?QString("特殊状态"):answer.isNull()?QString("未填"):answer.toVariant().toString();
+                    jump->setText(jump->property("caption").toString()+" · "+text.left(8));
+                }
                 if (!answer.isNull()) ++filled;
                 if (f["required"].toBool()) {
                     ++must;
@@ -366,6 +402,11 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         auto value=input.answers.value(id);
         const bool extra=f["supplemental"].toBool();
         QString groupName=extra?"纸表补录 · "+f["source"].toString()+"（选填）":"量表条目";
+        if(!extra && input.scaleCode=="NPI")
+            groupName=id.contains('.')?"症状 "+id.section('.',0,0)+" · 有无、频率、严重度与照料苦恼":"总分复核";
+        if(!extra && input.scaleCode=="CDR")groupName=id.toInt()?"六维度评定":"综合评定";
+        if(!extra && input.scaleCode=="AVLTH")groupName="七轮正确词数 · 按原表顺序录入";
+        if(!extra && input.scaleCode=="HAMD17")groupName=id.contains('.')?"17 项评分":"总分复核";
         if (!extra && input.scaleCode=="SCD") groupName=id.left(1)+" 组";
         if (!extra && input.scaleCode=="MOCAB") {
             const QString part=id.section('-',0,0);
@@ -523,7 +564,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
 
         editor->setAccessibleName(label->text());
         label->setBuddy(editor);
-        if (QStringList{"MOCAB","MMSE","ESS","FAQ"}.contains(input.scaleCode) && type=="number" && f["integer"].toBool()
+        if (QStringList{"MOCAB","MMSE","ESS","FAQ","HAMD17","ADASCOG"}.contains(input.scaleCode) && type=="number" && f["integer"].toBool()
             && f["minimum"]==0 && f["maximum"].isDouble() && f["maximum"].toInt()<=5
             && !f.contains("allowedValues") && !extra) {
             auto line=qobject_cast<QLineEdit*>(editor);
@@ -620,6 +661,8 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         last=missing[(missing.indexOf(last)+1)%missing.size()];
         locate(editors.value(last));
     });
+    for(auto key:overview.keys())
+        QObject::connect(overview[key],&QPushButton::clicked,&dialog,[&,key]{locate(editors.value(key));});
     QObject::connect(sections,&QComboBox::activated,&dialog,[=](int i){
         scroll->verticalScrollBar()->setValue(anchors.at(i)->y());
     });
@@ -676,6 +719,39 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         progress->setText((finish?"已完成  ":"已自动暂存  ")+QTime::currentTime().toString("HH:mm:ss")+QString("    ·    必填剩余 %1 项").arg(missing.size()));
         return true;
     };
+    for(auto code:reuseButtons.keys()){
+        QObject::connect(reuseButtons[code],&QPushButton::clicked,&dialog,[&,code]{
+            if(dialog.dirty && !persist(false))return;
+            for(const auto &src:task->items){
+                if(src.input.scaleCode!=code)continue;
+                auto plan=Workflow::preview(src.input,slotItem->input);
+                QDialog review(&dialog);
+                review.setWindowTitle(code+" → "+input.scaleCode+" · 同任务答案核对");
+                auto column=new QVBoxLayout(&review);
+                auto info=new QLabel(QString("可填入 %1 项。仅在确认来自同一次测评时复用。总分和特殊状态不复制，复用后请复核并重新完成本表。").arg(plan.patch.size()));
+                info->setWordWrap(true);
+                column->addWidget(info);
+                auto details=new QPlainTextEdit;
+                details->setReadOnly(true);
+                details->setPlainText(plan.lines.isEmpty()?"没有可用答案，请检查来源表及评估日期。":plan.lines.join("\n"));
+                column->addWidget(details);
+                auto buttons=new QDialogButtonBox;
+                auto apply=buttons->addButton("确认复用",QDialogButtonBox::AcceptRole);
+                apply->setEnabled(!plan.patch.isEmpty());
+                buttons->addButton("独立填写",QDialogButtonBox::RejectRole)->setDefault(true);
+                QObject::connect(buttons,&QDialogButtonBox::accepted,&review,&QDialog::accept);
+                QObject::connect(buttons,&QDialogButtonBox::rejected,&review,&QDialog::reject);
+                column->addWidget(buttons);
+                review.resize(qMin(580,dialog.width()),qMin(440,dialog.height()));
+                if(!review.exec())return;
+                try{flow->reuse(task->id,*slotItem,code,src.rev,plan.patch);}
+                catch(const QString &error){message->setText(error);message->show();return;}
+                switchTo=input.scaleCode;
+                dialog.accept();
+                return;
+            }
+        });
+    }
     if(task) {
         QTimer::singleShot(0,&dialog,[&]{scroll->verticalScrollBar()->setValue(slotItem->scroll);});
         if(!readOnly){

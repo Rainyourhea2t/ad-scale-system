@@ -1,5 +1,7 @@
 # 第二阶段验收记录 · 2026-12-23
 
+> 本文记录当时版本的验收结果。当前覆盖范围与待验证事项见[项目核查](项目核查.md)。
+
 独立分支 feature/ad-clinical-platform，从 18dd1f5 继续开发。代码提交 468c013。未合并 main。Windows x64、Qt 6.12.0、MinGW 13.1、C++17、Qt SQLite、Qt PrintSupport 与 QXlsx 1.5.1.1。
 
 ## 运行与复现

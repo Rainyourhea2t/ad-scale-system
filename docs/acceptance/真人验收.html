@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>量表真人验收</title>
+<style>body{font:18px/1.7 "Microsoft Yahei",sans-serif;color:#15354b;background:#f2f7f8;max-width:920px;margin:4vh auto;padding:16px}section{background:white;padding:22px;border-radius:12px}button,input,select{font:inherit;padding:6px 10px;margin:5px;border-radius:6px;border:1px solid #acc}button{background:#086960;color:white;cursor:pointer}button:disabled{opacity:.45}input{width:90px}output{font-size:26px}pre{white-space:pre-wrap}</style>
+<h1>真人录入验收与 ESS 效率对比</h1>
+<p>观察员操作此页。仅使用虚构患者和匿名编号。每人先练习，再交替进行鼠标和键盘各三轮，每轮从空白 ESS 开始。固定分值为 0、1、2、3、0、1、2、3。第一题出现时开始，最后一题答完时停止。交回后核对错题数。</p>
+<section>
+<form id="form">
+<label>参与者 <input id="who" required pattern="[A-Za-z0-9]{1,12}" placeholder="P01"></label>
+<select id="task"><option>ESS 鼠标</option><option>ESS 键盘</option><option>患者自填</option><option>家属共同填写</option><option>特殊状态</option><option>重叠复用</option><option>错误定位</option><option>全量录入</option></select>
+<p id="hint"></p>
+<button type="button" id="go">开始计时</button><button type="button" id="stop" disabled>停止</button> <output id="clock">0.0 秒</output><br>
+<label>错题数<input required type="number" min="0" id="errors"></label>
+<label>求助次数<input required type="number" min="0" id="help"></label>
+<select required id="result"><option value="">实测结论</option><option>通过</option><option>未通过</option></select><br>
+<label>现象或困难<input id="note" style="width:55%" maxlength="160"></label>
+<button id="save" disabled>记录本轮</button></form>
+<p id="stats"></p><pre id="list"></pre>
+<button id="download" disabled>导出 CSV</button> 关闭或刷新会丢失未导出的记录。
+</section>
+<script>
+const el=id=>document.getElementById(id), rows=[], modes=['ESS 鼠标','ESS 键盘'];
+let start,timer,seconds,dirty=false;
+function show(){
+ const m=el('task').selectedIndex;
+ el('hint').textContent=['逐题点击并手动翻页','按 Alt 加 1、2、3、4，重复一次','ESS 清除后返回检查零分与空白','FAQ 重开后区分零分、NA、空白','拒答状态应阻止自填覆盖','先取消再确认，核对冲突、空项与总分','选择第二条错误定位并更正','逐表记录表名、保存、重开、送审、归档和查询结果'][m];
+ el('stats').textContent=modes.map(mode=>{
+ const a=rows.filter(r=>r[1]===el('who').value&&r[2]===mode).map(r=>r[3]).sort((a,b)=>a-b);
+ const n=a.length,k=Math.floor(n/2);
+ return mode+' '+n+' 轮'+(n>=3?'，中位数 '+((a[k]+a[n-1-k])/2).toFixed(2)+' 秒':'，待满三轮')
+ }).join('　');
+}
+el('task').onchange=el('who').oninput=show;show();
+function tick(){seconds=(performance.now()-start)/1000;el('clock').value=seconds.toFixed(1)+' 秒'}
+el('go').onclick=()=>{
+ if(!el('who').reportValidity())return;
+ start=performance.now();timer=setInterval(tick,100);
+ for(const id of ['who','task','go'])el(id).disabled=true;
+ el('stop').disabled=false;
+};
+el('stop').onclick=()=>{clearInterval(timer);tick();el('stop').disabled=true;el('save').disabled=false};
+el('form').onsubmit=e=>{
+ e.preventDefault();if(el('save').disabled)return;
+ const row=[new Date().toISOString(),el('who').value,el('task').value,+seconds.toFixed(2),el('errors').value,el('help').value,el('result').value,el('note').value];
+ rows.push(row);dirty=true;el('list').textContent+=row.join('  ')+'\n';
+ for(const id of ['who','task','go','download'])el(id).disabled=false;
+ for(const id of ['errors','help','result','note'])el(id).value='';
+ el('save').disabled=true;show()
+};
+el('download').onclick=()=>{
+ const quote=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+ const csv=['记录时间UTC,编号,项目,秒,错题,求助,结论,备注',...rows.map(row=>row.map(quote).join(','))].join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv'}));
+ link.download='真人验收-'+Date.now()+'.csv';link.click();dirty=false;setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+window.onbeforeunload=e=>{if(dirty||el('go').disabled){e.preventDefault();e.returnValue=true}};
+</script></html>

@@ -1,4 +1,5 @@
 #include "research.h"
+#include "storage/snapshots.h"
 #include <QtWidgets>
 #include <QPasswordDigestor>
 #include <QTemporaryDir>
@@ -587,6 +588,10 @@ void testAccess(IRecordService &records){
     auto enter=[&](QString user){expect(signIn(user,"CourseDemo!26"),user);};
     expect(!signIn("admin1","wrong"),"密码");
     enter("admin1");
+    const auto saved=Snapshots::save();
+    run("UPDATE accounts SET enabled=0 WHERE login='entry1'");
+    Snapshots::restore(saved);
+    expect(scalar("SELECT enabled FROM accounts WHERE login='entry1'")=="1","恢复账号");
     expect(scalar("SELECT count(*) FROM tasks")=="600" && scalar("SELECT count(*) FROM task_items")=="2000" &&
            scalar("SELECT count(DISTINCT scaleCode) FROM assessments")=="21","样本规模");
     auto issues=quality();
@@ -599,6 +604,7 @@ void testAccess(IRecordService &records){
     auto two=scalar("SELECT patientId FROM patients WHERE hospitalId='SIM-2' LIMIT 1");
     Filters f{{"SIM-1","SIM-2"},{"ESS","FAQ"},QDate::currentDate().addYears(-2),QDate::currentDate(),"全部"};
     enter("entry1");
+    denied([]{Snapshots::save();},"非管理员备份");
     expect(records.getPatient(one).ok() && !records.getPatient(two).ok(),"机构隔离");
     denied([&]{queryStudy(f);},"科研");
     denied([&]{Workflow({"entry1","SIM-1",true,true}).list();},"冒用审核");

@@ -1,0 +1,944 @@
+﻿公共表,字段,题文,来源,核心,绑定状态
+adas_cog,q1_r1[w01].recalled,单词回忆 · 测试 1 / 家庭 / 是否能回忆,ADAS-Cog P1,1,有绑定
+adas_cog,q1_r1[w02].recalled,单词回忆 · 测试 1 / 硬币 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w03].recalled,单词回忆 · 测试 1 / 铁路 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w04].recalled,单词回忆 · 测试 1 / 儿童 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w05].recalled,单词回忆 · 测试 1 / 军队 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w06].recalled,单词回忆 · 测试 1 / 旗子 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w07].recalled,单词回忆 · 测试 1 / 皮肤 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w08].recalled,单词回忆 · 测试 1 / 图书馆 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w09].recalled,单词回忆 · 测试 1 / 麦子 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1[w10].recalled,单词回忆 · 测试 1 / 海洋 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r1_missed,测试 1 未能回忆单词数,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w01].recalled,单词回忆 · 测试 2 / 皮肤 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w02].recalled,单词回忆 · 测试 2 / 儿童 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w03].recalled,单词回忆 · 测试 2 / 家庭 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w04].recalled,单词回忆 · 测试 2 / 军队 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w05].recalled,单词回忆 · 测试 2 / 硬币 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w06].recalled,单词回忆 · 测试 2 / 铁路 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w07].recalled,单词回忆 · 测试 2 / 麦子 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w08].recalled,单词回忆 · 测试 2 / 旗子 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w09].recalled,单词回忆 · 测试 2 / 图书馆 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2[w10].recalled,单词回忆 · 测试 2 / 海洋 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r2_missed,测试 2 未能回忆单词数,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w01].recalled,单词回忆 · 测试 3 / 铁路 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w02].recalled,单词回忆 · 测试 3 / 儿童 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w03].recalled,单词回忆 · 测试 3 / 硬币 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w04].recalled,单词回忆 · 测试 3 / 旗子 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w05].recalled,单词回忆 · 测试 3 / 皮肤 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w06].recalled,单词回忆 · 测试 3 / 图书馆 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w07].recalled,单词回忆 · 测试 3 / 海洋 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w08].recalled,单词回忆 · 测试 3 / 麦子 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w09].recalled,单词回忆 · 测试 3 / 家庭 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3[w10].recalled,单词回忆 · 测试 3 / 军队 / 是否能回忆,ADAS-Cog P1,0,有绑定
+adas_cog,q1_r3_missed,测试 3 未能回忆单词数,ADAS-Cog P1,0,有绑定
+adas_cog,q2_objects[n01].judgment,命名物体或手指 / 花（生长在花园里的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n02].judgment,命名物体或手指 / 椅子（用来坐的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n03].judgment,命名物体或手指 / 哨子（吹气时能发出声音的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n04].judgment,命名物体或手指 / 铅笔（用来写字的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n05].judgment,命名物体或手指 / 拨浪鼓（婴儿玩的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n06].judgment,命名物体或手指 / 假面具（隐藏你的脸的东西） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n07].judgment,命名物体或手指 / 剪刀（裁纸用的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n08].judgment,命名物体或手指 / 梳子（用来整理头发的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n09].judgment,命名物体或手指 / 钱包（放钞票用的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n10].judgment,命名物体或手指 / 口琴（一种乐器） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n11].judgment,命名物体或手指 / 听诊器（医生用来查你的心脏的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n12].judgment,命名物体或手指 / 夹具（夹食物用的） / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n13].judgment,命名物体或手指 / 拇指 / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n14].judgment,命名物体或手指 / 食指 / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n15].judgment,命名物体或手指 / 中指 / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n16].judgment,命名物体或手指 / 无名指 / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q2_objects[n17].judgment,命名物体或手指 / 小指 / 是否正确,ADAS-Cog P2,0,有绑定
+adas_cog,q3_step1,握拳,ADAS-Cog P2,0,有绑定
+adas_cog,q3_step2,指指屋顶，然后指指地板,ADAS-Cog P2,0,有绑定
+adas_cog,q3_step3,将铅笔放在卡片上面，然后再拿回来,ADAS-Cog P2,0,有绑定
+adas_cog,q3_step4,将手表放在铅笔的另一边并且将卡片翻过来,ADAS-Cog P2,0,有绑定
+adas_cog,q3_step5,用一只手的两个手指拍每个肩膀两次，并且眨眨眼睛,ADAS-Cog P2,0,有绑定
+adas_cog,q5_step1,叠信纸,ADAS-Cog P2,0,有绑定
+adas_cog,q5_step2,将信纸装进信封,ADAS-Cog P2,0,有绑定
+adas_cog,q5_step3,封好信封,ADAS-Cog P2,0,有绑定
+adas_cog,q5_step4,写好信封的地址,ADAS-Cog P2,0,有绑定
+adas_cog,q5_step5,说出贴邮票的地方,ADAS-Cog P2,0,有绑定
+adas_cog,q6_part1,你叫什么名字？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part2,现在是几月？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part3,今天是几号？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part4,现在是哪年？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part5,今天是星期几？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part6,现在是什么季节？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part7,这个地方叫什么名字？,ADAS-Cog P3,0,有绑定
+adas_cog,q6_part8,现在几点了？,ADAS-Cog P3,0,有绑定
+adas_cog,q7_r1[w01].seen,单词辨认 · 第 1 试 / 寂静（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w02].seen,单词辨认 · 第 1 试 / 肘 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w03].seen,单词辨认 · 第 1 试 / 女儿（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w04].seen,单词辨认 · 第 1 试 / 粉末 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w05].seen,单词辨认 · 第 1 试 / 运河 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w06].seen,单词辨认 · 第 1 试 / 前额（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w07].seen,单词辨认 · 第 1 试 / 老虎（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w08].seen,单词辨认 · 第 1 试 / 黎明（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w09].seen,单词辨认 · 第 1 试 / 龙 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w10].seen,单词辨认 · 第 1 试 / 卧室 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w11].seen,单词辨认 · 第 1 试 / 姐姐 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w12].seen,单词辨认 · 第 1 试 / 乞丐（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w13].seen,单词辨认 · 第 1 试 / 回声（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w14].seen,单词辨认 · 第 1 试 / 侄子 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w15].seen,单词辨认 · 第 1 试 / 义务 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w16].seen,单词辨认 · 第 1 试 / 村庄（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w17].seen,单词辨认 · 第 1 试 / 角落（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w18].seen,单词辨认 · 第 1 试 / 橄榄树 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w19].seen,单词辨认 · 第 1 试 / 音乐 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w20].seen,单词辨认 · 第 1 试 / 勇气（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w21].seen,单词辨认 · 第 1 试 / 容器（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w22].seen,单词辨认 · 第 1 试 / 丝带 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w23].seen,单词辨认 · 第 1 试 / 物体（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1[w24].seen,单词辨认 · 第 1 试 / 项链 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r1_target_errors,第 1 试答错的目标词数,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w01].seen,单词辨认 · 第 2 试 / 气泡 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w02].seen,单词辨认 · 第 2 试 / 角落（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w03].seen,单词辨认 · 第 2 试 / 珠宝 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w04].seen,单词辨认 · 第 2 试 / 淋浴器 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w05].seen,单词辨认 · 第 2 试 / 村庄（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w06].seen,单词辨认 · 第 2 试 / 前额（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w07].seen,单词辨认 · 第 2 试 / 寂静（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w08].seen,单词辨认 · 第 2 试 / 老虎（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w09].seen,单词辨认 · 第 2 试 / 会议 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w10].seen,单词辨认 · 第 2 试 / 容器（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w11].seen,单词辨认 · 第 2 试 / 汽车 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w12].seen,单词辨认 · 第 2 试 / 洋葱 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w13].seen,单词辨认 · 第 2 试 / 乞丐（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w14].seen,单词辨认 · 第 2 试 / 警报 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w15].seen,单词辨认 · 第 2 试 / 回声（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w16].seen,单词辨认 · 第 2 试 / 勇气（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w17].seen,单词辨认 · 第 2 试 / 女儿（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w18].seen,单词辨认 · 第 2 试 / 物体（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w19].seen,单词辨认 · 第 2 试 / 器官 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w20].seen,单词辨认 · 第 2 试 / 饮料 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w21].seen,单词辨认 · 第 2 试 / 水盆 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w22].seen,单词辨认 · 第 2 试 / 夹克 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w23].seen,单词辨认 · 第 2 试 / 黎明（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2[w24].seen,单词辨认 · 第 2 试 / 市长 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r2_target_errors,第 2 试答错的目标词数,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w01].seen,单词辨认 · 第 3 试 / 猴子 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w02].seen,单词辨认 · 第 3 试 / 寂静（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w03].seen,单词辨认 · 第 3 试 / 岛屿 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w04].seen,单词辨认 · 第 3 试 / 季节 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w05].seen,单词辨认 · 第 3 试 / 黎明（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w06].seen,单词辨认 · 第 3 试 / 针 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w07].seen,单词辨认 · 第 3 试 / 回声（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w08].seen,单词辨认 · 第 3 试 / 牛 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w09].seen,单词辨认 · 第 3 试 / 角落（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w10].seen,单词辨认 · 第 3 试 / 王国 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w11].seen,单词辨认 · 第 3 试 / 老虎（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w12].seen,单词辨认 · 第 3 试 / 物体（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w13].seen,单词辨认 · 第 3 试 / 乞丐（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w14].seen,单词辨认 · 第 3 试 / 喷泉 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w15].seen,单词辨认 · 第 3 试 / 村庄（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w16].seen,单词辨认 · 第 3 试 / 人民 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w17].seen,单词辨认 · 第 3 试 / 猎人 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w18].seen,单词辨认 · 第 3 试 / 前额（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w19].seen,单词辨认 · 第 3 试 / 投手 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w20].seen,单词辨认 · 第 3 试 / 容器（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w21].seen,单词辨认 · 第 3 试 / 女儿（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w22].seen,单词辨认 · 第 3 试 / 勇气（目标词） / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w23].seen,单词辨认 · 第 3 试 / 贝壳 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3[w24].seen,单词辨认 · 第 3 试 / 百合 / 回答是否正确,ADAS-Cog P4,0,有绑定
+adas_cog,q7_r3_target_errors,第 3 试答错的目标词数,ADAS-Cog P4,0,有绑定
+adas_cog,q1_score,单词回忆,ADAS-Cog P1,1,有绑定
+adas_cog,q2_score,命名物体或手指,ADAS-Cog P1,0,有绑定
+adas_cog,q3_score,指令,ADAS-Cog P1,0,有绑定
+adas_cog,q4_score,结构性练习,ADAS-Cog P1,0,有绑定
+adas_cog,q5_score,意向性练习,ADAS-Cog P1,0,有绑定
+adas_cog,q6_score,定向力,ADAS-Cog P1,0,有绑定
+adas_cog,q7_score,单词辨认,ADAS-Cog P1,0,有绑定
+adas_cog,q8_score,回忆测验指令,ADAS-Cog P1,0,有绑定
+adas_cog,q9_score,口头语言表达能力,ADAS-Cog P1,0,有绑定
+adas_cog,q10_score,找词困难,ADAS-Cog P1,0,有绑定
+adas_cog,q11_score,语言理解能力,ADAS-Cog P1,0,有绑定
+adas_cog,q12_score,注意力,ADAS-Cog P1,0,有绑定
+adas_cog,total_score,总分,ADAS-Cog P1,1,有绑定
+avlt,learning[n1].hits,三轮学习 / 第一次学习后回忆 / 回忆出的目标词,基线 P16,1,有绑定
+avlt,learning[n2].hits,三轮学习 / 第二次学习后回忆 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,learning[n3].hits,三轮学习 / 第三次学习后回忆 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,delayed[n4].hits,延迟自由回忆 / 5 分钟回忆 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,delayed[n5].hits,延迟自由回忆 / 20 分钟回忆 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,cues[n6_flowers].hits,分类提示回忆 / 花朵类 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,cues[n6_occupations].hits,分类提示回忆 / 职业类 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,cues[n6_clothes].hits,分类提示回忆 / 服饰类 / 回忆出的目标词,基线 P16,0,有绑定
+avlt,recognition[l01].answer,24 词再认记录 / 士兵 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r01].answer,24 词再认记录 / 长裤 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l02].answer,24 词再认记录 / 纽扣 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r02].answer,24 词再认记录 / 手套 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l03].answer,24 词再认记录 / 百合 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r03].answer,24 词再认记录 / 军人 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l04].answer,24 词再认记录 / 西装 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r04].answer,24 词再认记录 / 海棠 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l05].answer,24 词再认记录 / 耳环 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r05].answer,24 词再认记录 / 杜鹃 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l06].answer,24 词再认记录 / 玉兰 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r06].answer,24 词再认记录 / 木工 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l07].answer,24 词再认记录 / 主任 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r07].answer,24 词再认记录 / 牡丹 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l08].answer,24 词再认记录 / 荷花 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r08].answer,24 词再认记录 / 大衣 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l09].answer,24 词再认记录 / 头巾 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r09].answer,24 词再认记录 / 衬衫 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l10].answer,24 词再认记录 / 司机 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r10].answer,24 词再认记录 / 律师 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l11].answer,24 词再认记录 / 皮鞋 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r11].answer,24 词再认记录 / 校长 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[l12].answer,24 词再认记录 / 玉米 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,recognition[r12].answer,24 词再认记录 / 腊梅 / 患者回答是否读过,基线 P16,0,有绑定
+avlt,n1_correct,第一次学习后回忆 · 正确回忆数,基线 P16,1,有绑定
+avlt,n2_correct,第二次学习后回忆 · 正确回忆数,基线 P16,0,有绑定
+avlt,n3_correct,第三次学习后回忆 · 正确回忆数,基线 P16,0,有绑定
+avlt,n4_correct,5 分钟回忆 · 正确回忆数,基线 P16,0,有绑定
+avlt,n5_correct,20 分钟回忆 · 正确回忆数,基线 P16,0,有绑定
+avlt,n6_correct,分类提示回忆合计,基线 P16,0,有绑定
+avlt,n7_left,再认左栏正确数,基线 P16,0,有绑定
+avlt,n7_right,再认右栏正确数,基线 P16,0,有绑定
+avlt,paper_total,AVLT 表头总分,基线 P16,1,有绑定
+baseline_profile,start_date,开始日期,基线 P1,0,有绑定
+baseline_profile,cover_diagnosis,封面诊断,基线 P1,0,生成规则排除
+baseline_profile,cover_note,备注,基线 P1,0,有绑定
+baseline_profile,a1,性别,基线 P3,1,有绑定
+baseline_profile,a2,年龄,基线 P3,1,有绑定
+baseline_profile,a3,出生日期,基线 P3,0,生成规则排除
+baseline_profile,a4,身高,基线 P3,0,有绑定
+baseline_profile,a5,体重,基线 P3,0,有绑定
+baseline_profile,a6,受教育程度（包括职业教育及函授等）,基线 P3,0,有绑定
+baseline_profile,a7,职业,基线 P3,0,有绑定
+baseline_profile,a7_other,其他职业,基线 P3,0,有绑定
+baseline_profile,a7_1,工作性质,基线 P3,0,有绑定
+baseline_profile,a8,婚姻状况,基线 P3,0,有绑定
+baseline_profile,a9_1,近一年来您和谁住在一起,基线 P3,0,有绑定
+baseline_profile,a9_2,和您一起居住的有以下哪些人,基线 P3,0,有绑定
+baseline_profile,a9_3,您有健在的兄弟姐妹吗,基线 P3,0,有绑定
+baseline_profile,a9_4,您有多少关系密切，可以得到支持和帮助的朋友？,基线 P3,0,有绑定
+baseline_profile,a9_5,您与邻居,基线 P3,0,有绑定
+baseline_profile,a10,病例来源,基线 P3,0,有绑定
+baseline_profile,b1,是否有脑血管病史,基线 P4,0,有绑定
+baseline_profile,b1_1,病程,基线 P4,0,有绑定
+baseline_profile,b1_2,属于哪种类型,基线 P4,0,有绑定
+baseline_profile,b1_3,脑血管病是否规律服药,基线 P4,0,有绑定
+baseline_profile,b1_4,脑血管病病情是否稳定,基线 P4,0,有绑定
+baseline_profile,b1_5,脑血管病是否导致急性认知障碍,基线 P4,0,有绑定
+baseline_profile,b2,是否有高血压病史,基线 P4,0,有绑定
+baseline_profile,b2_1,患高血压,基线 P4,0,有绑定
+baseline_profile,b2_2.systolic,最高血压 / 收缩压,基线 P4,0,有绑定
+baseline_profile,b2_2.diastolic,最高血压 / 舒张压,基线 P4,0,有绑定
+baseline_profile,b2_3,高血压是否规律服药,基线 P4,0,有绑定
+baseline_profile,b2_4.systolic,平素血压水平 / 收缩压,基线 P4,0,有绑定
+baseline_profile,b2_4.diastolic,平素血压水平 / 舒张压,基线 P4,0,有绑定
+baseline_profile,b2_5,血压是否稳定,基线 P4,0,有绑定
+baseline_profile,b3,是否有糖尿病病史,基线 P4,0,有绑定
+baseline_profile,b3_1,患糖尿病,基线 P4,0,有绑定
+baseline_profile,b3_2,糖尿病是否规律服药,基线 P4,0,有绑定
+baseline_profile,b3_3,血糖是否稳定,基线 P4,0,有绑定
+baseline_profile,b4,是否有冠心病病史,基线 P4,0,有绑定
+baseline_profile,b4_1,患冠心病,基线 P4,0,有绑定
+baseline_profile,b4_2,冠心病是否规律服药,基线 P4,0,有绑定
+baseline_profile,b4_3,冠心病病情是否稳定,基线 P4,0,有绑定
+baseline_profile,b4_4,是否有心功能不全,基线 P4,0,有绑定
+baseline_profile,b5,是否有高脂血症史,基线 P5,0,有绑定
+baseline_profile,b5_1,患高脂血症,基线 P5,0,有绑定
+baseline_profile,b5_2,高脂血症是否规律服药,基线 P5,0,有绑定
+baseline_profile,b5_3,高脂血症病情是否稳定,基线 P5,0,有绑定
+baseline_profile,b6,是否有贫血病史,基线 P5,0,有绑定
+baseline_profile,b6_1,患贫血,基线 P5,0,有绑定
+baseline_profile,b6_2,贫血是否规律服药,基线 P5,0,有绑定
+baseline_profile,b6_3,贫血病情是否稳定,基线 P5,0,有绑定
+baseline_profile,b7,是否有CO中毒史,基线 P5,0,有绑定
+baseline_profile,b7_1,突发 CO 中毒（年）,基线 P5,0,有绑定
+baseline_profile,b7_2,CO中毒是否导致急性认知障碍,基线 P5,0,有绑定
+baseline_profile,b7_3,CO中毒是否导致原有认知障碍加重,基线 P5,0,有绑定
+baseline_profile,b8,是否有手术全身麻醉史,基线 P5,0,有绑定
+baseline_profile,b8_1,曾经有一次手术全麻（年）,基线 P5,0,有绑定
+baseline_profile,b8_2,手术全身麻醉是否导致急性认知障碍,基线 P5,0,有绑定
+baseline_profile,b8_3,麻醉是否导致原有认知障碍加重,基线 P5,0,有绑定
+baseline_profile,b9,是否有甲状腺功能异常史,基线 P5,0,有绑定
+baseline_profile,b9_1,诊断甲状腺功能异常,基线 P5,0,有绑定
+baseline_profile,b9_2,甲状腺功能异常是否规律服药,基线 P5,0,有绑定
+baseline_profile,b9_3,该病是否导致急性认知功能障碍,基线 P5,0,有绑定
+baseline_profile,b9_4,该病是否导致原有认知障碍加重,基线 P5,0,有绑定
+baseline_profile,b10,是否有脑外伤史,基线 P5,0,有绑定
+baseline_profile,b10_1,患脑外伤（年）,基线 P5,0,有绑定
+baseline_profile,b10_2,脑外伤是否导致急性认知障碍,基线 P6,0,有绑定
+baseline_profile,b10_3,它是否导致原有认知障碍加重,基线 P6,0,有绑定
+baseline_profile,b11,是否有痴呆家族史,基线 P6,0,有绑定
+baseline_profile,b11_1,一级亲属，几人患病,基线 P6,0,有绑定
+baseline_profile,b11_2,二级亲属，几人患病,基线 P6,0,有绑定
+baseline_profile,b12,有无支架/假牙等不能做MRI的情况,基线 P6,0,有绑定
+baseline_profile,b12_details,不能做 MRI 的情况说明,基线 P6,0,有绑定
+baseline_profile,b13,其他,基线 P6,0,生成规则排除
+baseline_profile,c1,是否有吸烟史,基线 P6,0,有绑定
+baseline_profile,c1_1,吸烟年数,基线 P6,0,有绑定
+baseline_profile,c1_2,每日吸烟支数,基线 P6,0,有绑定
+baseline_profile,c1_3,是否已经戒烟,基线 P6,0,有绑定
+baseline_profile,c1_4,戒烟,基线 P6,0,有绑定
+baseline_profile,c2,是否有饮酒史,基线 P6,0,有绑定
+baseline_profile,c2_1_wine,每日饮酒量：红酒,基线 P6,0,有绑定
+baseline_profile,c2_1_spirit,每日饮酒量：白酒,基线 P6,0,有绑定
+baseline_profile,c2_1_beer,每日饮酒量：啤酒,基线 P6,0,有绑定
+baseline_profile,c2_2,饮酒,基线 P6,0,有绑定
+baseline_profile,c2_3,是否已经戒酒,基线 P6,0,有绑定
+baseline_profile,c2_3_1,戒酒,基线 P6,0,有绑定
+baseline_profile,c3_1,平时的饮食偏向下列哪一种,基线 P6,0,有绑定
+baseline_profile,c3_2,平时是否饮酒,基线 P6,0,有绑定
+baseline_profile,c3_2_freq,平时饮酒频率,基线 P6,0,有绑定
+baseline_profile,c3_3,平时是否喝茶,基线 P6,0,有绑定
+baseline_profile,c3_3_freq,平时喝茶频率,基线 P6,0,有绑定
+baseline_profile,c3_4,平时是否喝咖啡,基线 P7,0,有绑定
+baseline_profile,c3_4_freq,平时喝咖啡频率,基线 P7,0,有绑定
+baseline_profile,c3_5,平时是否吃鱼,基线 P7,0,有绑定
+baseline_profile,c3_5_freq,平时吃鱼频率,基线 P7,0,有绑定
+bnt,cards[item_01].spontaneous,树 · 首次回答,基线 P16,1,有绑定
+bnt,cards[item_01].semantic_reply,树 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_01].recognition,树 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_02].spontaneous,笔 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_02].semantic_reply,笔 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_02].recognition,笔 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_03].spontaneous,剪刀 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_03].semantic_reply,剪刀 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_03].recognition,剪刀 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_04].spontaneous,花 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_04].semantic_reply,花 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_04].recognition,花 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_05].spontaneous,锯子 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_05].semantic_reply,锯子 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_05].recognition,锯子 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_06].spontaneous,扫把 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_06].semantic_reply,扫把 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_06].recognition,扫把 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_07].spontaneous,冬菇 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_07].semantic_reply,冬菇 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_07].recognition,冬菇 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_08].spontaneous,衣架 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_08].semantic_reply,衣架 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_08].recognition,衣架 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_09].spontaneous,轮椅 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_09].semantic_reply,轮椅 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_09].recognition,轮椅 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_10].spontaneous,骆驼 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_10].semantic_reply,骆驼 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_10].recognition,骆驼 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_11].spontaneous,羽毛球拍 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_11].semantic_reply,羽毛球拍 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_11].recognition,羽毛球拍 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_12].spontaneous,蜗牛 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_12].semantic_reply,蜗牛 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_12].recognition,蜗牛 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_13].spontaneous,海马 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_13].semantic_reply,海马 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_13].recognition,海马 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_14].spontaneous,飞标 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_14].semantic_reply,飞标 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_14].recognition,飞标 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_15].spontaneous,口琴 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_15].semantic_reply,口琴 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_15].recognition,口琴 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_16].spontaneous,犀牛 · 首次回答,基线 P16,0,有绑定
+bnt,cards[item_16].semantic_reply,犀牛 · 提示后回答,基线 P16,0,有绑定
+bnt,cards[item_16].recognition,犀牛 · 辨认,基线 P16,0,有绑定
+bnt,cards[item_17].spontaneous,冰屋 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_17].semantic_reply,冰屋 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_17].recognition,冰屋 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_18].spontaneous,仙人掌 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_18].semantic_reply,仙人掌 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_18].recognition,仙人掌 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_19].spontaneous,扶手电梯 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_19].semantic_reply,扶手电梯 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_19].recognition,扶手电梯 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_20].spontaneous,竖琴 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_20].semantic_reply,竖琴 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_20].recognition,竖琴 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_21].spontaneous,听诊器 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_21].semantic_reply,听诊器 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_21].recognition,听诊器 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_22].spontaneous,金字塔 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_22].semantic_reply,金字塔 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_22].recognition,金字塔 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_23].spontaneous,漏斗 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_23].semantic_reply,漏斗 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_23].recognition,漏斗 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_24].spontaneous,手风琴 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_24].semantic_reply,手风琴 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_24].recognition,手风琴 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_25].spontaneous,圆规 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_25].semantic_reply,圆规 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_25].recognition,圆规 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_26].spontaneous,三脚架 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_26].semantic_reply,三脚架 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_26].recognition,三脚架 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_27].spontaneous,钳 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_27].semantic_reply,钳 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_27].recognition,钳 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_28].spontaneous,花棚 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_28].semantic_reply,花棚 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_28].recognition,花棚 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_29].spontaneous,量角器 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_29].semantic_reply,量角器 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_29].recognition,量角器 · 辨认,基线 P17,0,有绑定
+bnt,cards[item_30].spontaneous,算盘 · 首次回答,基线 P17,0,有绑定
+bnt,cards[item_30].semantic_reply,算盘 · 提示后回答,基线 P17,0,有绑定
+bnt,cards[item_30].recognition,算盘 · 辨认,基线 P17,0,有绑定
+bnt,total,命名总分,基线 P16,1,有绑定
+cdr,im_1,他／她有记忆或思维的问题吗？,CDR P1,1,有绑定
+cdr,im_1a,假如是，这个问题是经常的吗（而不是偶尔出现）？,CDR P1,0,有绑定
+cdr,im_2,他／她能回忆起最近发生的事情吗？,CDR P1,0,有绑定
+cdr,im_3,他／她能记住短的购物清单吗？,CDR P1,0,有绑定
+cdr,im_4,在过去的一年中他／她记忆力有减退吗？,CDR P1,0,有绑定
+cdr,im_5,他／她的记忆状况是否几年前就严重到妨碍他／她的日常活动能力（或退休前的活动）了？（别人的看法）,CDR P1,0,有绑定
+cdr,im_6,他／她会完全忘记几周内的大事吗（如来访、出行、聚会、婚礼等）？,CDR P1,0,有绑定
+cdr,im_7,他／她经常忘记重要事情的确切细节吗？,CDR P1,0,有绑定
+cdr,im_8,他／她经常完全忘记很早以前的重要事情吗（如生日、结婚日期、就业单位）？,CDR P1,0,有绑定
+cdr,im_9_week,知情者陈述 · 一周以内的事件,CDR P1,0,有绑定
+cdr,im_9_month,知情者陈述 · 一月以内的事件,CDR P1,0,有绑定
+cdr,im_birth_date,他／她是什么时候出生的？,CDR P1,0,有绑定
+cdr,im_birth_place,他／她在什么地方出生的？,CDR P1,0,有绑定
+cdr,im_school_name,他／她最后就读的学校 · 名称,CDR P1,0,有绑定
+cdr,im_school_place,他／她最后就读的学校 · 地点,CDR P1,0,有绑定
+cdr,im_school_grade,他／她最后就读的学校 · 年级,CDR P2,0,有绑定
+cdr,im_13,他／她主要的工作是什么？假如没有，配偶的主要工作是什么？,CDR P2,0,有绑定
+cdr,im_14,他／她最后的主要工作是什么？假如没有，配偶最后的主要工作是什么？,CDR P2,0,有绑定
+cdr,im_15,他／她（或配偶）何时退休的？为什么？,CDR P2,0,有绑定
+cdr,io_1,他／她是否经常准确知道当月的日期？,CDR P2,0,有绑定
+cdr,io_2,他／她是否经常准确知道月份？,CDR P2,0,有绑定
+cdr,io_3,他／她是否经常准确知道年份？,CDR P2,0,有绑定
+cdr,io_4,他／她是否经常准确知道星期几？,CDR P2,0,有绑定
+cdr,io_5,他／她判断时间关系有困难吗（如发生在过去互相关联的事情）？,CDR P2,0,有绑定
+cdr,io_6,在熟悉的街区，他／她是否能找到自己想去的地方？,CDR P2,0,有绑定
+cdr,io_7,在居住区以外的地方，他／她是否能从一个地方到另一个地方？,CDR P2,0,有绑定
+cdr,io_8,在室内，他／她是否能找到自己想去的地方？,CDR P2,0,有绑定
+cdr,ij_1,总的来说，他／她现在解决问题的能力如何？,CDR P2,0,有绑定
+cdr,ij_2,他／她处理少量钱财（如换零钱、找零钱）的能力如何？,CDR P2,0,有绑定
+cdr,ij_3,他／她处理复杂财务或生意交易（如收支平衡、付费）的能力如何？,CDR P2,0,有绑定
+cdr,ij_4,他／她是否能处理家庭中发生的紧急情况（如水管渗漏、着火）？,CDR P2,0,有绑定
+cdr,ij_4_reason,其它原因，请具体说明,CDR P2,0,有绑定
+cdr,ij_5,他／她能理解所处境况或别人对某一问题的解释吗？,CDR P2,0,有绑定
+cdr,ij_6,在社交场合或与他人交往时，他／她的行为适当吗？,CDR P2,0,有绑定
+cdr,ic_1,他／她仍在工作吗？,CDR P3,0,有绑定
+cdr,ic_2,记忆或思维障碍是他／她决定退休的原因吗？,CDR P3,0,有绑定
+cdr,ic_3,因为记忆或思维障碍，他／她在工作中有明显的困难吗？,CDR P3,0,有绑定
+cdr,ic_4,他／她过去骑自行车吗？,CDR P3,0,有绑定
+cdr,ic_5,他／她现在骑自行车吗？,CDR P3,0,有绑定
+cdr,ic_6,如果现在不骑，是否是因为记忆力或思维问题？,CDR P3,0,有绑定
+cdr,ic_7,假如他／她仍坚持骑自行车，是否会因为思维能力不佳而出现问题或危险？,CDR P3,0,有绑定
+cdr,ic_8,他／她能独立购买需要的东西吗？,CDR P3,0,有绑定
+cdr,ic_9,他／她在家庭以外能独立地进行活动吗？,CDR P3,0,有绑定
+cdr,ic_10,他／她是否经常被带去参加家庭以外的社会活动？,CDR P3,0,有绑定
+cdr,ic_10_reason,假如否，为什么？,CDR P3,0,有绑定
+cdr,ic_11,不经意的观察会觉得他／她的行为异常吗？,CDR P3,0,有绑定
+cdr,ic_12,他／她能很好地参加社交活动吗？,CDR P3,0,有绑定
+cdr,ih_1a,他／她做家务的能力出现了什么变化？,CDR P3,0,有绑定
+cdr,ih_1b,他／她还能把哪些事情做好？,CDR P3,0,有绑定
+cdr,ih_2a,他／她从事业余爱好的能力有什么改变？,CDR P3,0,有绑定
+cdr,ih_2b,他／她还能把哪些爱好的事情做好？,CDR P3,0,有绑定
+cdr,ih_3,有哪些家务和爱好他／她再也无法做好了？,CDR P4,0,有绑定
+cdr,ih_4,患者做家务的能力,CDR P4,0,有绑定
+cdr,ih_4_description,请描述患者做家务的能力,CDR P4,0,有绑定
+cdr,care_dressing,穿衣,CDR P4,0,有绑定
+cdr,care_grooming,清洁与修饰,CDR P4,0,有绑定
+cdr,care_eating,吃饭,CDR P4,0,有绑定
+cdr,care_continence,括约肌控制,CDR P4,0,有绑定
+cdr,ic_sufficient,以上是否能够得到足够的信息来评定受试者的社会活动缺损程度？,CDR P3,0,有绑定
+cdr,ic_notes,功能水平澄清注释,CDR P3,0,有绑定
+cdr,ih_5,家务能力判断,CDR P4,0,有绑定
+cdr,ih_sufficient,以上是否能够得到足够的信息来评定受试者的家务与爱好损害的程度？,CDR P4,0,有绑定
+cdr,pm_2_week,受试者陈述 · 一周以内的事件,CDR P5,0,有绑定
+cdr,pm_2_week_judgment,一周以内的事件的人工判定,CDR P5,0,有绑定
+cdr,pm_2_month,受试者陈述 · 一月以内的事件,CDR P5,0,有绑定
+cdr,pm_2_month_judgment,一月以内的事件的人工判定,CDR P5,0,有绑定
+cdr,po_1_judgment,定向 · 今天是几号？ · 判定,CDR P5,0,有绑定
+cdr,po_2_judgment,定向 · 今天是星期几？ · 判定,CDR P5,0,有绑定
+cdr,po_3_judgment,定向 · 现在是几月份？ · 判定,CDR P5,0,有绑定
+cdr,po_4_judgment,定向 · 今年是哪一年？ · 判定,CDR P6,0,有绑定
+cdr,po_5_judgment,定向 · 这个地方的名称是什么？ · 判定,CDR P6,0,有绑定
+cdr,po_6_judgment,定向 · 我们住在哪个城市或城镇？ · 判定,CDR P6,0,有绑定
+cdr,po_7_judgment,定向 · 现在几点了？ · 判定,CDR P6,0,有绑定
+cdr,po_8_judgment,定向 · 受试者知道陪他／她来的人是谁吗？ · 判定,CDR P6,0,有绑定
+cdr,pj_1,判断与解决问题 · 萝卜和菜花有什么相似之处？ · 判定,CDR P6,0,有绑定
+cdr,pj_2,判断与解决问题 · 书桌和书架有什么相似之处？ · 判定,CDR P6,0,有绑定
+cdr,pj_3,判断与解决问题 · 谎言和错误有什么不同之处？ · 判定,CDR P6,0,有绑定
+cdr,pj_4,判断与解决问题 · 河流和运河有什么不同之处？ · 判定,CDR P6,0,有绑定
+cdr,pj_5,判断与解决问题 · 1 元等于多少个 5 分？ · 判定,CDR P6,0,有绑定
+cdr,pj_6,判断与解决问题 · 六元七角五分等于多少个二角五分？ · 判定,CDR P6,0,有绑定
+cdr,pj_7,判断与解决问题 · 从 20 减去 3，再从每一个得数连续减 3，一直减下去。 · 判定,CDR P6,0,有绑定
+cdr,pj_8,判断与解决问题 · 当你到达一个陌生的城市，你如何找到你想到达的一个单位？ · 判定,CDR P6,0,有绑定
+cdr,pj_9,受试者对自身生活能力减退、处境及来检查原因的理解程度,CDR P6,0,有绑定
+cdr,pm_1,你在记忆或思维方面有问题吗？,CDR P4,0,有绑定
+cdr,pm_learning1[name].correct,姓名和地址 · 第 1 遍 / 张丹 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning1[city].correct,姓名和地址 · 第 1 遍 / 北京市 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning1[street].correct,姓名和地址 · 第 1 遍 / 王府井街 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning1[house].correct,姓名和地址 · 第 1 遍 / 42 号 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning2[name].correct,姓名和地址 · 第 2 遍 / 张丹 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning2[city].correct,姓名和地址 · 第 2 遍 / 北京市 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning2[street].correct,姓名和地址 · 第 2 遍 / 王府井街 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning2[house].correct,姓名和地址 · 第 2 遍 / 42 号 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning3[name].correct,姓名和地址 · 第 3 遍 / 张丹 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning3[city].correct,姓名和地址 · 第 3 遍 / 北京市 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning3[street].correct,姓名和地址 · 第 3 遍 / 王府井街 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_learning3[house].correct,姓名和地址 · 第 3 遍 / 42 号 / 是否正确复述,CDR P5,0,有绑定
+cdr,patient_birth_date,你是什么时候出生的？,CDR P5,0,有绑定
+cdr,patient_birth_place,你在什么地方出生的？,CDR P5,0,有绑定
+cdr,pm_school_name,你最后就读的学校 · 名称,CDR P5,0,有绑定
+cdr,pm_school_place,你最后就读的学校 · 地点,CDR P5,0,有绑定
+cdr,pm_school_grade,你最后就读的学校 · 年级,CDR P5,0,有绑定
+cdr,pm_7,你主要的工作是什么？假如没有工作，配偶的主要工作是什么？,CDR P5,0,有绑定
+cdr,pm_8,你最后的主要工作是什么？假如没有工作，配偶最后的主要工作是什么？,CDR P5,0,有绑定
+cdr,pm_9,你（或配偶）何时退休的？为什么？,CDR P5,0,有绑定
+cdr,pm_recall[name].correct,姓名和地址 · 后续回忆 / 张丹 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_recall[city].correct,姓名和地址 · 后续回忆 / 北京市 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_recall[street].correct,姓名和地址 · 后续回忆 / 王府井街 / 是否正确复述,CDR P5,0,有绑定
+cdr,pm_recall[house].correct,姓名和地址 · 后续回忆 / 42 号 / 是否正确复述,CDR P5,0,有绑定
+cdr,po_1_answer,今天是几号？,CDR P5,0,有绑定
+cdr,po_2_answer,今天是星期几？,CDR P5,0,有绑定
+cdr,po_3_answer,现在是几月份？,CDR P5,0,有绑定
+cdr,po_4_answer,今年是哪一年？,CDR P6,0,有绑定
+cdr,po_5_answer,这个地方的名称是什么？,CDR P6,0,有绑定
+cdr,po_6_answer,我们住在哪个城市或城镇？,CDR P6,0,有绑定
+cdr,po_7_answer,现在几点了？,CDR P6,0,有绑定
+cdr,po_8_answer,受试者知道陪他／她来的人是谁吗？,CDR P6,0,有绑定
+cdr,memory_level,记忆力,CDR P8,1,有绑定
+cdr,orientation_level,定向力,CDR P8,0,有绑定
+cdr,judgment_level,判断与解决问题的能力,CDR P8,0,有绑定
+cdr,community_level,社会事务,CDR P8,0,有绑定
+cdr,home_level,家务与业余爱好,CDR P8,0,有绑定
+cdr,care_level,个人自理能力,CDR P8,0,有绑定
+cdr,global_cdr,整体 CDR,CDR P8,1,有绑定
+cdr,cdr_sb,CDR-SB,CDR P8,1,有绑定
+ecog,informant_present,知情者是否在现场,基线 P26,0,有绑定
+ecog,informant_relation,知情者与患者的关系,基线 P26,0,有绑定
+ecog,informant_relation_other,其他知情者关系,基线 P26,0,有绑定
+ecog,q1,记得自己把东西放在哪里,基线 P26,1,有绑定
+ecog,q2,记得今天是几号或星期几,基线 P26,0,有绑定
+ecog,q3,能听懂口头的指令,基线 P26,0,有绑定
+ecog,q4,在与人交谈中能正确表达自己的想法,基线 P26,0,有绑定
+ecog,q5,能看着地图找到一个新地方,基线 P26,0,有绑定
+ecog,q6,到去过很多次的地方时，能认得路,基线 P26,0,有绑定
+ecog,q7,能预计天气的变化，并根据变化调整自己的计划,基线 P26,0,有绑定
+ecog,q8,对可能要发生的事情预先做好应对计划（未雨绸缪）,基线 P26,0,有绑定
+ecog,q9,保持工作和生活环境的整洁,基线 P26,0,有绑定
+ecog,q10,准确、有条不紊地记账而不出错,基线 P26,0,有绑定
+ecog,q11,能同时做两件事（比如一边看电视一边打毛线）,基线 P26,0,有绑定
+ecog,q12,烧饭或工作的同时能说话,基线 P26,0,有绑定
+ecog,item_sum,表内总分,基线 P26,1,有绑定
+ess,situations[q1].response,八种情境下打瞌睡的可能性 / 坐着阅读书刊时,基线 P29,1,有绑定
+ess,situations[q2].response,八种情境下打瞌睡的可能性 / 看电视时,基线 P29,0,有绑定
+ess,situations[q3].response,八种情境下打瞌睡的可能性 / 在沉闷公共场所坐着不动时(如剧场、开会),基线 P29,0,有绑定
+ess,situations[q4].response,八种情境下打瞌睡的可能性 / 连续乘坐汽车 1 小时无间断,基线 P29,0,有绑定
+ess,situations[q5].response,八种情境下打瞌睡的可能性 / 条件允许情况下，下午躺下休息时,基线 P29,0,有绑定
+ess,situations[q6].response,八种情境下打瞌睡的可能性 / 坐着与人谈话时,基线 P29,0,有绑定
+ess,situations[q7].response,八种情境下打瞌睡的可能性 / 未饮酒午餐后安静地坐着,基线 P29,0,有绑定
+ess,situations[q8].response,八种情境下打瞌睡的可能性 / 遇到堵车，在停车的几分钟里,基线 P29,0,有绑定
+exam_diagnosis,g1,梅毒抗体是否阳性,基线 P13,1,有绑定
+exam_diagnosis,g2,同型半胱氨酸是否异常,基线 P13,1,有绑定
+exam_diagnosis,g3,是否有叶酸缺乏,基线 P13,0,有绑定
+exam_diagnosis,g4,血清维生素 B12 降低,基线 P13,0,有绑定
+exam_diagnosis,g5,甲状腺激素是否异常,基线 P13,0,有绑定
+exam_diagnosis,g6,血红蛋白是否低下,基线 P13,0,有绑定
+exam_diagnosis,i1,是否做了临床序列磁共振,基线 P33,0,有绑定
+exam_diagnosis,i1_1,海马是否有萎缩,基线 P33,0,有绑定
+exam_diagnosis,i1_1_2,海马萎缩程度,基线 P33,0,有绑定
+exam_diagnosis,i1_1_3,海马萎缩是哪一侧严重,基线 P33,0,有绑定
+exam_diagnosis,i1_2_2,额颞叶是否有萎缩,基线 P33,0,有绑定
+exam_diagnosis,i1_2_2_1,额颞叶萎缩是否为非对称性萎缩,基线 P33,0,有绑定
+exam_diagnosis,i1_2_2_2,是否为阶梯性萎缩,基线 P33,0,有绑定
+exam_diagnosis,i1_2_3,是否存在其他部位的萎缩,基线 P33,0,有绑定
+exam_diagnosis,i1_2_3_location,请指出部位,基线 P33,0,有绑定
+exam_diagnosis,i2,是否行 Aβ-PET 检查,基线 P33,0,有绑定
+exam_diagnosis,i2_result,Aβ-PET 是否有异常,基线 P33,0,有绑定
+exam_diagnosis,i3,是否行 tau-PET 检查,基线 P33,0,有绑定
+exam_diagnosis,i3_result,tau-PET 检查是否异常,基线 P33,0,有绑定
+exam_diagnosis,i4,是否行脑脊液 Aβ 与 Tau 检查,基线 P33,0,有绑定
+exam_diagnosis,i5,是否行 AD 相关的尿检查,基线 P33,0,有绑定
+exam_diagnosis,i6,是否行 AD 的风险基因 APOE ε4 检查,基线 P33,0,有绑定
+exam_diagnosis,i6_result,APOE ε4 检查结果（照录两格数值）,基线 P33,0,有绑定
+exam_diagnosis,plasma,是否做了血浆 AD 标记物检查,基线 P33,0,有绑定
+exam_diagnosis,plasma_result,血浆 AD 标记物检查结果（如已知）,基线 P33,0,有绑定
+exam_diagnosis,j,诊断,基线 P33,1,有绑定
+exam_diagnosis,k_date,预计随访时间,基线 P33,0,有绑定
+faq,informant_present,知情者是否在现场？,基线 P24,0,有绑定
+faq,informant_relation,知情者与患者的关系,基线 P24,0,有绑定
+faq,informant_relation_other,请填写知情者与患者的具体关系,基线 P24,0,有绑定
+faq,q1,使用电话或手机,基线 P24,1,有绑定
+faq,q2,整理家庭物品井井有条、不凌乱,基线 P24,0,有绑定
+faq,q3,自行购物（如购买衣服、食品及家庭用品）,基线 P24,0,有绑定
+faq,q4,参加需技巧性的游戏或活动（如：打扑克、下棋、打麻将、绘画、摄影、集邮、书法、木工）,基线 P24,0,有绑定
+faq,q5,使用各种电器（如电视、空调、微波炉、电饭煲）,基线 P24,0,有绑定
+faq,q6,准备和烧一顿饭菜（包括加工蔬菜、使用炉子、调味品用量恰当）,基线 P24,0,有绑定
+faq,q7,关心和了解新鲜事物（国家大事或邻居中发生的重要事情）,基线 P24,0,有绑定
+faq,q8,持续一小时以上注意力集中地看电视或小说，或收听收音机并能理解、评论或讨论其内容,基线 P24,0,有绑定
+faq,q9,记得重要的时间点（如领退休金日期、按时服药、接送幼儿等）,基线 P24,0,有绑定
+faq,q10,独自外出活动或走亲访友（指较远距离、如相当于三站公共车辆的距离）,基线 P24,0,有绑定
+faq,total,总分,基线 P24,1,有绑定
+gds15,q1,你对你的生活基本满意吗？,基线 P23,1,有绑定
+gds15,q2,你是否已经放弃了许多爱好与兴趣,基线 P23,0,有绑定
+gds15,q3,你是否觉得生活空虚？,基线 P23,0,有绑定
+gds15,q4,你是否感到厌倦？,基线 P23,0,有绑定
+gds15,q5,你是否大部分时间精力充沛？,基线 P23,0,有绑定
+gds15,q6,你是否害怕会有不幸的事落到你头上？,基线 P23,0,有绑定
+gds15,q7,你是否大部分时间感到幸福？,基线 P23,0,有绑定
+gds15,q8,你是否经常感到孤立无援？,基线 P23,0,有绑定
+gds15,q9,你是否愿意呆在家里而不愿去室外做些新鲜事？,基线 P23,0,有绑定
+gds15,q10,你是否觉得记忆力比以前差？,基线 P23,0,有绑定
+gds15,q11,你觉得现在活着很开心吗？,基线 P23,0,有绑定
+gds15,q12,你是否觉得像现在这样活着毫无意义？,基线 P23,0,有绑定
+gds15,q13,你觉得生活充满活力吗？,基线 P23,0,有绑定
+gds15,q14,你是否觉得你的处境已毫无希望？,基线 P23,0,有绑定
+gds15,q15,你是否觉得大多数人比你强得多？,基线 P23,0,有绑定
+gds15,q1_score,你对你的生活基本满意吗？ · 评分,基线 P23,1,有绑定
+gds15,q2_score,你是否已经放弃了许多爱好与兴趣 · 评分,基线 P23,0,有绑定
+gds15,q3_score,你是否觉得生活空虚？ · 评分,基线 P23,0,有绑定
+gds15,q4_score,你是否感到厌倦？ · 评分,基线 P23,0,有绑定
+gds15,q5_score,你是否大部分时间精力充沛？ · 评分,基线 P23,0,有绑定
+gds15,q6_score,你是否害怕会有不幸的事落到你头上？ · 评分,基线 P23,0,有绑定
+gds15,q7_score,你是否大部分时间感到幸福？ · 评分,基线 P23,0,有绑定
+gds15,q8_score,你是否经常感到孤立无援？ · 评分,基线 P23,0,有绑定
+gds15,q9_score,你是否愿意呆在家里而不愿去室外做些新鲜事？ · 评分,基线 P23,0,有绑定
+gds15,q10_score,你是否觉得记忆力比以前差？ · 评分,基线 P23,0,有绑定
+gds15,q11_score,你觉得现在活着很开心吗？ · 评分,基线 P23,0,有绑定
+gds15,q12_score,你是否觉得像现在这样活着毫无意义？ · 评分,基线 P23,0,有绑定
+gds15,q13_score,你觉得生活充满活力吗？ · 评分,基线 P23,0,有绑定
+gds15,q14_score,你是否觉得你的处境已毫无希望？ · 评分,基线 P23,0,有绑定
+gds15,q15_score,你是否觉得大多数人比你强得多？ · 评分,基线 P23,0,有绑定
+gds15,total,总分,基线 P23,1,有绑定
+hama14,score_01,焦虑心境,基线 P11,1,有绑定
+hama14,score_02,紧张,基线 P11,0,有绑定
+hama14,score_03,害怕,基线 P11,0,有绑定
+hama14,score_04,失眠,基线 P11,0,有绑定
+hama14,score_05,认知功能,基线 P11,0,有绑定
+hama14,score_06,抑郁心境,基线 P11,0,有绑定
+hama14,score_07,躯体性焦虑（肌肉系统）,基线 P12,0,有绑定
+hama14,score_08,躯体性焦虑（感觉系统）,基线 P12,0,有绑定
+hama14,score_09,心血管系统症状,基线 P12,0,有绑定
+hama14,score_10,呼吸系统症状,基线 P12,0,有绑定
+hama14,score_11,胃肠道症状,基线 P12,0,有绑定
+hama14,score_12,生殖泌尿系统症状,基线 P12,0,有绑定
+hama14,score_13,植物神经系统症状,基线 P12,0,有绑定
+hama14,score_14,会谈时行为表现,基线 P12,0,有绑定
+hama14,total,总分,基线 P12,1,有绑定
+hamd17,score_01,忧郁情绪,基线 P10,1,有绑定
+hamd17,score_02,有罪感,基线 P10,0,有绑定
+hamd17,score_03,自杀,基线 P10,0,有绑定
+hamd17,score_04,入睡困难,基线 P10,0,有绑定
+hamd17,score_05,睡眠不深,基线 P11,0,有绑定
+hamd17,score_06,早醒,基线 P11,0,有绑定
+hamd17,score_07,工作和兴趣,基线 P11,0,有绑定
+hamd17,score_08,阻滞（缓慢）,基线 P11,0,有绑定
+hamd17,score_09,激越,基线 P11,0,有绑定
+hamd17,score_10,精神性焦虑,基线 P11,0,有绑定
+hamd17,score_11,躯体性焦虑,基线 P11,0,有绑定
+hamd17,score_12,胃肠道症状,基线 P11,0,有绑定
+hamd17,score_13,全身症状,基线 P11,0,有绑定
+hamd17,score_14,性症状,基线 P11,0,有绑定
+hamd17,score_15,疑病,基线 P11,0,有绑定
+hamd17,score_16,体重减轻,基线 P11,0,有绑定
+hamd17,score_17,自知力,基线 P11,0,有绑定
+hamd17,total,总分,基线 P11,1,有绑定
+handedness,movements[write].hand,各项动作的用手情况 / 写字 / 用手情况,基线 P14,1,有绑定
+handedness,movements[draw].hand,各项动作的用手情况 / 画画 / 用手情况,基线 P14,0,有绑定
+handedness,movements[throw].hand,各项动作的用手情况 / 扔东西 / 用手情况,基线 P14,0,有绑定
+handedness,movements[scissors].hand,各项动作的用手情况 / 用剪子 / 用手情况,基线 P14,0,有绑定
+handedness,movements[brush].hand,各项动作的用手情况 / 刷牙 / 用手情况,基线 P14,0,有绑定
+handedness,movements[knife].hand,各项动作的用手情况 / 用刀子 / 用手情况,基线 P14,0,有绑定
+handedness,movements[spoon].hand,各项动作的用手情况 / 用勺子 / 用手情况,基线 P14,0,有绑定
+handedness,movements[comb].hand,各项动作的用手情况 / 梳头 / 用手情况,基线 P14,0,有绑定
+handedness,movements[match].hand,各项动作的用手情况 / 划火柴 / 用手情况,基线 P14,0,有绑定
+handedness,movements[lid].hand,各项动作的用手情况 / 打开瓶盖 / 用手情况,基线 P14,0,有绑定
+handedness,laterality_index,利手指数（量表得分）,基线 P14,1,有绑定
+logical_memory,immediate_story,即时回忆故事单元判定,基线 P21,1,未绑定，需确认范围
+logical_memory,immediate_theme,即时回忆主题单元判定,基线 P21,0,未绑定，需确认范围
+logical_memory,delayed_story,30 分钟后回忆故事单元判定,基线 P22,1,未绑定，需确认范围
+logical_memory,delayed_theme,30 分钟后回忆主题单元判定,基线 P22,0,未绑定，需确认范围
+logical_memory,immediate_story_score,即时回忆故事单元得分,基线 P21,1,未绑定，需确认范围
+logical_memory,immediate_theme_score,即时回忆主题单元得分,基线 P21,0,未绑定，需确认范围
+logical_memory,delayed_theme_score,延迟回忆主题单元得分,基线 P22,0,未绑定，需确认范围
+logical_memory,delayed_result,最终得分（30 分钟后正确回忆的故事单元数，满分 25 分）,基线 P22,1,未绑定，需确认范围
+mes,learning[n1].points,三轮句子学习 / 第 1 轮正确要点 / 正确要点,基线 P23,1,有绑定
+mes,learning[n2].points,三轮句子学习 / 第 2 轮正确要点 / 正确要点,基线 P23,0,有绑定
+mes,learning[n3].points,三轮句子学习 / 第 3 轮正确要点 / 正确要点,基线 P23,0,有绑定
+mes,kitchen_words,30 秒内的全部原答,基线 P23,0,有绑定
+mes,kitchen_score,厨房词语流畅性得分,基线 P23,0,有绑定
+mes,conflict_errors,矛盾刺激错误位置,基线 P23,0,有绑定
+mes,short_points,第 4 次回忆正确要点,基线 P23,0,有绑定
+mes,stop_errors,敲／不敲错误位置,基线 P24,0,有绑定
+mes,long_points,第 5 次回忆正确要点,基线 P24,0,有绑定
+mes,n1_score,第 1 轮学习得分,基线 P23,1,有绑定
+mes,n2_score,第 2 轮学习得分,基线 P23,0,有绑定
+mes,n3_score,第 3 轮学习得分,基线 P23,0,有绑定
+mes,conflict_score,矛盾刺激得分,基线 P23,0,有绑定
+mes,short_score,短延迟回忆得分,基线 P23,0,有绑定
+mes,touch_right_score,拇指连续触四指尖（右手）得分,基线 P23,0,有绑定
+mes,touch_left_score,拇指连续触四指尖（左手）得分,基线 P23,0,有绑定
+mes,scissors_right_score,剪刀状（右手）得分,基线 P23,0,有绑定
+mes,scissors_left_score,剪刀状（左手）得分,基线 P23,0,有绑定
+mes,tube_right_score,眼前—同侧耳—嘴前（右手）得分,基线 P23,0,有绑定
+mes,tube_left_score,眼前—同侧耳—嘴前（左手）得分,基线 P23,0,有绑定
+mes,cross_right_score,画十字（右手）得分,基线 P23,0,有绑定
+mes,cross_left_score,画十字（左手）得分,基线 P23,0,有绑定
+mes,fist_right_score,握拳—掌缘—平放（右手）得分,基线 P23,0,有绑定
+mes,fist_left_score,握拳—掌缘—平放（左手）得分,基线 P23,0,有绑定
+mes,gestures_score,左右手动作小计,基线 P23,0,有绑定
+mes,stop_score,敲／不敲得分,基线 P24,0,有绑定
+mes,long_score,长延迟回忆得分,基线 P24,0,有绑定
+mes,total_score,MES 总分,基线 P24,1,有绑定
+mmse,score_01,哪一年？,基线 P14,1,有绑定
+mmse,score_02,什么季节？,基线 P14,0,有绑定
+mmse,score_03,几月份？,基线 P14,0,有绑定
+mmse,score_04,几号？,基线 P14,0,有绑定
+mmse,score_05,星期几？,基线 P14,0,有绑定
+mmse,score_06,什么城市？,基线 P14,0,有绑定
+mmse,score_07,城区？,基线 P14,0,有绑定
+mmse,score_08,街道？,基线 P14,0,有绑定
+mmse,score_09,第几层楼？,基线 P14,0,有绑定
+mmse,score_10,什么地方？,基线 P14,0,有绑定
+mmse,score_11,学习（第一遍） · 皮球,基线 P14,0,有绑定
+mmse,score_12,学习（第一遍） · 国旗,基线 P14,0,有绑定
+mmse,score_13,学习（第一遍） · 树木,基线 P14,0,有绑定
+mmse,score_14,连续减 7 · 第 1 次得分,基线 P14,0,有绑定
+mmse,score_15,连续减 7 · 第 2 次得分,基线 P15,0,有绑定
+mmse,score_16,连续减 7 · 第 3 次得分,基线 P15,0,有绑定
+mmse,score_17,连续减 7 · 第 4 次得分,基线 P15,0,有绑定
+mmse,score_18,连续减 7 · 第 5 次得分,基线 P15,0,有绑定
+mmse,score_19,延迟回忆 · 皮球,基线 P15,0,有绑定
+mmse,score_20,延迟回忆 · 国旗,基线 P15,0,有绑定
+mmse,score_21,延迟回忆 · 树木,基线 P15,0,有绑定
+mmse,score_22,（检查者出示手表）这叫什么？,基线 P15,0,有绑定
+mmse,score_23,（检查者出示铅笔）这叫什么？,基线 P15,0,有绑定
+mmse,score_24,我说一句话，我说完以后您重复一遍，好吗？“大家齐心协力拉紧绳”,基线 P15,0,有绑定
+mmse,score_25,请您念一念这句话，并按这句话的意思去做。,基线 P15,0,有绑定
+mmse,score_26,右手拿纸,基线 P15,0,有绑定
+mmse,score_27,双手对折,基线 P15,0,有绑定
+mmse,score_28,放到左腿上,基线 P15,0,有绑定
+mmse,score_29,（指着纸上空白处）请您写一个完整的句子，要表达一定意义,基线 P15,0,有绑定
+mmse,score_30,（出示临摹图）请您照着这个样子把它画下来,基线 P15,0,有绑定
+mmse,total,总分,基线 P14,1,有绑定
+mocab,timing.started_at,施测时间 / 开始时间,基线 P30,0,有绑定
+mocab,timing.ended_at,施测时间 / 结束时间,基线 P30,0,有绑定
+mocab,timing.elapsed,施测时间 / 总用时,基线 P30,0,有绑定
+mocab,executive_score,连线,基线 P30,1,有绑定
+mocab,immediate[immediate_1].words,即刻回忆（不计分） / 第一次 / 正确词,基线 P30,0,有绑定
+mocab,immediate[immediate_2].words,即刻回忆（不计分） / 第二次 / 正确词,基线 P30,0,有绑定
+mocab,fruits[fruit_1].words,水果名称 / 1–15 秒 / 原答,基线 P30,0,有绑定
+mocab,fruits[fruit_2].words,水果名称 / 16–30 秒 / 原答,基线 P30,0,有绑定
+mocab,fruits[fruit_3].words,水果名称 / 31–45 秒 / 原答,基线 P30,0,有绑定
+mocab,fruits[fruit_4].words,水果名称 / 46–60 秒 / 原答,基线 P30,0,有绑定
+mocab,fruit_count,有效水果数,基线 P30,0,有绑定
+mocab,fluency_score,流畅性得分,基线 P30,0,有绑定
+mocab,orientation_correct,定向答对的项目,基线 P30,0,有绑定
+mocab,orientation_score,定向得分,基线 P30,0,有绑定
+mocab,payment_correct,正确付款方式编号,基线 P30,0,有绑定
+mocab,payment_errors,错误付款方式（如有）,基线 P30,0,有绑定
+mocab,calculation_score,计算得分,基线 P30,0,有绑定
+mocab,abstraction_correct,抽象答对的组别,基线 P30,0,有绑定
+mocab,abstraction_score,抽象得分,基线 P30,0,有绑定
+mocab,recall.free,延迟回忆 / 自由回忆,基线 P30,0,有绑定
+mocab,recall.category,延迟回忆 / 分类提示,基线 P30,0,有绑定
+mocab,recall.multiple,延迟回忆 / 多选提示,基线 P30,0,有绑定
+mocab,delayed_score,延迟回忆得分,基线 P30,0,有绑定
+mocab,visual_objects,正确识别的物品,基线 P30,0,有绑定
+mocab,visual_count,正确识别数,基线 P30,0,有绑定
+mocab,visual_score,视知觉得分,基线 P30,0,有绑定
+mocab,naming_correct,命名正确的动物,基线 P30,0,有绑定
+mocab,naming_score,命名得分,基线 P30,0,有绑定
+mocab,attention_white_errors,白底错误数,基线 P30,0,有绑定
+mocab,attention_white_score,白底注意得分,基线 P30,0,有绑定
+mocab,attention_black_errors,黑底错误数,基线 P30,0,有绑定
+mocab,attention_black_score,黑底注意得分,基线 P30,0,有绑定
+mocab,total_score,MoCA-B 总分（满分 30 分）,基线 P30,1,有绑定
+npi,informant_relation,知情者与患者的关系,基线 P25,0,有绑定
+npi,informant_relation_other,其他知情者关系,基线 P25,0,有绑定
+npi,symptoms[q1].present,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 有无,基线 P25,1,有绑定
+npi,symptoms[q1].frequency,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q1].severity,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q1].product,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q1].distress,近一个月的行为变化 / 妄想：（错误的观念如：认为别人偷他/她的东西？怀疑有人害他？怀疑配偶不忠？怀疑要遗弃他？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q2].present,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 有无,基线 P25,0,有绑定
+npi,symptoms[q2].frequency,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q2].severity,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q2].product,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q2].distress,近一个月的行为变化 / 幻觉：（视幻觉或听幻觉？看到或听到不存在的东西或声音？和实际不存在的人说话？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q3].present,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 有无,基线 P25,0,有绑定
+npi,symptoms[q3].frequency,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q3].severity,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q3].product,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q3].distress,近一个月的行为变化 / 激越/攻击性：（拒绝别人的帮助？难以驾驭？固执？向别人大喊大叫？大骂别人？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q4].present,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 有无,基线 P25,0,有绑定
+npi,symptoms[q4].frequency,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q4].severity,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q4].product,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q4].distress,近一个月的行为变化 / 抑郁/心境恶劣：（说或表现出伤心或情绪低落？哭泣？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q5].present,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 有无,基线 P25,0,有绑定
+npi,symptoms[q5].frequency,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q5].severity,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q5].product,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q5].distress,近一个月的行为变化 / 焦虑：（与照料者分开后不安？精神紧张的表现如呼吸急促、叹气、不能放松或感觉紧张？对将来的事情担心？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q6].present,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 有无,基线 P25,0,有绑定
+npi,symptoms[q6].frequency,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q6].severity,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q6].product,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q6].distress,近一个月的行为变化 / 情感高涨/欣快：（过于高兴、感觉过于良好？对别人的并不觉得有趣的事情感到幽默并开怀大笑？与情景场合不符的欢乐？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q7].present,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 有无,基线 P25,0,有绑定
+npi,symptoms[q7].frequency,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q7].severity,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q7].product,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q7].distress,近一个月的行为变化 / 情感淡漠：（对以前感兴趣的活动丧失兴趣？对别人的活动和计划漠不关心？自发活动比以前少？） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q8].present,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 有无,基线 P25,0,有绑定
+npi,symptoms[q8].frequency,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 发生频率,基线 P25,0,有绑定
+npi,symptoms[q8].severity,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 严重度,基线 P25,0,有绑定
+npi,symptoms[q8].product,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 发生频率×严重度,基线 P25,0,有绑定
+npi,symptoms[q8].distress,近一个月的行为变化 / 去抑制：（行为突兀，如与陌生人讲话，自来熟？说话不顾及别人的感受？说一些粗话或谈论性？而以前他/她不会说这些） / 痛苦度,基线 P25,0,有绑定
+npi,symptoms[q9].present,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 有无,基线 P26,0,有绑定
+npi,symptoms[q9].frequency,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 发生频率,基线 P26,0,有绑定
+npi,symptoms[q9].severity,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 严重度,基线 P26,0,有绑定
+npi,symptoms[q9].product,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 发生频率×严重度,基线 P26,0,有绑定
+npi,symptoms[q9].distress,近一个月的行为变化 / 易激惹/不稳定：（不耐烦或疯狂的举动？对延误无法忍受？对计划中的活动不能耐心等待？突然暴动？） / 痛苦度,基线 P26,0,有绑定
+npi,symptoms[q10].present,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 有无,基线 P26,0,有绑定
+npi,symptoms[q10].frequency,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 发生频率,基线 P26,0,有绑定
+npi,symptoms[q10].severity,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 严重度,基线 P26,0,有绑定
+npi,symptoms[q10].product,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 发生频率×严重度,基线 P26,0,有绑定
+npi,symptoms[q10].distress,近一个月的行为变化 / 异常运动行为：（反复进行无意义的活动，如围着房屋转圈、摆弄纽扣、用绳子包扎捆绑等？无目的的活动，多动？） / 痛苦度,基线 P26,0,有绑定
+npi,symptoms[q11].present,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 有无,基线 P26,0,有绑定
+npi,symptoms[q11].frequency,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 发生频率,基线 P26,0,有绑定
+npi,symptoms[q11].severity,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 严重度,基线 P26,0,有绑定
+npi,symptoms[q11].product,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 发生频率×严重度,基线 P26,0,有绑定
+npi,symptoms[q11].distress,近一个月的行为变化 / 睡眠/夜间行为：（晚上把别人弄醒？早晨很早起床？白天频繁打盹？） / 痛苦度,基线 P26,0,有绑定
+npi,symptoms[q12].present,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 有无,基线 P26,0,有绑定
+npi,symptoms[q12].frequency,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 发生频率,基线 P26,0,有绑定
+npi,symptoms[q12].severity,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 严重度,基线 P26,0,有绑定
+npi,symptoms[q12].product,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 发生频率×严重度,基线 P26,0,有绑定
+npi,symptoms[q12].distress,近一个月的行为变化 / 食欲和进食障碍：（体重增加？体重减轻？喜欢食物的口味发生变化？） / 痛苦度,基线 P26,0,有绑定
+npi,symptom_total,总分（发生频率×严重度）,基线 P26,1,有绑定
+npi,distress_total,总分（痛苦度）,基线 P26,1,有绑定
+present_illness,chief_complaint,主诉,基线 P13,1,未绑定，需确认范围
+present_illness,cognitive_manifestations,认知障碍的表现（请举例）,基线 P13,1,未绑定，需确认范围
+present_illness,bpsd,痴呆的精神行为症状（BPSD）,基线 P13,1,未绑定，需确认范围
+psqi,q1,过去 1 个月，你晚上通常几点上床睡觉？,基线 P27,1,有绑定
+psqi,q2,近 1 个月，从上床到睡着通常需要几分钟？,基线 P27,1,有绑定
+psqi,q3,过去 1 个月，你早上通常几点起床？,基线 P27,0,有绑定
+psqi,q4,近 1 个月，每晚通常实际睡了几小时？不包括躺在床上没睡着的时间。,基线 P27,0,有绑定
+psqi,q5a,入睡困难（30 分钟内不能入睡）,基线 P27,0,有绑定
+psqi,q5b,夜间易醒或早醒,基线 P27,0,有绑定
+psqi,q5c,夜间去厕所,基线 P27,0,有绑定
+psqi,q5d,呼吸不畅,基线 P27,0,有绑定
+psqi,q5e,咳嗽或鼾声高,基线 P27,0,有绑定
+psqi,q5f,感觉冷,基线 P27,0,有绑定
+psqi,q5g,感觉热,基线 P27,0,有绑定
+psqi,q5h,做噩梦,基线 P27,0,有绑定
+psqi,q5i,疼痛不适,基线 P27,0,有绑定
+psqi,q5j,其它影响睡眠的事情,基线 P27,0,有绑定
+psqi,q5j_description,请说明其他影响睡眠的事情,基线 P27,0,有绑定
+psqi,q6,近 1 个月，总的来说，你觉得睡眠质量怎么样？,基线 P27,0,有绑定
+psqi,q7,近 1 个月，你多久用一次药物帮助睡眠？医生开的药和在药店买的药都算。,基线 P27,0,有绑定
+psqi,q8,近 1 个月，你在开车、吃饭或参加社会活动时，多久会有一次难以保持清醒的情况？,基线 P28,0,有绑定
+psqi,q9,近 1 个月，你做事情时有精力不足的情况吗？,基线 P28,0,有绑定
+psqi,q10,你有睡眠同伴（包括配偶等）或室友吗？,基线 P28,0,有绑定
+psqi,partner_a,近 1 个月，患者睡觉时大声打鼾的频率,基线 P28,0,有绑定
+psqi,partner_b,近 1 个月，患者睡觉时呼吸长时间停顿的频率,基线 P28,0,有绑定
+psqi,partner_c,近 1 个月，患者睡觉时腿部抽动或痉挛的频率,基线 P28,0,有绑定
+psqi,partner_d,近 1 个月，患者睡觉时辨不清方向或出现混乱的频率,基线 P28,0,有绑定
+psqi,partner_e,近 1 个月，患者出现其他睡不安宁情况的频率,基线 P28,0,有绑定
+psqi,partner_e_description,请描述患者睡不安宁的其他表现,基线 P28,0,有绑定
+psqi,sleep_quality_score,睡眠质量得分,基线 P28,0,有绑定
+psqi,sleep_latency_score,入睡时间得分,基线 P28,0,有绑定
+psqi,sleep_duration_score,睡眠时间得分,基线 P28,0,有绑定
+psqi,sleep_efficiency_score,睡眠效率得分,基线 P28,0,有绑定
+psqi,sleep_disturbances_score,睡眠障碍得分,基线 P28,0,有绑定
+psqi,sleeping_medication_score,催眠药物得分,基线 P28,0,有绑定
+psqi,daytime_dysfunction_score,日间功能障碍得分,基线 P28,0,有绑定
+psqi,total_score,总分,基线 P28,1,有绑定
+rbdsq,q1,我有时做很生动的梦,基线 P28,1,有绑定
+rbdsq,q2,我的梦里常出现攻击或暴力行为,基线 P28,0,有绑定
+rbdsq,q3,我睡着后所做的动作大部分与我的梦境一致,基线 P28,0,有绑定
+rbdsq,q4,我知道睡着时我的手或脚会动,基线 P28,0,有绑定
+rbdsq,q5,患者睡着时曾伤到或险些伤到自己或床伴,基线 P28,0,有绑定
+rbdsq,q6,患者过去或现在睡着时，是否出现过以下任一种情况？,基线 P29,0,有绑定
+rbdsq,q6_1,患者睡着时说梦话、大声哭喊、咒骂或大笑,基线 P29,0,有绑定
+rbdsq,q6_2,患者睡着时突发肢体大动作，如打斗,基线 P29,0,有绑定
+rbdsq,q6_3,患者睡着时做出不必要的手势或复杂动作，如挥手、敬礼、拍蚊子或把手伸到床外,基线 P29,0,有绑定
+rbdsq,q6_4,患者睡着时有东西掉下床，如床头灯、书或眼镜,基线 P29,0,有绑定
+rbdsq,q7,我曾被自己睡着后做出的动作惊醒,基线 P29,0,有绑定
+rbdsq,q8,醒后梦的大部分内容我记得很清楚,基线 P29,0,有绑定
+rbdsq,q9,我的睡眠常受上述情况影响,基线 P29,0,有绑定
+rbdsq,q10,我曾患或正患神经系统疾病（如脑卒中，脑外伤后帕金森综合征，不安腿综合征，发作性睡病，抑郁，癫痫，脑炎等）,基线 P29,0,有绑定
+rbdsq,total_score,总分（0–13 分）,基线 P29,1,有绑定
+scd_q9,q1,你认为自己有记忆问题吗？,基线 P7,1,有绑定
+scd_q9,q2,你回忆 3-5 天前的对话有困难吗？,基线 P7,0,有绑定
+scd_q9,q3,你觉得自己近两年有记忆问题吗？,基线 P7,0,有绑定
+scd_q9,q4,下列问题经常发生吗：忘记对个人来说重要的日期（如生日等）,基线 P7,0,有绑定
+scd_q9,q5,下列问题经常发生吗：忘记常用号码,基线 P7,0,有绑定
+scd_q9,q6,总的来说，你是否认为自己对要做的事或要说的话容易忘记？,基线 P7,0,有绑定
+scd_q9,q7,下列问题经常发生吗：到了商店忘记要买什么,基线 P7,0,有绑定
+scd_q9,q8,你认为自己的记忆力比 5 年前要差吗？,基线 P7,0,有绑定
+scd_q9,q9,你认为自己越来越记不住东西放哪儿了吗？,基线 P7,0,有绑定
+scd_q9,total,总分（0–9 分）,基线 P7,1,有绑定
+scenario,cognitive_1.severity,认知情景 · 张亮 / 您认为，张亮在集中注意力或记东西方面有没有困难？程度如何？,基线 P31,1,未绑定，需确认范围
+scenario,cognitive_3.severity,认知情景 · 刘军 / 您认为，在过去一个月内，刘军在集中注意力或记东西方面有没有困难？程度如何？,基线 P31,0,未绑定，需确认范围
+scenario,cognitive_4.severity,认知情景 · 李伟 / 您认为，李伟在集中注意力或记东西方面有没有困难？程度如何？,基线 P31,0,未绑定，需确认范围
+scenario,emotional_1.severity,情绪情景 · 唐静 / 您认为，在过去一个月内，她有没有感觉到悲伤、消沉或抑郁？程度如何？,基线 P32,1,未绑定，需确认范围
+scenario,emotional_2.severity,情绪情景 · 李峰 / 您认为，在过去一个月内，他有没有感觉到悲伤、消沉或抑郁？程度如何？,基线 P32,0,未绑定，需确认范围
+scenario,emotional_3.severity,情绪情景 · 郑波 / 您认为，在过去一个月内，他有没有感觉到悲伤、消沉或抑郁？程度如何？,基线 P32,0,未绑定，需确认范围
+structured_interview,initial_memory,记忆力,基线 P8,1,未绑定，需确认范围
+structured_interview,initial_language,语言 / 找词困难,基线 P8,1,未绑定，需确认范围
+structured_interview,initial_planning,组织能力 / 计划能力,基线 P8,0,未绑定，需确认范围
+structured_interview,initial_attention,注意力 / 专心,基线 P8,0,未绑定，需确认范围
+structured_interview,initial_other,其他认知功能方面,基线 P8,0,未绑定，需确认范围
+structured_interview,patient_memory.decline,记忆力 / 你是否觉得你的记性变差了？,基线 P8,0,未绑定，需确认范围
+structured_interview,patient_memory.worry,记忆力 / 如果是，你是否会担心？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_memory.onset,记忆力 / 如果是，你觉得什么时候情况变差的？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_memory.peers,记忆力 / 如果是，你是否觉得你这方面表现的比同龄人差？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_memory.consulted,记忆力 / 如果是，你是否因为这些问题去看过医生？或者你是否同你的医生谈过这个问题（在你来记忆门诊之前）？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_memory.months,记忆力 / 如果是，你第一次跟你的医生谈这些问题是什么时候？（月前 / NA）,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_language.decline,语言与找词 / 你是否比以前更频繁得寻找合适的词？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_language.worry,语言与找词 / 如果是，你是否会担心？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_language.onset,语言与找词 / 如果是，你觉得什么时候情况变差的？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_language.peers,语言与找词 / 如果是，你是否觉得你这方面表现的比同龄人差？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_language.consulted,语言与找词 / 如果是，你是否因为这些问题去看过医生？或者你是否同你的医生谈过这个问题（在你来记忆门诊之前）？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_language.months,语言与找词 / 如果是，你第一次跟你的医生谈这些问题是什么时候？（月前 / NA）,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_planning.decline,组织与计划 / 你是否感觉在做计划或有序地安排事情时越来越困难？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_planning.worry,组织与计划 / 如果是，你是否会担心？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_planning.onset,组织与计划 / 如果是，你觉得什么时候情况变差的？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_planning.peers,组织与计划 / 如果是，你是否觉得你这方面表现的比同龄人差？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_planning.consulted,组织与计划 / 如果是，你是否因为这些问题去看过医生？或者你是否同你的医生谈过这个问题（在你来记忆门诊之前）？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_planning.months,组织与计划 / 如果是，你第一次跟你的医生谈这些问题是什么时候？（月前 / NA）,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_attention.decline,注意力 / 如果你不专心做一件事情是否比以前更容易犯错？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_attention.worry,注意力 / 如果是，你是否会担心？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_attention.onset,注意力 / 如果是，你觉得什么时候情况变差的？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_attention.peers,注意力 / 如果是，你是否觉得你这方面表现的比同龄人差？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_attention.consulted,注意力 / 如果是，你是否因为这些问题去看过医生？或者你是否同你的医生谈过这个问题（在你来记忆门诊之前）？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_attention.months,注意力 / 如果是，你第一次跟你的医生谈这些问题是什么时候？（月前 / NA）,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.decline,其他认知功能 / 你是否意识到其他认知方面的问题？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.description,其他认知功能 / 它们是什么？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.worry,其他认知功能 / 如果是，你是否会担心？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.onset,其他认知功能 / 如果是，你觉得什么时候情况变差的？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.peers,其他认知功能 / 如果是，你是否觉得你这方面表现的比同龄人差？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.consulted,其他认知功能 / 如果是，你是否因为这些问题去看过医生？或者你是否同你的医生谈过这个问题（在你来记忆门诊之前）？,基线 P9,0,未绑定，需确认范围
+structured_interview,patient_other.months,其他认知功能 / 如果是，你第一次跟你的医生谈这些问题是什么时候？（月前 / NA）,基线 P9,0,未绑定，需确认范围
+structured_interview,informant_status,知情者状态,基线 P9,0,未绑定，需确认范围
+structured_interview,informant_relation,提供信息的知情者身份,基线 P9,0,未绑定，需确认范围
+structured_interview,informant_relation_other,其他知情者身份,基线 P9,0,未绑定，需确认范围
+structured_interview,informant_memory.decline,记忆力 / 你是否觉得受访者的记性变差了？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_memory.onset,记忆力 / 减退是从什么时候开始的？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_language.decline,语言与找词 / 受访者是否比以前要找词困难？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_language.onset,语言与找词 / 减退是从什么时候开始的？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_planning.decline,组织与计划 / 受访者是否越来越难做计划、有序安排事情？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_planning.onset,组织与计划 / 减退是从什么时候开始的？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_attention.decline,注意力 / 如果受访者不专心做一件事情时是否比以前更容易犯错？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_attention.onset,注意力 / 减退是从什么时候开始的？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_other.decline,其他认知功能 / 受访者在其他认知方面是否变差？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_other.description,其他认知功能 / 是哪些方面？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_other.onset,其他认知功能 / 减退是从什么时候开始的？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_behavior.decline,行为与性格 / 受访者行为或性格是否有变化？,基线 P10,0,未绑定，需确认范围
+structured_interview,informant_behavior.onset,行为与性格 / 减退是从什么时候开始的？,基线 P10,0,未绑定，需确认范围
+structured_interview,additional_cause,是否存在其他已知导致认知障碍的病因？,基线 P10,0,未绑定，需确认范围
+structured_interview,additional_fluctuation,认知表现是否存在明显波动？,基线 P10,0,未绑定，需确认范围
+structured_interview,additional_onset,认知主诉的出现形式,基线 P10,0,未绑定，需确认范围
+structured_interview,additional_progress,认知损害的进展特点,基线 P10,0,未绑定，需确认范围
+stt,a_practice_elapsed,A 练习耗时,基线 P18,0,有绑定
+stt,a_test_elapsed,A 正式耗时,基线 P18,1,有绑定
+stt,b_practice_elapsed,B 练习耗时,基线 P18,0,有绑定
+stt,b_test_elapsed,B 正式耗时,基线 P18,1,有绑定
+vft,animals[seconds_01_15].words,动物名称原答 / 1–15 秒 / 按口述顺序逐词记录,基线 P16,1,有绑定
+vft,animals[seconds_16_30].words,动物名称原答 / 16–30 秒 / 按口述顺序逐词记录,基线 P16,1,有绑定
+vft,animals[seconds_31_45].words,动物名称原答 / 31–45 秒 / 按口述顺序逐词记录,基线 P16,1,有绑定
+vft,animals[seconds_46_60].words,动物名称原答 / 46–60 秒 / 按口述顺序逐词记录,基线 P16,1,有绑定
+vft,correct_count,词语流畅性得分（正确数量）,基线 P16,1,有绑定

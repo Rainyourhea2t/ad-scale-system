@@ -1,32 +1,29 @@
-# VS Code配置说明
+# Windows 上配置 VS Code
 
-## 文件的作用
+从仓库根目录打开项目，确认能看到 `CMakeLists.txt` 和 `.vscode`。无需迁移到固定盘符。程序入口在 `src/main.cpp`，当前主界面通过左侧导航切换业务页面。
 
-- `main.cpp`：程序入口，负责启动Qt应用和主窗口。
-- `.cpp`：C++实现文件；`.h`：类型和函数声明。当前三个页面都由C++创建，没有使用其他编程语言实现窗口。
-- `CMakeLists.txt`：项目编译说明，不是业务代码。
-- `CMakePresets.json`：团队共享的编译基础配置。
-- `CMakeUserPresets.json`：每台电脑单独填写的Qt、编译器等位置，Git忽略此文件。
-- `.vscode/settings.json`：本机CMake程序位置与编辑器设置。
-- `.vscode/tasks.json`：本机“配置 Qt 项目”和“构建 Qt 项目”任务。
-- `.vscode/launch.json`：本机调试运行配置，含Qt动态库位置和调试器位置。
+## 首次配置
 
-## 当前电脑
+1. 安装 VS Code 的 C/C++ 扩展，以及配套的 Qt 6.12.0 MinGW 64 位、MinGW 13.1、CMake、Ninja 和 GDB。首次配置需要获取 QXlsx。
+2. 如果根目录还没有 `CMakeUserPresets.json`，复制[本机配置模板](CMakeUserPresets.example.json)并改成该文件名。把所有 `D:/qt` 替换为自己的 Qt 根目录。已有本机配置时核对路径即可，不要覆盖个人设置。
+3. 在 PowerShell 设置用户环境变量，示例路径请换成本机目录。该目录下应有 `6.12.0` 和 `Tools` 两个子目录。
 
-当前工程使用Qt 6.12.0及其配套MinGW 13.1，不使用另一个 `D:/MinGW` 目录中的旧编译器。Qt和编译器应采用配套版本。
+```powershell
+[Environment]::SetEnvironmentVariable("QT_ROOT", "D:\qt", "User")
+```
 
-项目已迁移至 `D:/project/ad-scale-system`，并在新目录重新生成全部编译缓存。已验证连续配置和完整编译成功，因此本机配置任务使用普通配置，保留增量编译。后续请打开这个新目录开发。
+4. 完全退出并重新打开 VS Code。在“运行和调试”选择下表配置后按 F5。构建任务先配置、再增量编译，最后由 GDB 启动。
 
-按F5会先配置、编译，再通过GDB启动。Qt窗口打开后，可以点击顶部三个标签切换页面。关闭窗口即可结束程序。
+| 启动配置 | 参数 | 适合的操作 |
+|---|---|---|
+| 临时体验模式（正常退出后清理） | `--trial` | 日常测试。先关闭临床演示，默认 entry1 |
+| 临床工作台演示（含完整示例数据） | `--clinic-demo` | 跨重启演示，默认 admin1，修改会保留 |
+| 运行量表系统（C++ / Qt） | 无 | 独立业务库，首次建立管理员 |
 
-若安装了 `C/C++ Compile Run`（发布者 `danielpinto8zz6`），请在扩展页点击它的齿轮，选择“禁用（工作区）”，并按提示重启扩展。它注册的F5会只编译当前.cpp文件，无法自动带上整个Qt工程的依赖。本项目使用“运行和调试”中的“运行量表系统（C++ / Qt）”配置。
+旧的 `--demo` 为独立只读演示服务，不对应上表的临床演示。详见[操作手册](manual.md)。
 
-若只查看代码，可打开 `src/main.cpp`、`src/mainwindow.cpp` 和三个 `src/pages/` 页面。业务功能按README的分工继续添加。
+## 排查启动问题
 
-## 队友电脑
-
-队友从GitHub克隆后，复制 `docs/CMakeUserPresets.example.json` 为根目录的 `CMakeUserPresets.json` 并修改所有安装路径，包括environment中的PATH。确认 `mingw_64` 目录对应自己的Qt版本。
-
-若使用CMake Tools按钮，先在设置中指定本机的CMake路径，再选择 `local-debug` 配置。若希望使用F5，可参考C成员的本机配置自行建立launch.json和tasks.json；各自的绝对路径保留在本机。
-
-编译后直接双击exe可能缺少Qt动态库。开发时通过配置好PATH的VS Code运行；后续独立交付的打包工作由C另行处理。
+- 若 F5 只编译当前文件，检查快捷键冲突，使用“运行和调试”中的项目配置。
+- 找不到工具时，对照 [.vscode/tasks.json](../.vscode/tasks.json) 和 [launch.json](../.vscode/launch.json) 核对环境变量，再核对本机预设中的 Qt 和工具链路径。
+- 手动运行测试前，将 Qt、MinGW 的 bin 目录以及 CMake、Ninja 所在目录加入当前终端 PATH。按 [README](../README.md) 的命令显式启用测试。安装包构建与验证见 [P1](acceptance/P1.md)。

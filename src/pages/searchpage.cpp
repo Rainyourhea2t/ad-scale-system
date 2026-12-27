@@ -1,4 +1,7 @@
 #include "storage/access.h"
+#include "storage/recordservice.h"
+#include <QPlainTextEdit>
+#include <QScreen>
 #include "searchpage.h"
 #include <QCheckBox>
 #include <QComboBox>
@@ -508,7 +511,47 @@ void SearchPage::importData()
     if (path.isEmpty()) {
         return;
     }
-    const auto result = records_->importData(path);
+    auto service=dynamic_cast<AdScale::RecordService*>(records_);
+    if(!service){showMessage("当前模式不支持导入");return;}
+    bool blocked=false;
+    const auto result=service->reviewImport(path,[&](const auto &s,const auto &issues){
+        QDialog preview(this);
+        preview.setWindowTitle("导入预览");
+        auto layout=new QVBoxLayout(&preview);
+        auto info=new QLabel(QString("待新增　医院 %1 家　患者 %2 位　评估 %3 份\n重复 %4 项　冲突 %5 项")
+            .arg(s.hospitalCount).arg(s.patientCount).arg(s.assessmentCount).arg(s.skippedObjectCount).arg(issues.size()));
+        layout->addWidget(info);
+        blocked=!issues.isEmpty();
+        if(blocked){
+            auto detail=new QPlainTextEdit;
+            detail->setReadOnly(true);
+            QStringList rows;
+            for(const auto &item:issues){
+                const auto type=item.field.section('.',0,0);
+                auto id=item.field.section('.',1);
+                if(type=="patients")id=id.section('.',0,0);
+                QString label=type=="hospitals"?"医院编号":type=="patients"?"患者编号":"评估编号";
+                rows<<label+"　"+id.simplified()+"\n"+item.message;
+            }
+            detail->setPlainText(rows.join("\n\n"));
+            detail->setStyleSheet("QPlainTextEdit{background:#fff9ef;color:#674017;border:1px solid #e9cd9d;padding:8px}");
+            layout->addWidget(detail);
+            auto notice=new QLabel("整包未写入，本地数据未变更。请核对来源和编号后重新导入。");
+            notice->setWordWrap(true);
+            layout->addWidget(notice);
+            const auto available=screen()->availableGeometry().size()-QSize(40,90);
+            const int lines=qMin(12,int(issues.size())*5);
+            preview.resize(QSize(550,155+lines*detail->fontMetrics().lineSpacing()).boundedTo(available));
+        }
+        auto buttons=new QDialogButtonBox;
+        buttons->addButton(blocked?"关闭":"取消",QDialogButtonBox::RejectRole)->setDefault(true);
+        if(!blocked)buttons->addButton("确认导入",QDialogButtonBox::AcceptRole);
+        layout->addWidget(buttons);
+        connect(buttons,&QDialogButtonBox::accepted,&preview,&QDialog::accept);
+        connect(buttons,&QDialogButtonBox::rejected,&preview,&QDialog::reject);
+        return preview.exec()==QDialog::Accepted && !blocked;
+    });
+    if(blocked){showMessage("存在冲突，整包未写入。");return;}
     if (!result.ok()) {
         showMessage(result.message);
         return;

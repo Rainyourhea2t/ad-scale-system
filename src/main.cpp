@@ -12,10 +12,26 @@
 #include <QTimer>
 #include <QMessageBox>
 #include <memory>
+#include <QLockFile>
+#include <QTranslator>
+
+class ButtonTranslations final : public QTranslator {
+public:
+    bool isEmpty() const override {return false;}
+    QString translate(const char *context,const char *source,const char *,int) const override{
+        if(qstrcmp(context,"QPlatformTheme") && qstrcmp(context,"QDialogButtonBox") &&
+           qstrcmp(context,"QMessageBox"))return {};
+        static const QMap<QString,QString> labels{{"OK","确定"},{"Cancel","取消"},{"Close","关闭"},
+            {"Yes","是"},{"No","否"},{"Save","保存"},{"Open","打开"},{"Retry","重试"}};
+        return labels.value(QString::fromUtf8(source).remove('&'));
+    }
+};
 
 int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
+    ButtonTranslations translations;
+    app.installTranslator(&translations);
     QApplication::setApplicationName(QStringLiteral("AdScaleSystem"));
     QApplication::setApplicationDisplayName(QStringLiteral("认知量表录入系统"));
     QApplication::setOrganizationName(QStringLiteral("SoftwareEngineeringGroup"));
@@ -37,11 +53,36 @@ int main(int argc, char* argv[])
     parser.addOption(seedDemoOption);
     parser.addOption(QCommandLineOption("clinic-demo","打开独立的虚构临床工作台"));
     parser.addOption(QCommandLineOption("trial","在临时副本中体验，正常退出时清理"));
+    parser.addOption(QCommandLineOption("check-install","仅在临时目录检查安装完整性"));
     parser.addOption(QCommandLineOption("archive-clinic-demo","将演示库整体移至同目录的时间戳备份，不删除数据"));
     parser.process(app);
+    if(parser.isSet("check-install")){
+        if(parser.optionNames().size()!=1)return 2;
+        QTemporaryDir probe;
+        if(!probe.isValid() || !initializeDatabase(probe.path()))return 5;
+        bool valid=QFile::exists(":/manual.md") && AdScale::ScaleCatalog::codes().size()==21;
+        for(auto code:AdScale::ScaleCatalog::codes())
+            valid &= !AdScale::ScaleCatalog::resolve(code)["fields"].toArray().isEmpty();
+        QSqlDatabase::database("adscale").close();
+        QSqlDatabase::removeDatabase("adscale");
+        return valid?0:6;
+    }
     const bool trial=parser.isSet("trial");
     if(trial && (parser.optionNames().size()!=1 || !parser.positionalArguments().isEmpty())) return 2;
     std::unique_ptr<TrialSession> session;
+    std::unique_ptr<QLockFile> databaseLock;
+    if(!trial && (!parser.isSet(demoOption) || parser.isSet(seedDemoOption))){
+        const bool fixture=parser.isSet("clinic-demo") || parser.isSet("archive-clinic-demo");
+        QString base=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        if(!fixture && !qEnvironmentVariableIsEmpty("AD_SCALE_DATA_DIR"))base=qEnvironmentVariable("AD_SCALE_DATA_DIR");
+        if(base.isEmpty() || !QDir().mkpath(base))return 3;
+        databaseLock=std::make_unique<QLockFile>(QDir(base).filePath(fixture?"clinic-demo-v3.lock":"ad-scale.lock"));
+        databaseLock->setStaleLockTime(0);
+        if(!databaseLock->tryLock()){
+            QMessageBox::warning(nullptr,"无法独占数据库","请关闭使用同一数据库的其他窗口，并检查目录权限。");
+            return 3;
+        }
+    }
     if(parser.isSet("archive-clinic-demo")){
         if(parser.isSet("clinic-demo") || parser.isSet(seedDemoOption) || parser.isSet(demoOption))return 2;
         const auto path=clinicDemoDirectory();
@@ -83,6 +124,7 @@ int main(int argc, char* argv[])
         return seedDemoHospitals() ? 0 : 1;
     }
 
+    for(;;){
     if(!demo){
         try{if(!Research::authenticate(clinic,trial))return 0;}
         catch(const QString &e){QMessageBox::critical(nullptr,"登录失败",e);return 3;}
@@ -113,5 +155,8 @@ int main(int argc, char* argv[])
         });
     }
 #endif
-    return app.exec();
+    auto result=app.exec();
+    if(result!=42)return result;
+    Access::login.clear();
+    }
 }
