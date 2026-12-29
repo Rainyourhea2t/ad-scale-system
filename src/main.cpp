@@ -1,4 +1,16 @@
+#include "pages/notice.h"
 #include "mainwindow.h"
+#include "pages/workstationtheme.h"
+
+class WorkspaceStyle final : public QProxyStyle {
+public:
+    WorkspaceStyle():QProxyStyle("Fusion"){}
+    void drawPrimitive(PrimitiveElement element,const QStyleOption *option,QPainter *painter,
+                       const QWidget *widget=nullptr)const override{
+        if(element==PE_FrameFocusRect && !(option->state & State_KeyboardFocusChange))return;
+        QProxyStyle::drawPrimitive(element,option,painter,widget);
+    }
+};
 #include "demo/clinicdemo.h"
 #include "demo/trialsession.h"
 #include "demo/demorecordservice.h"
@@ -43,6 +55,8 @@ int main(int argc, char* argv[])
     QFont font = app.font();
     font.setPointSize(11);
     app.setFont(font);
+    app.setStyle(new WorkspaceStyle);
+    app.setStyleSheet(workstationTheme());
 
     QCommandLineParser parser;
     const QCommandLineOption demoOption(QStringLiteral("demo"),
@@ -79,7 +93,7 @@ int main(int argc, char* argv[])
         databaseLock=std::make_unique<QLockFile>(QDir(base).filePath(fixture?"clinic-demo-v3.lock":"ad-scale.lock"));
         databaseLock->setStaleLockTime(0);
         if(!databaseLock->tryLock()){
-            QMessageBox::warning(nullptr,"无法独占数据库","请关闭使用同一数据库的其他窗口，并检查目录权限。");
+            Notice::warning(nullptr,"无法独占数据库","请关闭使用同一数据库的其他窗口，并检查目录权限。");
             return 3;
         }
     }
@@ -109,13 +123,13 @@ int main(int argc, char* argv[])
                 return 1;
             }
 #endif
-            QMessageBox::critical(nullptr,"演示库错误",error);return 1;}
+            Notice::critical(nullptr,"演示库错误",error);return 1;}
     }
 
     const bool demo = parser.isSet(demoOption);
     const bool seedDemo = parser.isSet(seedDemoOption);
     if (!clinic && (!demo || seedDemo) && !initializeDatabase()) {
-        QMessageBox::critical(nullptr, QStringLiteral("错误"),
+        Notice::critical(nullptr, QStringLiteral("错误"),
             QStringLiteral("数据库初始化失败，程序无法启动。"));
         return 1;
     }
@@ -127,7 +141,7 @@ int main(int argc, char* argv[])
     for(;;){
     if(!demo){
         try{if(!Research::authenticate(clinic,trial))return 0;}
-        catch(const QString &e){QMessageBox::critical(nullptr,"登录失败",e);return 3;}
+        catch(const QString &e){Notice::critical(nullptr,"登录失败",e);return 3;}
     }
     std::unique_ptr<AdScale::IRecordService> records;
     if (demo) {

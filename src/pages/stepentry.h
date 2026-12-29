@@ -32,7 +32,7 @@ inline void showHelp(QWidget *owner,const QString &code,int options=-1){
     info.setWindowTitle("量表说明");
     auto layout=new QVBoxLayout(&info);
     auto view=new QTextBrowser;
-    view->setStyleSheet("QTextBrowser{background:white;color:#18384c;border:0;padding:8px}");
+    view->setStyleSheet("QTextBrowser{background:white;color:#24272d;border:0;padding:8px}");
     view->document()->setDefaultStyleSheet("h2{color:#096864;margin-bottom:8px} p{margin:6px 0} b{color:#086866}");
     auto section=[](QString name,QString text){return "<p><b>"+name+"</b></p><p>"+text.toHtmlEscaped().replace("\n","<br>")+"</p>";};
     if(options<0)options=QMap<QString,int>{{"ESS",4},{"FAQ",5},{"ECOG",5},{"EHI",3},{"RBDSQ",2},{"GDS",2}}.value(code,-1);
@@ -216,7 +216,7 @@ class Steps final : public EntryPopup {
                 caption->setAlignment(Qt::AlignCenter);
                 caption->setAttribute(Qt::WA_TransparentForMouseEvents);
                 auto paintLabel=[caption](bool checked){
-                    caption->setStyleSheet(checked?"background:transparent;color:#ffffff":"background:transparent;color:#173752");
+                    caption->setStyleSheet(checked?"background:transparent;color:#ffffff":"background:transparent;color:#24272d");
                 };
                 paintLabel(false);
                 connect(b,&QPushButton::toggled,caption,paintLabel);
@@ -277,12 +277,12 @@ public:
         scroll->setFrameShape(QFrame::NoFrame);
         auto content=new QWidget;
         scroll->setWidget(content);
-        setStyleSheet("QWidget{background:white;color:#173752;font-size:16px}"
-            "QLineEdit,QComboBox,QPushButton{min-height:38px;border:1px solid #b7cbd6;border-radius:6px;padding:0 9px}"
-            "QPushButton:hover,QPushButton:focus{background:#eef8f7;border-color:#08777e}"
-            "QPushButton:checked,QPushButton#return{background:#086b68;color:white}"
+        setStyleSheet("QWidget{background:white;color:#24272d;font-size:16px}"
+            "QLineEdit,QComboBox,QPushButton{min-height:38px;border:1px solid #d4d9e0;border-radius:6px;padding:0 9px}"
+            "QPushButton:hover,QPushButton:focus{background:#eef8f7;border-color:#007f76}"
+            "QPushButton:checked,QPushButton#return{background:#007f76;color:white}"
             "QLineEdit{padding:0 3px}"
-            "QProgressBar{background:#e3eef0;border:0} QProgressBar::chunk{background:#08777e}"
+            "QProgressBar{background:#e3eef0;border:0} QProgressBar::chunk{background:#007f76}"
             "QWidget:disabled{color:#82949b}");
         auto box=new QVBoxLayout(content);
         box->setContentsMargins(2,6,2,6);
@@ -330,9 +330,10 @@ public:
             largeText=on;
             arrangeFooter();
             auto css=baseStyle;
-            if(on)css.replace("16px","20px").replace("38px","46px");
+            if(self)css.replace("16px",on?"24px":"20px").replace("38px","60px");
+            else if(on)css.replace("16px","20px").replace("38px","46px");
             setStyleSheet(css);
-            title->setStyleSheet(on?"font-size:25px;font-weight:bold":"font-size:20px;font-weight:bold");
+            title->setStyleSheet(QString("font-size:%1px;font-weight:bold").arg(self?(on?32:26):(on?25:20)));
             status->setStyleSheet("color:#096c69;font-weight:bold;font-size:15px");
         };
         connect(large,&QPushButton::toggled,this,applySize);

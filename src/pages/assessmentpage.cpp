@@ -1,3 +1,4 @@
+#include "pages/notice.h"
 #include "assessmentpage.h"
 #include <QLabel>
 #include <QFont>
@@ -483,7 +484,7 @@ AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
     connect(previewBtn, &QPushButton::clicked, this, [this]() {
         const QString json = QString::fromUtf8(
             QJsonDocument(collectAnswers()).toJson(QJsonDocument::Indented));
-        QMessageBox::information(this, QStringLiteral("answers 预览"), json);
+        Notice::information(this, QStringLiteral("answers 预览"), json);
     });
 
     auto* submitBtn = new QPushButton(QStringLiteral("提交（检查必填）"), this);
@@ -501,13 +502,13 @@ AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent)
         }
 
         if (!missing.isEmpty()) {
-            QMessageBox::warning(this, QStringLiteral("漏填必填项"),
+            Notice::warning(this, QStringLiteral("漏填必填项"),
                 QStringLiteral("以下必填项未填写，无法提交：\n\n%1")
                     .arg(missing.join(QStringLiteral("\n"))));
             return;
         }
 
-        QMessageBox::information(this, QStringLiteral("校验通过"),
+        Notice::information(this, QStringLiteral("校验通过"),
             QStringLiteral("必填项已全部填写，可以提交。\n（存储接口联调后接入）"));
     });
 

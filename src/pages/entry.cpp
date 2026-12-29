@@ -1,3 +1,4 @@
+#include "pages/notice.h"
 #include "storage/workflow.h"
 #include "shared/service_contract.h"
 #include <QtWidgets>
@@ -16,30 +17,6 @@ QJsonObject definition(const QString &path)
     return QJsonDocument::fromJson(file.readAll()).object();
 }
 
-class ProgressRing final : public QWidget {
-public:
-    ProgressRing() { setFixedSize(104,104); }
-    void setProgress(int filled,int total) {
-        percent=total?100*filled/total:0;
-        update();
-    }
-protected:
-    void paintEvent(QPaintEvent *) override {
-        QPainter painter(this);
-        painter.setRenderHint(QPainter::Antialiasing);
-        QRectF circle=rect().adjusted(9,9,-9,-9);
-        painter.setPen(QPen(QColor("#e1e9ed"),8));
-        painter.drawEllipse(circle);
-        painter.setPen(QPen(QColor("#288890"),8));
-        painter.drawArc(circle,90*16,-percent*360*16/100);
-        QFont font=painter.font(); font.setPixelSize(22); font.setBold(true);
-        painter.setFont(font); painter.setPen(QColor("#24788a"));
-        painter.drawText(rect(),Qt::AlignCenter,QString::number(percent)+"%");
-    }
-private:
-    int percent=0;
-};
-
 class EntryDialog final : public QDialog {
 public:
     using QDialog::QDialog;
@@ -47,11 +24,11 @@ public:
     std::function<bool()> flush;
     void reject() override {
         if(flush && dirty){
-            if(flush() || QMessageBox::question(this,"保存失败","是否放弃未保存的修改并关闭？",
+            if(flush() || Notice::question(this,"保存失败","是否放弃未保存的修改并关闭？",
                 QMessageBox::Yes|QMessageBox::No,QMessageBox::No)==QMessageBox::Yes) QDialog::reject();
             return;
         }
-        if (!dirty || QMessageBox::question(this,"放弃修改？","未保存的内容将丢失。确定离开当前量表？",
+        if (!dirty || Notice::question(this,"放弃修改？","未保存的内容将丢失。确定离开当前量表？",
             QMessageBox::Yes|QMessageBox::No,QMessageBox::No)==QMessageBox::Yes)
             QDialog::reject();
     }
@@ -75,7 +52,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     dialog.resize(QSize(1320,820).boundedTo(dialog.screen()->availableGeometry().size()-QSize(32,72)));
     dialog.setStyleSheet(entryStyle);
     auto patient=service.getPatient(input.patientId);
-    if (!patient.data) { QMessageBox::warning(owner,"无法读取患者",patient.message); return {}; }
+    if (!patient.data) { Notice::warning(owner,"无法读取患者",patient.message); return {}; }
     const auto &person=*patient.data;
     auto labelFor=[](QString text,QString name="") {
         auto l=new QLabel;
@@ -91,26 +68,21 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     top->setObjectName("top");
     auto bar=new QHBoxLayout(top);
     bar->setContentsMargins(20,12,20,12);
-    bar->addWidget(labelFor("AD   临床认知评估管理平台","brand"));
+    bar->addWidget(labelFor(person.name+"    "+(person.localPatientNo.isEmpty()?person.patientId.left(8):person.localPatientNo),"brand"));
     bar->addStretch();
-    bar->addWidget(labelFor("量表评估","activeNav"));
-    bar->addStretch();
-    bar->addWidget(labelFor(task?(readOnly?"量表复核  /  只读":task->kind+"  /  "+QString::number(task->done())+" 项已完成"):readOnly?"已提交  /  只读":input.expectedRevision>0?"更正正式记录":
+    bar->addWidget(labelFor(task?(readOnly?"量表复核  /  只读":task->kind+"  /  "+QString::number(task->done())+" / "+QString::number(task->items.size())+" 份量表已完成"):readOnly?"已提交  /  只读":input.expectedRevision>0?"更正正式记录":
         input.assessmentId.isEmpty()?"新建评估":"继续草稿"));
     bar->addStretch();
-    bar->addWidget(labelFor(person.name.left(14)+"    "+(person.localPatientNo.isEmpty()?person.patientId.left(8):person.localPatientNo.left(16))));
     bar->addSpacing(12);
     auto toggle=new QPushButton("收起摘要");
     bar->addWidget(toggle);
     root->addWidget(top);
-    auto context=new QWidget;
-    context->setObjectName("context");
-    auto contextLayout=new QVBoxLayout(context);
-    contextLayout->setContentsMargins(22,9,22,10);
-    contextLayout->setSpacing(4);
-    contextLayout->addWidget(labelFor("患者档案 / 评估任务 / "+form["title"].toString(),"muted"));
-    contextLayout->addWidget(labelFor("患者 "+person.name+" · 本次认知功能评估","h"));
-    root->addWidget(context);
+    if(task && !readOnly && task->focus==input.scaleCode && !task->comment.isEmpty()){
+        auto reason=new QPlainTextEdit;reason->setReadOnly(true);
+        reason->setPlainText((task->phase=="returned"?"退回原因  ":"更正原因  ")+task->comment);
+        reason->setMaximumHeight(68);reason->setStyleSheet("QPlainTextEdit{background:#fff6ed;color:#873b18;border:none;padding:6px 16px}");
+        root->addWidget(reason);
+    }
     auto work=new QHBoxLayout;
     work->setSpacing(16);
     work->setContentsMargins(12,14,16,14);
@@ -214,24 +186,20 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         l->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
         side->addWidget(l);
     };
-    detail(person.name+"    "+(person.sex==Sex::Male?"男":person.sex==Sex::Female?"女":"性别未知"));
-    detail(person.localPatientNo.isEmpty()?"系统编号    "+person.patientId.left(8)+"…":"院内编号    "+person.localPatientNo);
-    side->itemAt(side->count()-1)->widget()->setToolTip(person.patientId);
+    detail(person.sex==Sex::Male?"男":person.sex==Sex::Female?"女":"性别未知");
     detail("出生    "+(person.birthDate.isValid()?person.birthDate.toString(Qt::ISODate):"未登记"));
     QString hospital=input.hospitalId;
     auto hospitals=service.listHospitals();
     if (hospitals.data) for (auto h:*hospitals.data) if (h.hospitalId==hospital) hospital=h.name;
     detail("医院    "+hospital);
     side->addSpacing(10);
-    side->addWidget(labelFor("填写进度","h"));
+    side->addWidget(labelFor("必填进度","h"));
     auto count=labelFor("","count");
     side->addWidget(count);
     auto meter=new QProgressBar;
     meter->setTextVisible(false);
     meter->setFixedHeight(6);
-    layout->addWidget(meter);
-    auto ring=new ProgressRing;
-    side->addWidget(ring,0,Qt::AlignHCenter);
+    side->addWidget(meter);
     auto required=labelFor("","muted");
     side->addWidget(required);
     auto next=new QPushButton("定位未填必填项");
@@ -310,6 +278,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     auto progress=labelFor("","muted");
     progress->setWordWrap(true);
     bottom->addWidget(progress,1);
+    auto notice=labelFor("","muted");notice->setWordWrap(true);notice->hide();layout->addWidget(notice);
     auto message=labelFor("","error");
     message->setWordWrap(true);
     message->hide();
@@ -373,11 +342,11 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         }
         QString state=filled==0?"未填写":filled==total?"已填完":"填写中";
         if (current) current->setText(input.scaleCode+" "+form["title"].toString()+"\n"+(readOnly?(task?"只读":"已提交"):state));
-        count->setText(QString("%1 / %2 项").arg(filled).arg(total));
-        meter->setRange(0,must);
+        count->setText(QString("%1 / %2").arg(must-missing.size()).arg(must));
+        meter->setRange(0,qMax(1,must));
+        meter->setVisible(must>0);
         meter->setValue(must-missing.size());
-        ring->setProgress(must-missing.size(),must);
-        required->setText(QString("必填已录 %1 / %2").arg(must-missing.size()).arg(must));
+        required->setText(QString("全部条目已录 %1 / %2").arg(filled).arg(total));
         next->setEnabled(!missing.isEmpty());
         QString scoring=summary.isEmpty()?QString():"手录分数\n"+summary.trimmed();
         if(input.scaleCode=="ESS"){
@@ -391,8 +360,8 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         score->setVisible(!scoring.isEmpty());
         score->setText(scoring.trimmed());
         if(steps)steps->updateProgress();
-        progress->setText(QString("%1    ·    已录 %2 / %3 项     * 必填剩余 %4 项")
-            .arg(readOnly?"只读":dialog.dirty?"未保存":state).arg(filled).arg(total).arg(missing.size()));
+        progress->setText(QString("%1    ·    必填剩余 %2 项")
+            .arg(readOnly?"只读":dialog.dirty?"未保存":state).arg(missing.size()));
     };
     QString section;
     QList<QPair<QString,QWidget*>> locations;
@@ -680,10 +649,10 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             position=(position+1)%locations.size();
             if (!locations[position].first.contains(term,Qt::CaseInsensitive)) continue;
             scroll->ensureWidgetVisible(locations[position].second,20,90);
-            message->setText(locations[position].first.left(78)); message->show();
+            notice->setText(locations[position].first.left(78)); notice->show();
             return;
         }
-        message->setText("未找到对应题目"); message->show();
+        notice->setText("未找到对应题目"); notice->show();
     });
     if (readOnly) {body->setEnabled(false);date->setEnabled(false);}
     QString switchTo;
@@ -785,6 +754,10 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                     return;
                 }
                 steps=&page;
+                if(patient){
+                    page.setWindowFlag(Qt::FramelessWindowHint);
+                    page.setWindowState(Qt::WindowFullScreen);
+                }
                 page.exec();
                 steps=nullptr;
             }
@@ -792,8 +765,8 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             QString note=task?"已返回量表，请核对回答和未填项。":"已返回量表，请核对后保存草稿或提交。";
             if(code=="GDS")note+=" 患者原答与评分分开记录，请按纸表核对各项评分。";
             if(code=="PSQI")note+=" 请核对同伴观察、文字补录和因子评分。";
-            message->setText(note);
-            message->show();
+            notice->setText(note);
+            notice->show();
         };
         if(code=="SCD"){
             auto menu=new QMenu(guided);
@@ -852,12 +825,12 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 }
                 dialog.accept();return;
             }
-            if (mode==SaveMode::Submit && QMessageBox::question(&dialog,"确认提交",
+            if (mode==SaveMode::Submit && Notice::question(&dialog,"确认提交",
                 person.name+"  ·  "+hospital+"  ·  "+input.scaleCode+"  ·  "+date->text()+
                 (input.expectedRevision>0?"\n确认更正这份已提交记录？":"\n提交后将转为只读，修改需走更正流程。"),
                 QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) return;
             auto result=service.saveAssessment(input,mode);
-            if (result.ok()) { dialog.accept(); return; }
+            if (result.ok()) { Notice::toast(owner,mode==SaveMode::Draft?"草稿已保存":"评估已提交");dialog.accept(); return; }
             QString message=result.message;
             if (!result.fieldErrors.isEmpty()) {
                 const auto err=result.fieldErrors.first();
@@ -865,7 +838,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 auto widget=editors.value(err.field.section('.',1));
                 if (widget) { scroll->ensureWidgetVisible(widget); widget->setFocus(); }
             }
-            QMessageBox::warning(&dialog,"保存失败",message);
+            Notice::warning(&dialog,"保存失败",message);
         });
     }
 
@@ -877,7 +850,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             switchTo=code;dialog.accept();return;
         }
         if(!owner->findChild<QComboBox*>("entryScale")) return;
-        if (QMessageBox::question(&dialog,"切换量表",
+        if (Notice::question(&dialog,"切换量表",
             "为 "+person.name+" 新建 "+code+" 评估？"+(dialog.dirty?QString("\n当前未保存的修改将丢失。"):QString()),
             QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) {
             nav->setCurrentItem(current);
@@ -1010,12 +983,15 @@ QWidget *createEntry(QWidget *parent,IRecordService &service)
     return page;
 }
 
-void editTask(QWidget *owner, AdScale::IRecordService &records, Workflow &flow, Task &task,QString code){
+QString editTask(QWidget *owner, AdScale::IRecordService &records, Workflow &flow, Task &task,QString code){
+    QString last;
     while(!code.isEmpty()){
         auto pos=std::find_if(task.items.begin(),task.items.end(),[&](const TaskItem &part){return part.input.scaleCode==code;});
-        if(pos==task.items.end()) return;
+        if(pos==task.items.end())break;
+        last=code;
         code=runEditor(owner,records,pos->input,!task.editable(code),&flow,&task,&*pos);
     }
+    return last;
 }
 void viewRecord(QWidget *owner,AdScale::IRecordService &records,const Assessment &r){
     AssessmentInput input{r.assessmentId,r.patientId,r.hospitalId,r.scaleCode,r.scaleVersion,r.assessmentDate,r.answers};

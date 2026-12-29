@@ -1,3 +1,4 @@
+#include "pages/workstationtheme.h"
 #include "pages/research.h"
 #include "demo/trialsession.h"
 #include "pages/stepentry.h"
@@ -43,7 +44,7 @@ QWidget *createEntry(QWidget *,AdScale::IRecordService &);
 #include <stdexcept>
 
 using namespace AdScale;
-void editTask(QWidget*,IRecordService&,Workflow&,Task&,QString);
+QString editTask(QWidget*,IRecordService&,Workflow&,Task&,QString);
 
 namespace {
 void expect(bool condition, const char* message)
@@ -281,7 +282,8 @@ void testEntry(RecordService &records)
         }
         d->close();
     });
-    for(auto action:window.menuBar()->actions())if(action->text()=="操作手册")action->trigger();
+    auto help=window.findChild<QPushButton*>("helpCenter");
+    expect(help,"manual entry");help->click();
     expect(manualOk,"manual chapters and search");
     for(bool family:{false,true}){
         QLineEdit first,second;
@@ -340,7 +342,8 @@ void testEntry(RecordService &records)
                         bool visited=false;
                         QTimer::singleShot(0,[&]{
                             auto popup=qobject_cast<QDialog*>(QApplication::activeModalWidget());
-                            expect(popup && popup!=dialog && !popup->isFullScreen(),"guided popup");
+                            const bool self=StepEntry::respondent(code) || (code=="SCD" && pass);
+                            expect(popup && popup!=dialog && popup->isFullScreen()==self,"guided popup");
                             {
                                 bool correct=false;
                                 int choices=0;
@@ -637,6 +640,10 @@ void workflowTest(RecordService &records){
         if(qEnvironmentVariableIsSet("AD_CAPTURE"))
             expect(widget->grab().save(qEnvironmentVariable("AD_CAPTURE")+file+".png"),"capture");
     };
+    grab(&w,"workbench");
+    auto queue=w.findChild<QTableWidget*>("workQueue");
+    expect(queue && queue->columnCount()==7 && queue->horizontalHeader()->isSortIndicatorShown(),"work queue");
+    button(w,"患者档案")->click();
     grab(&w,"patients");
     QTimer::singleShot(0,[&]{
         auto d=QApplication::activeModalWidget();
@@ -656,7 +663,8 @@ void workflowTest(RecordService &records){
     });
     button(w,"创建评估任务")->click();
     expect(flow.list().size()==2,"create UI");
-    button(w,"草稿管理")->click();grab(&w,"drafts");
+    auto phase=w.findChild<QComboBox*>("taskPhase");
+    expect(phase,"task views");phase->setCurrentText("草稿管理");grab(&w,"drafts");
     bool autosaved=false;
     QTimer::singleShot(100,[&]{
         auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget());
@@ -681,7 +689,7 @@ void workflowTest(RecordService &records){
         grab(d,"editor");
         d->reject();
     });
-    button(w,"打开量表")->click();expect(autosaved,"autosave failed");
+    button(*w.findChild<QStackedWidget*>("workspacePages")->currentWidget(),"继续填写")->click();expect(autosaved,"autosave failed");
     bool switched=false;
     QTimer::singleShot(80,[&]{
         auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget());
@@ -699,7 +707,7 @@ void workflowTest(RecordService &records){
         }
         d->reject();
     });
-    button(w,"打开量表")->click();expect(switched,"switch failed");
+    button(*w.findChild<QStackedWidget*>("workspacePages")->currentWidget(),"继续填写")->click();expect(switched,"switch failed");
     t=flow.list({},key).first();
     t.items[0].input.answers=completeAnswers();
     flow.save(key,t.items[0],true);
@@ -708,6 +716,28 @@ void workflowTest(RecordService &records){
     QSqlQuery check(QSqlDatabase::database("adscale"));
     expect(check.exec("SELECT count(*) FROM scale_response") && check.next() && !check.value(0).toInt(),"early publication");
     expect(!check.exec("DELETE FROM audit_events"),"audit delete");
+    button(w,"我的工作")->click();
+    auto workspace=w.findChild<QStackedWidget*>("workspacePages");
+    auto current=workspace->currentWidget();
+    auto work=current->findChild<QTableWidget*>("workQueue");
+    for(auto b:current->findChildren<QPushButton*>())if(b->text().startsWith("全部待办"))b->click();
+    work->sortItems(5,Qt::AscendingOrder);
+    expect(work->rowCount()==2,"all tasks after sort");
+    grab(&w,"sorted");
+    const auto target=work->item(0,0)->data(Qt::UserRole+1).toString();
+    expect(!work->item(0,6)->text().isEmpty() && !work->isRowHidden(0),"visible queue action");
+    work->cellClicked(0,1);
+    expect(workspace->currentWidget()==current,"patient data cells do not navigate");
+    for(int row=0;row<work->rowCount();++row){
+        expect(work->item(row,5)->flags()==Qt::NoItemFlags,"status badge is read-only");
+        work->cellClicked(row,5);
+        expect(workspace->currentWidget()==current && !QApplication::activePopupWidget(),"status has no action");
+    }
+    work->cellClicked(0,6);
+    if(target!=key){
+        auto taskList=w.findChild<QTableWidget*>("taskList");
+        expect(taskList->currentItem() && taskList->currentItem()->data(Qt::UserRole).toString()==target,"sorted task identity");
+    }else expect(workspace->currentWidget()->findChild<QPlainTextEdit*>(),"review route");
     button(w,"评估任务")->click();grab(&w,"tasks");
     button(w,"量表目录")->click();grab(&w,"catalog");
     button(w,"查询与统计")->click();grab(&w,"search");
@@ -854,7 +884,7 @@ void testClinical(RecordService &records){
         if(!QFileInfo::exists(dest))expect(Unified::exportDatabase(QSqlDatabase::database("adscale"),ids,dest).isEmpty(),"clinical export");
     }
     MainWindow w(nullptr,&records,false);w.resize(1320,800);w.show();
-    for(auto page:{"医生工作台","审核归档","随访管理","历史评估","趋势分析","评估报告"}){
+    for(auto page:{"我的工作","审核中心","随访计划","患者档案","历史评估","趋势分析","评估报告"}){
         button(w,page)->click();QApplication::processEvents();
     }
     auto doc=w.findChild<QTextBrowser*>("clinicalDoc");
@@ -862,7 +892,7 @@ void testClinical(RecordService &records){
     auto taskId=user.create(p.patientId,"自定义评估",QDate::currentDate(),{"MOCAB"});
     auto latest=user.list({},taskId).first();latest.items.first().input.answers=completeAnswers();
     user.save(taskId,latest.items.first(),true);user.submit(latest,"待复核");
-    button(w,"审核归档")->click();
+    button(w,"审核中心")->click();
     auto stack=w.findChild<QStackedWidget*>("workspacePages");
     auto screen=stack->currentWidget();
     auto grid=screen->findChild<QTableWidget*>();
@@ -872,7 +902,7 @@ void testClinical(RecordService &records){
     };
     assumeRole(screen);
     for(auto note:screen->findChildren<QPlainTextEdit*>())if(!note->isReadOnly())note->setPlainText("按纸表核对");
-    button(*screen,"审核通过")->click();
+    button(*screen,"整组审核通过")->click();
     expect(user.list({},taskId).first().state=="approved","review UI");
     screen=stack->currentWidget();assumeRole(screen);
     QTimer::singleShot(100,[]{auto m=qobject_cast<QMessageBox*>(QApplication::activeModalWidget());if(m)m->button(QMessageBox::Yes)->click();});
@@ -1014,7 +1044,244 @@ int main(int argc, char* argv[])
         qputenv("AD_SCALE_DATA_DIR", QDir::current().relativeFilePath(database.path()).toUtf8());
         expect(initializeDatabase() && seedDemoHospitals(), "database/fixture initialization failed");
         RecordService records;
-        if(app.arguments().contains("--access")){Research::testAccess(records);QSqlDatabase::database("adscale").close();return 0;}
+        if(app.arguments().contains("--access")){
+            Research::testAccess(records);
+            auto loginExample=[&](QString preset,int site){
+                QTimer::singleShot(0,&app,[&]{
+                    auto d=app.activeModalWidget();
+                    auto pick=d->findChild<QComboBox*>("demoSite");
+                    pick->setCurrentIndex(site-1);
+                    d->findChild<QPushButton*>("preset_"+preset)->click();
+                    if(qEnvironmentVariableIsSet("AD_CAPTURE"))d->grab().save(qEnvironmentVariable("AD_CAPTURE")+"login-"+preset+".png");
+                    d->findChild<QPushButton*>("signIn")->click();
+                });
+                expect(Research::authenticate(true,true),"login dialog");
+                expect(Access::login==preset+QString::number(site),"example identity");
+            };
+            loginExample("entry",2);
+            {
+                MainWindow w(nullptr,&records,false);w.resize(1320,800);w.show();
+                auto workspace=w.findChild<QStackedWidget*>("workspacePages");
+                auto current=[&]{return workspace->currentWidget();};
+                auto dataScope=[&]{return current()->findChild<QComboBox*>("demoDataScope");};
+                auto queue=[&]{return current()->findChild<QTableWidget*>("workQueue");};
+                auto visibleRows=[](QTableWidget *table){
+                    int visible=0;
+                    for(int row=0;row<table->rowCount();++row)if(!table->isRowHidden(row))++visible;
+                    return visible;
+                };
+                auto originalQueue=queue();
+                expect(!w.findChild<QPushButton*>("site")->isVisible() &&
+                       w.findChild<QLabel*>("siteLabel")->text()=="澄川康复医院","single hospital is plain text");
+                bool pickerOpened=false;
+                QTimer::singleShot(0,[&]{
+                    auto d=qobject_cast<QDialog*>(app.activeModalWidget());if(!d)return;
+                    auto query=d->findChild<QLineEdit*>();auto grid=d->findChild<QTableWidget*>();
+                    if(query && grid){
+                        query->setText("0004");
+                        pickerOpened=visibleRows(grid)==1 && !button(*d,"下一步")->isEnabled();
+                    }
+                    d->reject();
+                });
+                button(*current(),"＋ 新建评估")->click();
+                expect(pickerOpened && queue()==originalQueue,"assessment patient picker and cancel");
+                expect(dataScope()->currentIndex()==0 && visibleRows(originalQueue)==5,"five workbench cases");
+                dataScope()->setCurrentIndex(1);
+                auto allQueue=queue();
+                expect(allQueue==originalQueue && allQueue->rowCount()==120,"full workbench data without recreating view");
+                dataScope()->setCurrentIndex(0);
+                bool opened=false;
+                for(int i=0;i<originalQueue->rowCount();++i)if(!originalQueue->isRowHidden(i) && originalQueue->item(i,5)->text()=="退回修改"){
+                    originalQueue->cellClicked(i,6);
+                    QTimer::singleShot(100,[&]{
+                        auto d=qobject_cast<QDialog*>(app.activeModalWidget());if(!d)return;
+                        for(auto text:d->findChildren<QPlainTextEdit*>())if(text->toPlainText().contains("退回原因"))opened=true;
+                        d->reject();
+                    });
+                    QApplication::processEvents();break;
+                }
+                expect(opened,"returned scale direct edit and reason");
+                button(*current(),"返回我的工作")->click();
+                button(w,"患者档案")->click();
+                auto patientGrid=current()->findChild<QTableWidget*>("patientTable");
+                auto searchPatient=current()->findChild<QLineEdit*>();
+                searchPatient->setText("不存在的患者");
+                expect(!button(w,"创建评估任务")->isEnabled() && !button(w,"历史评估")->isEnabled(),"no actions without patient");
+                searchPatient->clear();
+                expect(button(w,"创建评估任务")->isEnabled(),"actions restored");
+                expect(patientGrid->rowCount()==5,"five patient examples");
+                dataScope()->setCurrentIndex(1);
+                expect(patientGrid->rowCount()==40,"full patient data");
+                dataScope()->setCurrentIndex(0);
+                button(w,"评估任务")->click();
+                auto taskGrid=current()->findChild<QTableWidget*>("taskList");
+                expect(taskGrid->rowCount()==5,"five task examples");
+                auto phase=current()->findChild<QComboBox*>("taskPhase");
+                auto search=current()->findChild<QLineEdit*>();
+                search->setText("0004");phase->setCurrentText("退回修改");
+                button(w,"量表目录")->click();button(w,"返回评估任务")->click();
+                expect(search->text()=="0004" && phase->currentText()=="退回修改" && taskGrid->rowCount()==1,"return retains filters");
+                search->clear();phase->setCurrentIndex(0);
+                dataScope()->setCurrentIndex(1);
+                expect(taskGrid->rowCount()==120,"full task data");
+                dataScope()->setCurrentIndex(0);
+                button(w,"我的工作")->click();
+                QTimer::singleShot(0,&w,[&]{
+                    if(qEnvironmentVariableIsSet("AD_CAPTURE"))w.grab().save(qEnvironmentVariable("AD_CAPTURE")+"account.png");
+                    QTimer::singleShot(0,&w,[&]{
+                        auto prompt=qobject_cast<QMessageBox*>(app.activeModalWidget());
+                        if(qEnvironmentVariableIsSet("AD_CAPTURE"))prompt->grab().save(qEnvironmentVariable("AD_CAPTURE")+"logout.png");
+                        prompt->button(QMessageBox::Yes)->click();
+                    });
+                    w.findChild<QAction*>("logout")->trigger();
+                });
+                expect(app.exec()==42 && Access::login.isEmpty() && Access::sites().isEmpty(),"logout isolation");
+            }
+            loginExample("review",2);
+            expect(Access::role()=="审核医生" && !Access::edit(),"review after logout");
+            auto verifyHome=[&](QString title){
+                if(qEnvironmentVariableIsSet("AD_CAPTURE"))app.setStyleSheet(workstationTheme());
+                MainWindow w(nullptr,&records,false);w.resize(1120,800);w.show();
+                auto current=w.findChild<QStackedWidget*>("workspacePages")->currentWidget();
+                auto heading=current->findChild<QLabel*>("heading");
+                expect(heading && heading->text()==title,"role landing");
+                auto siteSwitch=w.findChild<QPushButton*>("site");
+                expect(siteSwitch && !siteSwitch->isVisible() && w.findChild<QLabel*>("siteLabel")->isVisible(),"no misleading global scope switch");
+                if(title=="审核中心"){
+                    expect(current->findChildren<QTableWidget*>().size()==2,"review queue and scores");
+                    auto scores=current->findChild<QTableWidget*>("reviewScores");
+                    auto note=current->findChild<QPlainTextEdit*>("reviewNote");
+                    auto find=current->findChild<QLineEdit*>("reviewSearch");
+                    find->setText("0003");
+                    expect(scores && scores->rowCount()>=2 && note,"pending scales");
+                    note->setPlainText("第一表意见");scores->setCurrentCell(1,0);note->setPlainText("第二表意见");
+                    auto pass=button(*current,"整组审核通过");
+                    for(bool accept:{false,true}){
+                        bool preview=false;
+                        QTimer::singleShot(0,[&]{
+                            auto d=qobject_cast<QDialog*>(QApplication::activeModalWidget());if(!d)return;
+                            auto body=d->findChild<QPlainTextEdit*>();
+                            preview=body && body->toPlainText().contains("第一表意见") && body->toPlainText().contains("第二表意见");
+                            if(accept && preview)d->accept();else d->reject();
+                        });
+                        pass->click();expect(preview,"multi-scale review preview");
+                    }
+                    auto event=Access::run("SELECT note FROM review_events WHERE actor='review2' AND event='approved' ORDER BY seq DESC LIMIT 1");
+                    expect(event.next() && event.value(0).toString().contains("第一表意见") && event.value(0).toString().contains("第二表意见"),"all opinions saved");
+                    auto after=w.findChild<QStackedWidget*>("workspacePages")->currentWidget();
+                    expect(after->findChild<QLineEdit*>("reviewSearch")->text()=="0003","review search restored");
+                }else if(title=="数据概览"){
+                    auto table=current->findChild<QTableWidget*>();
+                    expect(table && table->rowCount()==Access::sites().size(),"authorized overview");
+                    expect(!current->findChild<QComboBox*>("overviewScope")->isVisible(),"no redundant single site research filter");
+                    button(w,"数据探索")->click();
+                    auto explore=w.findChild<QStackedWidget*>("workspacePages")->currentWidget();
+                    auto download=button(*explore,"导出当前结果");
+                    auto scales=explore->findChildren<QListWidget*>();
+                    expect(scales.size()==2 && download->isEnabled(),"research export ready");
+                    for(auto list:scales)if(list->accessibleName()=="量表"){
+                        for(int i=0;i<list->count();++i)list->item(i)->setCheckState(list->item(i)->text()=="FAQ"?Qt::Checked:Qt::Unchecked);
+                    }
+                    expect(!download->isEnabled(),"filter invalidates export");
+                    button(*explore,"查询")->click();
+                    button(w,"数据概览")->click();button(w,"数据探索")->click();
+                    explore=w.findChild<QStackedWidget*>("workspacePages")->currentWidget();
+                    download=button(*explore,"导出当前结果");
+                    bool scoped=false;
+                    QTimer::singleShot(0,[&]{
+                        auto dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                        if(!dialog)return;
+                        for(auto label:dialog->findChildren<QLabel*>())if(label->text().contains("量表  FAQ") && label->text().contains("1 套量表"))scoped=true;
+                        dialog->reject();
+                    });
+                    download->click();expect(scoped,"export keeps applied scope");
+                }else{
+                    auto tabs=current->findChild<QTabBar*>();
+                    auto users=current->findChild<QTableWidget*>();
+                    expect(tabs && users && users->rowCount()>0,"account management");
+                    tabs->setCurrentIndex(1);
+                    expect(!users->isColumnHidden(6),"grants visible");
+                    tabs->setCurrentIndex(0);
+                    expect(users->isColumnHidden(6),"user list restored");
+                    button(w,"患者档案")->click();
+                    auto workspace=w.findChild<QStackedWidget*>("workspacePages");
+                    auto grid=workspace->currentWidget()->findChild<QTableWidget*>("patientTable");
+                    expect(grid && siteSwitch->isVisible() && grid->rowCount()>0,"admin can switch hospitals on clinical pages");
+                    bool switched=false;
+                    QTimer::singleShot(0,[&]{
+                        auto menu=siteSwitch->menu();
+                        for(auto a:menu->actions())if(a->data().toString()=="SIM-2" && a->isEnabled()){
+                            switched=true;a->trigger();break;
+                        }
+                        menu->close();
+                    });
+                    siteSwitch->showMenu();
+                    app.processEvents();
+                    expect(switched,"SIM-2 menu action triggered");
+                    expect(siteSwitch->text().contains("澄川"),"hospital caption updated");
+                    expect(workspace->currentWidget()->findChild<QTableWidget*>("patientTable")==grid && grid->rowCount()>0,"hospital switch keeps patient page");
+                    for(int i=0;i<grid->rowCount();++i){
+                        auto p=records.getPatient(grid->item(i,0)->data(Qt::UserRole).toString());
+                        expect(p.ok() && p.data->hospitalId=="SIM-2","switched patient hospital");
+                    }
+                    button(w,"我的工作")->click();
+                    auto queue=workspace->currentWidget()->findChild<QTableWidget*>("workQueue");
+                    expect(queue && queue->rowCount()>0,"switched work queue loaded");
+                    auto visit=Access::run("SELECT v.site FROM visits v JOIN tasks t ON t.visit=v.id WHERE t.id=?",{queue->item(0,0)->data(Qt::UserRole+1)});
+                    expect(visit.next() && visit.value(0)=="SIM-2","hospital switch persists in work queue");
+                    visit.finish();
+                    QElapsedTimer timer;timer.start();
+                    button(w,"数据质控")->click();
+                    auto qualityPage=workspace->currentWidget();
+                    auto rerun=button(*qualityPage,"重新检查");
+                    expect(rerun && !rerun->isEnabled(),"quality scan starts without blocking navigation");
+                    qInfo()<<"Quality page open ms"<<timer.restart();
+                    button(w,"医院与科室")->click();
+                    qInfo()<<"Organization page open ms"<<timer.restart();
+                    button(w,"数据质控")->click();
+                    expect(workspace->currentWidget()==qualityPage,"reuse active quality scan");
+                    qInfo()<<"Quality page return ms"<<timer.restart();
+                    while(!rerun->isEnabled() && timer.elapsed()<30000)app.processEvents(QEventLoop::WaitForMoreEvents,50);
+                    expect(rerun->isEnabled() && qualityPage->property("qualityAnswerCount").toInt()>0,"quality results displayed");
+                    if(qEnvironmentVariableIsSet("AD_CAPTURE")){
+                        for(auto label:w.findChildren<QLabel*>("transientNotice"))label->hide();
+                        w.grab().save(qEnvironmentVariable("AD_CAPTURE")+"quality.png");
+                    }
+                    timer.restart();
+                    button(w,"操作审计")->click();
+                    auto logPage=workspace->currentWidget();
+                    auto events=logPage->findChild<QTableWidget*>();
+                    expect(events && events->rowCount()==100 && button(*logPage,"下一页")->isEnabled(),"audit first page");
+                    qInfo()<<"Audit page open ms"<<timer.restart();
+                    button(*logPage,"下一页")->click();
+                    expect(events->property("offset").toInt()==100,"audit second page");
+                    auto term=logPage->findChild<QLineEdit*>();
+                    term->setText(events->item(0,3)->text());term->returnPressed();
+                    expect(events->rowCount()>0 && events->property("offset").toInt()==0,"search across audit pages");
+                    button(w,"医院与科室")->click();
+                    auto org=workspace->currentWidget();
+                    auto orgSearch=org->findChild<QLineEdit*>();
+                    auto rename=button(*org,"修改名称");
+                    expect(orgSearch && rename && rename->isEnabled(),"selected hospital actions");
+                    orgSearch->setText("no-such-hospital");
+                    expect(!rename->isEnabled() && !button(*org,"新增科室")->isEnabled() && button(*org,"新增机构")->isEnabled(),"filtered hospital actions");
+                    orgSearch->clear();
+                    org->findChild<QTableWidget*>()->selectRow(0);
+                    expect(rename->isEnabled(),"reselect restores hospital actions");
+                    button(w,"备份与恢复")->click();
+                    expect(!siteSwitch->isVisible(),"backup is database-wide");
+                    auto backup=w.findChild<QStackedWidget*>("workspacePages")->currentWidget();
+                    expect(!button(*backup,"恢复所选备份…")->isEnabled(),"backup requires deliberate selection");
+                    button(*backup,"立即备份")->click();
+                    auto list=backup->findChild<QTableWidget*>();expect(list && list->rowCount()>0,"backup listed");
+                    list->selectRow(0);expect(button(*backup,"恢复所选备份…")->isEnabled(),"selected backup");
+                }
+            };
+            verifyHome("审核中心");Research::signOut();
+            loginExample("study",2);verifyHome("数据概览");Research::signOut();
+            loginExample("admin",1);verifyHome("用户与权限");Research::signOut();
+            QSqlDatabase::database("adscale").close();return 0;
+        }
         if(app.arguments().contains("--clinical")){testClinical(records);return 0;}
         if(app.arguments().contains("--workflow")){workflowTest(records);return 0;}
         if (app.arguments().contains("--entry")) {

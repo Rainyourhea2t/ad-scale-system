@@ -1,4 +1,5 @@
 #pragma once
+#include "pages/notice.h"
 #include "research.h"
 #include <QtWidgets>
 
@@ -19,6 +20,6 @@ protected:
         try {
             if (Research::confirmOperator(prompt.textValue())) { accept(); return; }
         } catch (const QString &) {}
-        QMessageBox::warning(this,"暂未返回","无法确认当前账号，请评估员重试。");
+        Notice::warning(this,"暂未返回","无法确认当前账号，请评估员重试。");
     }
 };

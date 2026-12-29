@@ -78,6 +78,7 @@ add_executable(ad-scale-system WIN32
 qt_add_resources(ad-scale-system "clinic_fixture" PREFIX "/fixtures"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/sample-data/mocab-v1"
     FILES sample-data/mocab-v1/mocab-demo-v1.json)
+qt_add_resources(ad-scale-system "workspace_icons" PREFIX "/" BASE src/pages FILES src/pages/chevron.xpm)
 qt_add_resources(ad-scale-system "manual" PREFIX "/" BASE docs FILES docs/manual.md)
 target_include_directories(ad-scale-system PRIVATE src)
 target_link_libraries(ad-scale-system PRIVATE Qt6::Widgets Qt6::Network Qt6::PrintSupport Qt6::Sql ad-scale-reports)
@@ -139,6 +140,7 @@ if(AD_SCALE_BUILD_TESTS)
         "${CMAKE_CURRENT_SOURCE_DIR}/sample-data/mocab-v1")
 
     add_storage_test(record-report-integration tests/record_report_integration_test.cpp)
+    qt_add_resources(record-report-integration-test "test_workspace_icons" PREFIX "/" BASE src/pages FILES src/pages/chevron.xpm)
     qt_add_resources(record-report-integration-test "test_manual" PREFIX "/" BASE docs FILES docs/manual.md)
     target_sources(record-report-integration-test PRIVATE
         src/mainwindow.cpp

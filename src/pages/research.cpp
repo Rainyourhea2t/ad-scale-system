@@ -1,4 +1,6 @@
+#include "pages/notice.h"
 #include "research.h"
+#include "workstationtheme.h"
 #include "storage/snapshots.h"
 #include <QtWidgets>
 #include <QPasswordDigestor>
@@ -88,6 +90,7 @@ void seed(IRecordService &records){
             if(!person.ok())throw person.message;
             for(int v=0;v<3;++v){
                 auto day=QDate::currentDate().addDays(-729+v*330+i);
+                if(v==2 && i<6)day=QDate::currentDate().addDays(-i);
                 QStringList group{"ESS","FAQ",codes[(n+v*7)%codes.size()]};
                 int offset=n+v*7;
                 group.removeDuplicates();
@@ -127,7 +130,12 @@ void seed(IRecordService &records){
                 doctor.decide(entry.list({},id).first(),"approved","分项已核对");
                 if(v==2 && i==4)continue;
                 doctor.decide(entry.list({},id).first(),"archived","");
-                if(v==1 && i<10)entry.plan(id,QDate::currentDate().addDays(i-2),"entry"+QString::number(s+1),"定期复测");
+                if(v==1 && i<10 && i!=5){
+                    const int days=i==0?-2:14+i;
+                    entry.plan(id,QDate::currentDate().addDays(days),"entry"+QString::number(s+1),"定期复测");
+                }
+                if(v==2 && i==5)
+                    entry.plan(id,QDate::currentDate().addDays(3),"entry"+QString::number(s+1),"定期复测");
             }
         }
     }
@@ -135,7 +143,7 @@ void seed(IRecordService &records){
 }
 namespace {
 void guard(QWidget *w,std::function<void()> fn){
-    try{fn();}catch(const QString &err){QMessageBox::warning(w,"操作未完成",err);}
+    try{fn();}catch(const QString &err){Notice::warning(w,"操作未完成",err);}
 }
 }
 bool confirmOperator(const QString &password){
@@ -143,26 +151,93 @@ bool confirmOperator(const QString &password){
     return q.next() && derive(password,q.value(0).toByteArray())==q.value(1).toByteArray();
 }
 bool isDemoSession(){return demoSession;}
+void signOut(){
+    if(!enforced || login.isEmpty())return;
+    mutate([]{
+        audit(login,"退出登录");
+        run("UPDATE current_actor SET actor='anonymous' WHERE id=1");
+    });
+    login.clear();
+}
 bool authenticate(bool clinic,bool trial){
     demoSession=clinic;
     registerVersions();
     bool initial=!run("SELECT 1 FROM accounts").next();
     QDialog d;
-    d.setWindowTitle("AD 临床认知评估管理平台");
-    d.setMinimumWidth(430);
-    d.setStyleSheet("QDialog{background:#f4f8fa} QLabel{color:#163f53} QLineEdit,QPushButton{padding:8px} QPushButton{color:white;background:#14757b;border:none}");
-    auto layout=new QFormLayout(&d);layout->setSpacing(14);layout->setContentsMargins(32,28,32,28);
-    layout->addRow(new QLabel(initial?"<h2>建立首个管理员</h2>":"<h2>临床工作台登录</h2>"));
+    d.setWindowTitle("AD 临床认知评估平台");
+    d.setObjectName("loginDialog");
+    d.setMinimumWidth(448);
+    d.setStyleSheet(R"(
+        QDialog#loginDialog {background:white}
+        QLabel,QPushButton,QLineEdit,QComboBox {font:14px "Microsoft YaHei";color:#213b4e}
+        QLabel#loginHeading {font-size:23px;font-weight:600;color:#24272d}
+        QLabel#mode {font-size:13px;font-weight:600;background:#e3f4ef;color:#10655f;padding:4px 9px;border-radius:4px}
+        QLabel#hint {font-size:13px;color:#526577}
+        QFrame#examples {background:#f4f7fa;border:1px solid #e0e7ed;border-radius:8px}
+        QLineEdit,QComboBox,QPushButton {background:white;border:1px solid #ccd7df;min-height:22px;padding:7px 10px;border-radius:5px}
+        QComboBox {font-size:13px;padding:4px 9px}
+        QLineEdit:focus,QComboBox:focus,QPushButton:focus {border:1px solid #0f766e}
+        QPushButton:hover {background:#edf6f6}
+        QPushButton:checked {background:#def3ef;color:#075e57;border-color:#229487;font-weight:600}
+        QPushButton#signIn {background:#0f766e;border:1px solid #0f766e;color:white;font-size:15px;font-weight:600;padding:9px}
+        QPushButton#signIn:hover {background:#0b635c}
+    )");
+    auto layout=new QVBoxLayout(&d);
+    layout->setSpacing(12);layout->setContentsMargins(28,24,28,24);
+    auto top=new QHBoxLayout;
+    auto heading=new QLabel(initial?"建立首个管理员":"临床工作台登录");heading->setObjectName("loginHeading");
+    top->addWidget(heading);top->addStretch();layout->addLayout(top);
     auto id=new QLineEdit;auto secret=new QLineEdit;
-    secret->setEchoMode(QLineEdit::Password);
-    layout->addRow("账号",id);layout->addRow("密码",secret);
-    if(initial)secret->setPlaceholderText("至少 10 位");
-    if(clinic){
-        layout->addRow(new QLabel("虚构演示 · 机构编号 1 至 5\n评估 entry1    审核 review1    科研 study1    管理 admin1\n演示密码 CourseDemo!26"));
-        if(trial)layout->addRow(new QLabel("临时体验 · 正常退出后清理本次数据，另存的导出文件会保留。"));
-        id->setText(trial?"entry1":"admin1");secret->setText("CourseDemo!26");
+    id->setObjectName("accountId");secret->setObjectName("password");
+    id->setPlaceholderText("请输入账号");secret->setEchoMode(QLineEdit::Password);
+    secret->setPlaceholderText(initial?"至少 10 位":"请输入密码");
+    if(clinic && !initial){
+        auto mode=new QLabel(trial?"临时体验":"虚构演示");mode->setObjectName("mode");top->addWidget(mode);
+        auto panel=new QFrame;panel->setObjectName("examples");layout->addSpacing(2);layout->addWidget(panel);
+        auto options=new QVBoxLayout(panel);options->setContentsMargins(14,12,14,14);options->setSpacing(10);
+        auto row=new QHBoxLayout;options->addLayout(row);
+        row->addWidget(new QLabel("选择示例账号"));row->addStretch();
+        auto site=new QComboBox;site->setObjectName("demoSite");site->setAccessibleName("示例机构");
+        for(int n=1;n<=5;++n){
+            auto q=run("SELECT name FROM hospitals WHERE hospitalId=?",{"SIM-"+QString::number(n)});
+            site->addItem(QString("%1   %2").arg(n).arg(q.next()?q.value(0).toString():"演示机构"),n);
+        }
+        site->setMaximumWidth(215);row->addWidget(site);
+        auto presets=new QButtonGroup(panel);presets->setExclusive(true);
+        auto choices=new QHBoxLayout;choices->setSpacing(6);options->addLayout(choices);
+        const QStringList prefixes{"entry","review","study","admin"};
+        for(int k=0;k<roles.size();++k){
+            auto b=new QPushButton(roles[k]);b->setCheckable(true);b->setAutoDefault(false);
+            b->setObjectName("preset_"+prefixes[k]);b->setCursor(Qt::PointingHandCursor);
+            presets->addButton(b,k);choices->addWidget(b,1);
+        }
+        auto fill=[=]{
+            if(presets->checkedId()<0)return;
+            id->setText(prefixes.at(presets->checkedId())+site->currentData().toString());
+            secret->setText("CourseDemo!26");
+        };
+        QObject::connect(presets,&QButtonGroup::idClicked,&d,fill);
+        QObject::connect(site,&QComboBox::currentIndexChanged,&d,fill);
+        QObject::connect(id,&QLineEdit::textEdited,&d,[=]{
+            presets->setExclusive(false);
+            if(auto b=presets->checkedButton())b->setChecked(false);
+            presets->setExclusive(true);
+        });
+        presets->button(trial?0:3)->setChecked(true);fill();
     }
-    auto enter=new QPushButton(initial?"创建管理员并登录":"登录");layout->addRow(enter);
+    auto fields=new QFormLayout;fields->setHorizontalSpacing(16);fields->setVerticalSpacing(12);
+    fields->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+    fields->addRow("账号",id);fields->addRow("密码",secret);layout->addLayout(fields);
+    auto enter=new QPushButton(initial?"创建管理员并登录":"登录");
+    enter->setObjectName("signIn");enter->setDefault(true);enter->setCursor(Qt::PointingHandCursor);
+    layout->addSpacing(2);layout->addWidget(enter);
+    if(clinic){
+        auto hint=new QLabel(trial?"切换账号保留数据。关闭程序后仅保留已导出的文件。":
+                                "演示数据会保存在本机。请仅使用虚构资料。");
+        hint->setObjectName("hint");hint->setWordWrap(true);hint->setMinimumWidth(350);
+        layout->addWidget(hint);
+    }
+    id->setFocus();
     QObject::connect(enter,&QPushButton::clicked,&d,[&]{guard(&d,[&]{
         if(initial){
             mutate([&]{
@@ -183,12 +258,6 @@ bool authenticate(bool clinic,bool trial){
 }
 namespace {
 using Matrix=QList<QStringList>;
-struct Filters{
-    QStringList sites,codes;
-    QDate start,end;
-    QString sex;
-    int low=0,high=120;
-};
 QStringList fields{"机构编码","研究编号","评估年月","性别","年龄组","量表","版本","分值","取值状态","评分项"};
 Matrix queryStudy(const Filters &f){
     check(admin() || role()=="科研员");
@@ -253,33 +322,47 @@ void exportStudy(const Filters &f,QList<int> columns,QString path){
     if(stream.status()!=QTextStream::Ok || !output.commit())throw QString("导出失败");
     audit(file,"科研导出完成",{},QString::number(rows.size()-1));
 }
-Matrix quality(){
-    check(admin());
+struct QualityResult {
     Matrix issues;
-    auto q=run("SELECT a.assessmentId,a.scaleCode,a.scaleVersion,a.answers,a.hospitalId,a.status FROM assessments a "
+    int answers=0;
+    QList<int> counts;
+    QString error;
+};
+QualityResult inspectQuality(QSqlDatabase db){
+    QualityResult result;
+    auto &issues=result.issues;
+    auto query=[&](const QString &sql){return Access::run(sql,{},db);};
+    int previous=0;
+    auto stage=[&]{
+        result.counts.append(int(issues.size())-previous);
+        previous=int(issues.size());
+    };
+    auto q=query("SELECT a.assessmentId,a.scaleCode,a.scaleVersion,a.answers,a.hospitalId,a.status FROM assessments a "
         "UNION ALL SELECT i.task||'/'||i.scale,i.scale,i.version,i.answers,v.site,CASE WHEN i.complete THEN 'Submitted' ELSE 'Draft' END "
         "FROM task_items i JOIN tasks t ON t.id=i.task JOIN visits v ON v.id=t.visit WHERE i.rev>0 AND t.state<>'legacy' "
         "AND coalesce((SELECT event FROM review_events WHERE task=t.id ORDER BY seq DESC LIMIT 1),'')<>'archived'");
     while(q.next()){
+        if(QThread::currentThread()->isInterruptionRequested())throw QString("检查已取消");
+        ++result.answers;
         auto doc=QJsonDocument::fromJson(q.value(3).toByteArray());
         auto v=validateAssessmentAnswers(q.value(1).toString(),q.value(2).toString(),doc.object(),q.value(5)=="Submitted"?SaveMode::Submit:SaveMode::Draft);
         if(!doc.isObject() || !v.ok())issues<<QStringList{"错误",q.value(4).toString(),q.value(0).toString(),q.value(1).toString(),v.fieldErrors.value(0).field,v.message+" "+v.fieldErrors.value(0).message};
     }
-    q=run("SELECT a.hospitalId,a.assessmentId,a.scaleCode FROM assessments a JOIN patients p ON p.patientId=a.patientId WHERE p.hospitalId<>a.hospitalId "
+    if(q.lastError().isValid())throw q.lastError().text();
+    stage();q=query("SELECT a.hospitalId,a.assessmentId,a.scaleCode FROM assessments a JOIN patients p ON p.patientId=a.patientId WHERE p.hospitalId<>a.hospitalId "
           "UNION ALL SELECT v.site,t.id,i.scale FROM tasks t JOIN visits v ON v.id=t.visit JOIN patients p ON p.patientId=v.patient "
           "JOIN task_items i ON i.task=t.id LEFT JOIN assessments a ON i.assessment=a.assessmentId WHERE p.hospitalId<>v.site "
           "OR a.patientId<>v.patient OR a.hospitalId<>v.site OR a.scaleCode<>i.scale OR a.scaleVersion<>i.version");
     while(q.next())issues<<QStringList{"错误",q.value(0).toString(),q.value(1).toString(),q.value(2).toString(),"关联","机构、患者、量表或版本不匹配"};
-    q=run("PRAGMA foreign_key_check");
+    if(q.lastError().isValid())throw q.lastError().text();
+    stage();q=query("PRAGMA foreign_key_check");
     while(q.next())issues<<QStringList{"错误","",q.value(1).toString(),q.value(0).toString(),q.value(2).toString(),"外键异常"};
-    q=run("SELECT hospitalId,group_concat(assessmentId),scaleCode,assessmentDate FROM assessments WHERE status='Submitted' GROUP BY hospitalId,patientId,scaleCode,assessmentDate HAVING count(*)>1");
+    if(q.lastError().isValid())throw q.lastError().text();
+    stage();q=query("SELECT hospitalId,group_concat(assessmentId),scaleCode,assessmentDate FROM assessments WHERE status='Submitted' GROUP BY hospitalId,patientId,scaleCode,assessmentDate HAVING count(*)>1");
     while(q.next())issues<<QStringList{"复核",q.value(0).toString(),q.value(1).toString(),q.value(2).toString(),q.value(3).toString(),"同日同表复测"};
-    auto name=QUuid::createUuid().toString();
-    auto path=QSqlDatabase::database("adscale").databaseName();
-    auto inspect=[&]{
-        auto db=QSqlDatabase::addDatabase("QSQLITE",name);
-        db.setConnectOptions("QSQLITE_OPEN_READONLY");db.setDatabaseName(path);
-        if(!db.open())throw db.lastError().text();
+    if(q.lastError().isValid())throw q.lastError().text();
+    stage();
+    {
         QFile file(":/storage/unified/spec/verify-sqlite.sql");
         if(!file.open(QIODevice::ReadOnly))throw QString("缺少官方验收脚本");
         QString statement;int count=0;
@@ -293,15 +376,43 @@ Matrix quality(){
             ++count;
             while(verify.next())issues<<QStringList{"错误",verify.value(1).toString(),verify.value(2).toString(),"公共答卷",
                 verify.record().count()>3?verify.value(3).toString():"",verify.value(0).toString()};
+            if(verify.lastError().isValid())throw verify.lastError().text();
         }
         if(count!=9)throw QString("官方核验未完整执行");
-    };
-    try{inspect();}catch(...){QSqlDatabase::removeDatabase(name);throw;}
-    QSqlDatabase::removeDatabase(name);
-    return issues;
+    }
+    stage();
+    return result;
 }
+
+// The worker owns its SQLite handle and reads one consistent snapshot.
+class QualityScan final : public QThread {
+    QString path;
+public:
+    QualityResult result;
+    explicit QualityScan(QWidget *owner):QThread(owner),path(QSqlDatabase::database("adscale").databaseName()){}
+    ~QualityScan() override {requestInterruption();wait();}
+    void run() override {
+        const auto key=QUuid::createUuid().toString();
+        auto cleanup=qScopeGuard([&]{QSqlDatabase::removeDatabase(key);});
+        try{
+            auto db=QSqlDatabase::addDatabase("QSQLITE",key);
+            db.setDatabaseName(path);
+            db.setConnectOptions("QSQLITE_OPEN_READONLY;QSQLITE_BUSY_TIMEOUT=3000");
+            if(!db.open() || !db.transaction())throw db.lastError().text();
+            result=inspectQuality(db);
+            auto notes=Access::run("SELECT issue,actor,note FROM qc_notes",{},db);
+            QHash<QString,QString> saved;
+            while(notes.next())saved.insert(notes.value(0).toString(),notes.value(1).toString()+" · "+notes.value(2).toString());
+            if(notes.lastError().isValid())throw notes.lastError().text();
+            for(auto &row:result.issues)row<<saved.value(row.join("|"),"待复核");
+        }catch(const QString &err){result.error=err.isEmpty()?QString("无法读取数据库"):err;}
+        catch(...){result.error="质控执行失败，请重新检查";}
+    }
+};
+
 QTableWidget *grid(QStringList headers){
     auto g=new QTableWidget(0,headers.size());g->setHorizontalHeaderLabels(headers);
+    g->horizontalHeader()->setDefaultAlignment(Qt::AlignVCenter|Qt::AlignLeft);
     g->verticalHeader()->hide();g->verticalHeader()->setDefaultSectionSize(37);
     g->setShowGrid(false);g->setSelectionBehavior(QAbstractItemView::SelectRows);
     g->setSelectionMode(QAbstractItemView::SingleSelection);g->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -323,14 +434,144 @@ QPushButton *action(QBoxLayout *layout,QString label,std::function<void()> fn,bo
     auto b=new QPushButton(label);if(primary)b->setObjectName("primary");layout->addWidget(b);
     QObject::connect(b,&QPushButton::clicked,b,[=]{guard(b,fn);});return b;
 }
-void research(QWidget *w,QVBoxLayout *body){
+
+// Aggregate only rows returned by the same permission-checked study query as exploration.
+class DistributionChart final:public QWidget {
+    bool vertical;
+    QList<QPair<QString,int>> bars;
+public:
+    explicit DistributionChart(bool columns):vertical(columns){setMinimumHeight(168);}
+    void display(const QMap<QString,int> &values){
+        bars.clear();QStringList labels;
+        for(auto it=values.cbegin();it!=values.cend();++it){
+            bars.append({it.key(),it.value()});labels<<it.key()+"  "+QString::number(it.value());
+        }
+        if(!vertical)std::stable_sort(bars.begin(),bars.end(),[](const auto &a,const auto &b){return a.second>b.second;});
+        setAccessibleName(labels.join("，"));setToolTip(labels.join("\n"));update();
+    }
+    void paintEvent(QPaintEvent*)override{
+        QPainter p(this);p.setRenderHint(QPainter::Antialiasing);
+        if(bars.isEmpty()){p.drawText(rect(),Qt::AlignCenter,"暂无数据");return;}
+        int peak=1;
+        for(const auto &b:bars)peak=qMax(peak,b.second);
+        const int n=vertical?bars.size():qMin(6,int(bars.size()));
+        const int step=vertical?width()/n:height()/n;
+        for(int i=0;i<n;++i){
+            auto [name,count]=bars[i];p.setPen(QColor("#404751"));
+            if(vertical){
+                const int x=i*step,base=height()-29,h=(base-26)*count/peak;
+                p.drawText(x,base,step,28,Qt::AlignCenter,name);
+                p.drawText(x,base-h-25,step,24,Qt::AlignCenter,QString::number(count));
+                p.fillRect(x+step/5,base-h,step*3/5,h,QColor(count==peak?"#007f76":"#58b6ab"));
+            }else{
+                const int y=i*step,len=qMax(0,width()-152)*count/peak;
+                p.drawText(0,y,93,step,Qt::AlignVCenter,p.fontMetrics().elidedText(name,Qt::ElideRight,90));
+                p.fillRect(96,y+step/2-8,len,16,QColor("#007f76"));
+                p.drawText(103+len,y,49,step,Qt::AlignVCenter,QString::number(count));
+            }
+        }
+    }
+};
+void overview(QWidget *w,QVBoxLayout *body){
+    auto head=new QHBoxLayout;body->addLayout(head);
+    auto title=new QLabel("数据概览");title->setObjectName("heading");head->addWidget(title,1);
+    auto site=new QComboBox(w);site->setObjectName("overviewScope");site->setAccessibleName("统计机构");
+    auto period=new QComboBox;
+    auto ids=sites();site->addItem(QString("已授权机构  %1").arg(ids.size()));
+    QMap<QString,QString> names;
+    for(auto id:ids){
+        auto q=run("SELECT name FROM hospitals WHERE hospitalId=?",{id});
+        if(q.next()){names[id]=q.value(0).toString();site->addItem(names[id],id);}
+    }
+    period->addItems({"近两年","近一年","近半年","全部时间"});if(ids.size()>1)head->addWidget(site);
+    else site->hide();
+    head->addWidget(period);
+    auto totals=new QHBoxLayout;body->addSpacing(10);body->addLayout(totals);
+    QList<QLabel*> values;
+    for(auto name:{"覆盖机构","研究对象","有效记录"}){
+        auto part=new QVBoxLayout;totals->addLayout(part,1);
+        part->addWidget(new QLabel(name));auto value=new QLabel;values<<value;value->setObjectName("number");part->addWidget(value);
+    }
+    auto line=[body]{auto rule=new QFrame;rule->setObjectName("divider");rule->setFixedHeight(1);body->addWidget(rule);};
+    line();
+    auto charts=new QHBoxLayout;body->addLayout(charts,3);charts->setSpacing(45);
+    auto chart=[charts](QString caption,bool vertical){
+        auto group=new QVBoxLayout;charts->addLayout(group,1);
+        auto title=new QLabel(caption);title->setObjectName("name");group->addWidget(title);
+        auto plot=new DistributionChart(vertical);group->addWidget(plot,1);return plot;
+    };
+    auto scales=chart("量表分布 · 前六项",false);
+    auto ages=chart("年龄分布 · 按最近一次评估",true);
+    line();
+    auto heading=new QLabel("机构明细");heading->setObjectName("name");body->addWidget(heading);
+    auto table=grid({"机构","研究对象","量表种类","有效记录"});
+    table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);body->addWidget(table,2);
+    auto update=[=]{
+        auto selected=site->currentIndex()?QStringList{site->currentData().toString()}:ids;
+        const auto end=QDate::currentDate();
+        auto start=period->currentIndex()==3?QDate(1,1,1):end.addMonths(-QList<int>{24,12,6}.at(period->currentIndex()));
+        Matrix rows;
+        if(!selected.isEmpty())rows=queryStudy({selected,ScaleCatalog::codes(),start,end,"全部"});
+        QMap<QString,QSet<QString>> subjects,codes;QMap<QString,int> counts,byCode,byAge;
+        QMap<QString,QPair<QString,QString>> latest;
+        for(const auto &r:rows){
+            subjects[r[0]].insert(r[1]);codes[r[0]].insert(r[5]);++counts[r[0]];++byCode[r[5]];
+            if(!latest.contains(r[1]))latest.insert(r[1],{r[2],r[4]});
+        }
+        for(const auto &item:latest){
+            int age=item.second.section("–",0,0).toInt();
+            ++byAge[item.second=="未知"?"未知":age<50?"50岁以下":age>=80?"80岁以上":QString("%1–%2").arg(age/10*10).arg(age/10*10+9)];
+        }
+        values[0]->setText(QString::number(selected.size())+" 家");
+        values[1]->setText(QString::number(latest.size())+" 人");
+        values[2]->setText(QString::number(rows.size())+" 份");
+        scales->display(byCode);ages->display(byAge);
+        Matrix detail;
+        for(auto id:selected)detail<<QStringList{names.value(id,id),QString::number(subjects[id].size()),QString::number(codes[id].size()),QString::number(counts[id])};
+        fill(table,detail);table->clearSelection();
+    };
+    for(auto box:{site,period})QObject::connect(box,&QComboBox::currentIndexChanged,w,[=]{guard(w,update);});
+    update();
+}
+
+// Let the label and whitespace toggle the same checkbox as the indicator.
+class FilterList final : public QListWidget {
+    QPersistentModelIndex pressedIndex;
+protected:
+    void mousePressEvent(QMouseEvent *e) override {
+        pressedIndex=indexAt(e->pos());
+        QListWidget::mousePressEvent(e);
+    }
+    void mouseReleaseEvent(QMouseEvent *e) override {
+        auto index=indexAt(e->pos());
+        if(e->button()==Qt::LeftButton && index.isValid() && index==pressedIndex){
+            auto entry=item(index.row());
+            auto before=entry->checkState();
+            QListWidget::mouseReleaseEvent(e);
+            if(entry->checkState()==before)entry->setCheckState(before==Qt::Checked?Qt::Unchecked:Qt::Checked);
+        }else QListWidget::mouseReleaseEvent(e);
+        pressedIndex=QModelIndex();
+    }
+};
+void research(QWidget *w,QVBoxLayout *body,QHBoxLayout *head,Filters &studyScope){
     auto split=new QHBoxLayout;body->addLayout(split,1);
     auto side=new QVBoxLayout;split->addLayout(side);
     auto make=[&](QString title){
-        auto list=new QListWidget;list->setSelectionMode(QAbstractItemView::MultiSelection);list->setFixedWidth(190);
-        list->setStyleSheet("QListWidget::item:selected{background:#d6eeef;color:#114c59;border-left:3px solid #127778}");
+        auto list=new FilterList;list->setSelectionMode(QAbstractItemView::NoSelection);list->setCursor(Qt::PointingHandCursor);list->setFixedWidth(196);
+        list->setAccessibleName(title);
         auto bar=new QHBoxLayout;bar->addWidget(new QLabel(title));bar->addStretch();
-        action(bar,"全选",[=]{list->selectAll();});action(bar,"清空",[=]{list->clearSelection();});
+        auto select=new QPushButton("全选"),clear=new QPushButton("清空");
+        bar->addWidget(select);bar->addWidget(clear);
+        auto sync=[=]{
+            int checked=0;
+            for(int i=0;i<list->count();++i)checked+=list->item(i)->checkState()==Qt::Checked;
+            select->setEnabled(checked<list->count());clear->setEnabled(checked>0);
+        };
+        QObject::connect(list,&QListWidget::itemChanged,w,sync);
+        sync();
+        for(bool all:{true,false})QObject::connect(all?select:clear,&QPushButton::clicked,w,[=]{
+            for(int i=0;i<list->count();++i)list->item(i)->setCheckState(all?Qt::Checked:Qt::Unchecked);
+        });
         side->addLayout(bar);side->addWidget(list,1);return list;
     };
     auto hospitals=make("机构");auto scales=make("量表");
@@ -339,18 +580,28 @@ void research(QWidget *w,QVBoxLayout *body){
         auto item=new QListWidgetItem(q.value(0).toString(),hospitals);item->setData(Qt::UserRole,site);
     }
     for(auto code:ScaleCatalog::codes())scales->addItem(code);
-    hospitals->selectAll();scales->selectAll();
+    for(auto list:{hospitals,scales})for(int i=0;i<list->count();++i){
+        auto item=list->item(i);
+        bool on=!studyScope.start.isValid() || (list==hospitals?
+            studyScope.sites.contains(item->data(Qt::UserRole).toString()):studyScope.codes.contains(item->text()));
+        item->setCheckState(on?Qt::Checked:Qt::Unchecked);item->setToolTip(item->text());
+    }
     auto work=new QVBoxLayout;split->addLayout(work,1);
     auto bar=new QHBoxLayout;work->addLayout(bar);
+    auto buttons=new QHBoxLayout;work->addLayout(buttons);
     auto start=new QDateEdit(QDate::currentDate().addYears(-2));auto end=new QDateEdit(QDate::currentDate());
     for(auto d:{start,end}){d->setCalendarPopup(true);d->setDisplayFormat("yyyy-MM-dd");bar->addWidget(d);}
     auto sex=new QComboBox;sex->addItems({"全部","男","女","未知"});bar->addWidget(sex);
     auto low=new QSpinBox;auto high=new QSpinBox;
     bar->addWidget(new QLabel("年龄"));
     for(auto spin:{low,high}){spin->setRange(0,120);bar->addWidget(spin);}high->setValue(120);
-    auto summary=new QLabel;summary->setObjectName("sub");work->addWidget(summary);
+    if(studyScope.start.isValid()){
+        start->setDate(studyScope.start);end->setDate(studyScope.end);
+        sex->setCurrentText(studyScope.sex);low->setValue(studyScope.low);high->setValue(studyScope.high);
+    }
+    auto summary=new QLabel;summary->setObjectName("sub");summary->setWordWrap(true);buttons->addWidget(summary,1);
     auto output=grid(fields);output->setColumnWidth(1,144);
-    for(int i:{0,2,3,4,5,6,7})output->setColumnWidth(i,70);
+    for(int i:{0,2,3,4,5,6,7})output->setColumnWidth(i,92);
     output->setColumnWidth(2,98);output->setColumnWidth(5,105);
     output->setColumnWidth(8,110);work->addWidget(output,3);
     auto stats=grid({"量表 / 版本","记录","有效","缺失","无总分项","最小","均值","最大"});
@@ -375,13 +626,32 @@ void research(QWidget *w,QVBoxLayout *body){
     stats->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);work->addWidget(stats,2);work->addWidget(distribution);
     auto filters=[=]{
         Filters f;f.start=start->date();f.end=end->date();f.sex=sex->currentText();f.low=low->value();f.high=high->value();
-        for(auto i:hospitals->selectedItems())f.sites<<i->data(Qt::UserRole).toString();
-        for(auto i:scales->selectedItems())f.codes<<i->text();
+        for(int i=0;i<hospitals->count();++i)if(hospitals->item(i)->checkState()==Qt::Checked)
+            f.sites<<hospitals->item(i)->data(Qt::UserRole).toString();
+        for(int i=0;i<scales->count();++i)if(scales->item(i)->checkState()==Qt::Checked)
+            f.codes<<scales->item(i)->text();
         return f;
     };
-    auto refresh=[=]{
+    auto download=new QPushButton("导出当前结果");download->setObjectName("primary");
+    head->addWidget(download);
+    auto query=new QPushButton("查询");buttons->addWidget(query);
+    auto invalidate=[=]{
+        auto f=filters();bool ready=!f.sites.isEmpty() && !f.codes.isEmpty() && f.start<=f.end && f.low<=f.high;
+        query->setEnabled(ready);
+        download->setEnabled(false);
+        output->setRowCount(0);stats->setRowCount(0);distribution->clear();
+        summary->setText(ready?"筛选条件已改变，请重新查询后导出。":
+            f.sites.isEmpty()?"请至少勾选一家机构":f.codes.isEmpty()?"请至少勾选一套量表":"请核对起止日期和年龄范围");
+    };
+    for(auto list:{hospitals,scales})QObject::connect(list,&QListWidget::itemChanged,w,invalidate);
+    for(auto d:{start,end})QObject::connect(d,&QDateEdit::dateChanged,w,invalidate);
+    for(auto spin:{low,high})QObject::connect(spin,&QSpinBox::valueChanged,w,invalidate);
+    QObject::connect(sex,&QComboBox::currentIndexChanged,w,invalidate);
+    auto refresh=[=,&studyScope]{
+        download->setEnabled(false);
         output->setRowCount(0);stats->setRowCount(0);summary->clear();distribution->clear();
-        auto rows=queryStudy(filters());fill(output,rows);
+        const auto applied=filters();
+        auto rows=queryStudy(applied);studyScope=applied;fill(output,rows);
         QMap<QString,QList<double>> groups;
         QMap<QString,int> counts,na;
         QSet<QString> patients;
@@ -398,53 +668,232 @@ void research(QWidget *w,QVBoxLayout *body){
                 v.isEmpty()?"—":QString::number(v.first()),v.isEmpty()?"—":QString::number(sum/v.size(),'f',2),v.isEmpty()?"—":QString::number(v.last())};
         }
         fill(stats,totals);
+        download->setEnabled(!rows.isEmpty());
         for(int i=0;i<stats->rowCount();++i)if(stats->item(i,0)->text().startsWith("ESS /")){stats->selectRow(i);break;}
         summary->setText(QString("去标识化结果    %1 人    %2 份有效记录    %3 组量表版本").arg(patients.size()).arg(rows.size()).arg(counts.size()));
     };
-    action(bar,"查询",refresh,true);
-    action(bar,"导出字段…",[=]{
-        refresh();
+    QObject::connect(query,&QPushButton::clicked,w,[=]{guard(w,refresh);});
+    QObject::connect(download,&QPushButton::clicked,w,[=]{guard(w,[=]{
+        const auto applied=filters();
         QDialog dialog(w);dialog.setWindowTitle("选择研究导出字段");auto layout=new QVBoxLayout(&dialog);
+        auto scope=new QLabel(summary->text()+"\n"+applied.start.toString(Qt::ISODate)+" 至 "+applied.end.toString(Qt::ISODate)+
+            QString(" · %1 家机构 · %2 套量表").arg(applied.sites.size()).arg(applied.codes.size()));
+        scope->setTextFormat(Qt::PlainText);
+        scope->setText(scope->text()+"\n机构  "+applied.sites.join("、")+"\n量表  "+applied.codes.join("、")+
+            QString("\n性别  %1     年龄  %2 至 %3 岁").arg(applied.sex).arg(applied.low).arg(applied.high));
+        scope->setWordWrap(true);layout->addWidget(scope);dialog.resize(490,550);
         QList<QCheckBox*> boxes;for(auto field:fields){auto b=new QCheckBox(field);b->setChecked(true);boxes<<b;layout->addWidget(b);}
-        action(layout,"导出 CSV",[&]{
+        auto csv=action(layout,"导出 CSV",[&]{
             QList<int> cols;for(int i=0;i<boxes.size();++i)if(boxes[i]->isChecked())cols<<i;
             auto file=QFileDialog::getSaveFileName(&dialog,"科研数据","study.csv","CSV (*.csv)");
             if(file.isEmpty())return;
-            exportStudy(filters(),cols,file);dialog.accept();
+            exportStudy(applied,cols,file);dialog.accept();Notice::toast(w,"当前查询结果已导出");
         },true);
+        for(auto b:boxes)QObject::connect(b,&QCheckBox::toggled,&dialog,[&]{
+            csv->setEnabled(std::any_of(boxes.cbegin(),boxes.cend(),[](auto b){return b->isChecked();}));
+        });
         dialog.exec();
+    });});
+    invalidate();if(query->isEnabled())refresh();
+}
+void backups(QWidget *w,QVBoxLayout *body,QHBoxLayout *head){
+    check(admin());
+    auto latest=new QLabel;latest->setObjectName("sub");body->addWidget(latest);
+    auto tip=new QLabel("备份包含账号、患者记录及权限，须妥善保管。恢复前将自动备份当前库，恢复后需重新登录。");
+    tip->setWordWrap(true);tip->setObjectName("hint");body->addWidget(tip);
+    auto table=grid({"备份时间","类型","文件大小","文件标识"});
+    table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);body->addWidget(table,1);
+    auto path=new QLabel(Snapshots::directory());path->setTextFormat(Qt::PlainText);
+    path->setTextInteractionFlags(Qt::TextSelectableByMouse);path->setWordWrap(true);body->addWidget(path);
+    auto bottom=new QHBoxLayout;body->addLayout(bottom);bottom->addStretch();
+    auto restore=action(bottom,"恢复所选备份…",[=]{
+        if(!table->selectionModel()->hasSelection())return;
+        auto item=table->item(table->currentRow(),0);
+        auto name=item->data(Qt::UserRole).toString();
+        if(Notice::question(w,"确认恢复","将恢复 "+item->text()+" 的备份。\n当前库会先自动备份，所有数据、账号及权限将回退。继续？",
+            QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes)return;
+        for(auto thread:w->window()->findChildren<QThread*>())
+            if(dynamic_cast<QualityScan*>(thread) && thread->isRunning())throw QString("正在检查数据，请在质控完成后恢复备份");
+        Snapshots::restore(name);
+        Notice::information(w,"恢复完成","已保留恢复前的备份。请重新登录。");
+        QCoreApplication::exit(42);
     });
-    refresh();
+    QObject::connect(table,&QTableWidget::itemSelectionChanged,w,[=]{restore->setEnabled(table->selectionModel()->hasSelection());});
+    auto reload=[=]{
+        auto names=Snapshots::names();Matrix rows;
+        for(auto name:names){
+            auto stamp=QDateTime::fromString(name.mid(3,19),"yyyyMMdd-HHmmss-zzz");
+            auto size=QFileInfo(QDir(path->text()).filePath(name)).size();
+            rows<<QStringList{stamp.isValid()?stamp.toString("yyyy-MM-dd HH:mm:ss.zzz"):name.left(22),
+                name.contains("-before-")?"恢复前自动备份":"手动备份",QLocale().formattedDataSize(size),name.right(19).left(12)};
+        }
+        fill(table,rows);table->clearSelection();restore->setEnabled(false);
+        for(int i=0;i<names.size();++i){
+            table->item(i,0)->setData(Qt::UserRole,names[i]);table->item(i,3)->setToolTip(names[i]);
+        }
+        latest->setText(rows.isEmpty()?"本库暂无备份":QString("最近备份  %1    ·    共 %2 份").arg(rows.first().first()).arg(rows.size()));
+    };
+    action(head,"刷新",reload);
+    action(head,"立即备份",[=]{Snapshots::save();reload();Notice::toast(w,"备份已完成并通过完整性检查");},true);
+    reload();
+}
+void auditPage(QWidget *w,QVBoxLayout *body){
+    auto controls=new QHBoxLayout;body->addLayout(controls);
+    auto search=new QLineEdit;search->setPlaceholderText("搜索全部审计记录");search->setMaximumWidth(320);
+    auto count=new QLabel;
+    controls->addWidget(search);controls->addWidget(count);controls->addStretch();
+    auto prev=new QPushButton("上一页"),next=new QPushButton("下一页");
+    controls->addWidget(prev);controls->addWidget(next);
+    auto view=grid({"操作时间","操作人","操作","对象","变更前","变更后","原因"});
+    view->setColumnWidth(0,196);body->addWidget(view,1);
+    auto detail=new QPlainTextEdit;detail->setReadOnly(true);detail->setMaximumHeight(130);
+    body->addWidget(detail);
+    QObject::connect(view,&QTableWidget::itemSelectionChanged,w,[=]{
+        const auto rows=view->selectionModel()->selectedRows();
+        if(rows.isEmpty()){detail->clear();return;}
+        QStringList lines;
+        for(int col=0;col<view->columnCount();++col){
+            auto cell=view->item(rows.first().row(),col);
+            if(cell)lines<<view->horizontalHeaderItem(col)->text()+"   "+cell->text();
+        }
+        detail->setPlainText(lines.join("\n"));
+    });
+    auto load=[=](int offset){
+        guard(w,[=]{
+            check(admin());
+            constexpr int size=100;
+            const QString fields="strftime('%Y-%m-%d %H:%M:%S',at,'localtime'),actor,action,target,beforeValue,afterValue,reason";
+            QString from=" FROM audit_events";
+            QVariantList args;
+            if(!search->text().isEmpty()){
+                QStringList conditions;
+                for(auto col:QStringList{"strftime('%Y-%m-%d %H:%M:%S',at,'localtime')","actor","action","target","beforeValue","afterValue","reason"}){
+                    conditions<<"instr(lower("+col+"),lower(?))>0";args<<search->text();
+                }
+                from+=" WHERE "+conditions.join(" OR ");
+            }
+            auto total=run("SELECT count(*)"+from,args);
+            if(!total.next())throw QString("无法统计审计记录");
+            const int n=total.value(0).toInt();
+            const int start=qBound(0,offset,qMax(0,(n-1)/size*size));
+            args<<size<<start;
+            auto q=run("SELECT "+fields+from+" ORDER BY id DESC LIMIT ? OFFSET ?",args);
+            Matrix rows;
+            while(q.next()){
+                QStringList line;for(int i=0;i<7;++i)line<<q.value(i).toString();rows<<line;
+            }
+            view->clearSelection();detail->clear();fill(view,rows);view->scrollToTop();
+            view->setProperty("offset",start);
+            count->setText(n?QString("%1–%2 / 共 %3 条").arg(start+1).arg(start+rows.size()).arg(n):
+                search->text().isEmpty()?QString("暂无审计记录"):QString("没有匹配的审计记录"));
+            prev->setEnabled(start>0);next->setEnabled(start+size<n);
+        });
+    };
+    auto debounce=new QTimer(w);debounce->setSingleShot(true);debounce->setInterval(200);
+    QObject::connect(search,&QLineEdit::textChanged,w,[=]{debounce->start();});
+    QObject::connect(debounce,&QTimer::timeout,w,[=]{load(0);});
+    QObject::connect(search,&QLineEdit::returnPressed,w,[=]{debounce->stop();load(0);});
+    QObject::connect(prev,&QPushButton::clicked,w,[=]{load(view->property("offset").toInt()-100);});
+    QObject::connect(next,&QPushButton::clicked,w,[=]{load(view->property("offset").toInt()+100);});
+    action(controls,"刷新",[=]{debounce->stop();load(0);});
+    load(0);
 }
 void manage(QWidget *w,QVBoxLayout *body,int index){
     check(admin());
+    auto tabs=new QTabBar(w);tabs->setExpanding(false);tabs->setDrawBase(false);
+    tabs->addTab("用户列表");tabs->addTab("跨院授权");tabs->setVisible(index==14);
+    auto grantHelp=new QLabel("显示每个账号的跨院访问范围和到期日。点击授权可新增或撤销访问。",w);
+    grantHelp->setObjectName("hint");grantHelp->hide();
+    if(index==14){body->addWidget(tabs);body->addWidget(grantHelp);}
     auto controls=new QHBoxLayout;body->addLayout(controls);
+    auto roleFilter=new QComboBox(w);roleFilter->addItem("全部角色");roleFilter->addItems(roles);
+    auto stateFilter=new QComboBox(w);stateFilter->addItems({"全部状态","启用","停用"});
+    roleFilter->setVisible(index==14);stateFilter->setVisible(index==14);
     auto filter=new QLineEdit;filter->setPlaceholderText("按当前表格内容搜索");filter->setMaximumWidth(240);
     controls->addWidget(filter);
     auto info=new QLabel;controls->addWidget(info);controls->addStretch();
+    if(index==14){
+        filter->setPlaceholderText("搜索姓名或账号");filter->setMaximumWidth(320);
+        controls->addWidget(roleFilter);controls->addWidget(stateFilter);
+    }
     QMap<int,QStringList> headers{
         {12,{"级别","机构","记录 / 答卷","量表","字段","问题","复核"}},
         {13,{"编号","机构名称","科室","患者数","人员数"}},
-        {14,{"账号","姓名","角色","所属机构","科室","状态","跨院授权及到期日"}},
-        {15,{"时间","账号","操作","对象","变更前","变更后","原因"}},
+        {14,{"账号","姓名","角色","所属机构","科室","状态","跨院授权及到期日","操作"}},
         {16,{"量表","版本","状态","定义 SHA-256","历史评估数"}}};
     auto view=grid(headers[index]);body->addWidget(view,1);
     auto detail=new QPlainTextEdit;detail->setReadOnly(true);detail->setMaximumHeight(130);body->addWidget(detail);
-    auto reload=[=]{
-        check(admin());filter->clear();Matrix rows;
-        if(index==12){
-            rows=quality();
-            for(auto &r:rows){
-                auto note=run("SELECT actor,note FROM qc_notes WHERE issue=?",{r.join("|")});
-                r<< (note.next()?note.value(0).toString()+" · "+note.value(1).toString():"待复核");
+    auto edit=new QPushButton("编辑",w), grant=new QPushButton("授权",w), toggle=new QPushButton("启用 / 停用",w);
+    for(auto b:{edit,grant,toggle})b->hide();
+    if(index==14){
+        view->setHorizontalHeaderLabels({"账号","用户","角色","所属机构","科室","状态","跨院授权及到期日","操作"});
+        view->hideColumn(0);view->hideColumn(4);view->hideColumn(6);detail->hide();
+        view->horizontalHeader()->setStretchLastSection(false);
+        view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+        view->horizontalHeader()->setMinimumSectionSize(108);
+        view->verticalHeader()->setDefaultSectionSize(62);
+        view->setItemDelegateForColumn(1,new IdentityDelegate(view));
+        view->horizontalHeader()->moveSection(3,2);
+    }
+    auto summary=new QLabel(w);summary->setTextFormat(Qt::PlainText);summary->hide();
+    auto scan=index==12?new QualityScan(w):nullptr;
+    auto rerun=index==12?new QPushButton("重新检查"):nullptr;
+    auto verdict=new QLabel(w);verdict->hide();
+    if(scan){
+        auto head=static_cast<QHBoxLayout*>(body->itemAt(0)->layout());
+        head->addWidget(rerun);
+        verdict->setObjectName("name");verdict->show();
+        body->insertWidget(1,verdict);
+        summary->setObjectName("hint");summary->setWordWrap(true);
+        body->insertWidget(2,summary);
+        filter->setPlaceholderText("搜索质控问题");
+    }
+    auto apply=[=]{
+        int count=0;
+        for(int r=0;r<view->rowCount();++r){
+            bool found=false;
+            for(int i=0;i<view->columnCount();++i)if(view->item(r,i) && view->item(r,i)->text().contains(filter->text(),Qt::CaseInsensitive))found=true;
+            if(index==14){
+                if(roleFilter->currentIndex() && roleFilter->currentText()!=view->item(r,2)->text())found=false;
+                if(stateFilter->currentIndex() && stateFilter->currentText()!=view->item(r,5)->text())found=false;
             }
-            info->setText(QString("官方 9 类检查已执行    本地及公共问题 %1 项").arg(rows.size()));
-            if(rows.isEmpty())detail->setPlainText("必填、类型、版本、分值、同日重复、外键及统一字典校验已完成。");
+            view->setRowHidden(r,!found);if(found)++count;
+        }
+        if(scan && view->rowCount()){
+            info->setText(count?QString("显示 %1 / %2 项").arg(count).arg(view->rowCount()):QString("没有匹配的问题"));
+            detail->setVisible(count>0);
+        }
+        if(view->currentRow()>=0 && view->isRowHidden(view->currentRow()))view->clearSelection();
+        if(index==14){
+            info->setText(QString("共 %1 位用户").arg(count));
+            view->setColumnHidden(6,!tabs->currentIndex());
+            const bool grants=tabs->currentIndex()==1;
+            grantHelp->setVisible(grants);
+            view->setColumnHidden(5,grants);view->setColumnHidden(2,grants);
+            if(!grants)view->verticalHeader()->setDefaultSectionSize(62);
+            if(grants && !view->property("grantSizing").toBool())view->resizeRowsToContents();
+            view->setProperty("grantSizing",grants);
+            for(int i=0;i<view->rowCount();++i)if(view->rowHeight(i)<62 && !view->isRowHidden(i))view->setRowHeight(i,62);
+        }
+    };
+    auto reload=[=]{
+        check(admin());Matrix rows;
+        view->clearSelection();detail->clear();
+        if(scan){
+            if(!rerun->isEnabled())return;
+            rerun->setEnabled(false);
+            w->setProperty("qualityAnswerCount",QVariant());
+            filter->clear();filter->hide();info->hide();view->hide();detail->hide();
+            view->setRowCount(0);
+            verdict->setText("正在检查全部机构的数据…");
+            summary->setText("正在核对答卷内容、记录关联和公共数据。可以先切换到其他页面。");
+            summary->show();
+            scan->start();
+            return;
         }else{
             static const QMap<int,QString> sql{
                 {13,"SELECT hospitalId,name,(SELECT group_concat(name,' / ') FROM departments WHERE site=hospitalId),(SELECT count(*) FROM patients p WHERE p.hospitalId=h.hospitalId),(SELECT count(*) FROM accounts WHERE site=h.hospitalId) FROM hospitals h ORDER BY hospitalId"},
-                {14,"SELECT a.login,display,role,h.name,d.name,CASE enabled WHEN 1 THEN '启用' ELSE '停用' END,(SELECT group_concat(site||' 至 '||untilDay) FROM site_grants WHERE login=a.login) FROM accounts a JOIN hospitals h ON a.site=h.hospitalId LEFT JOIN departments d ON d.id=a.department ORDER BY a.site,role"},
-                {15,"SELECT strftime('%Y-%m-%d %H:%M:%S',at,'localtime'),actor,action,target,beforeValue,afterValue,reason FROM audit_events ORDER BY id DESC"},
+                {14,"SELECT a.login,display,role,h.name,d.name,CASE enabled WHEN 1 THEN '启用' ELSE '停用' END,(SELECT group_concat(coalesce(h2.name,g.site)||' · '||g.untilDay||CASE WHEN g.untilDay<date('now','localtime') THEN ' 已过期' ELSE ' 到期' END,char(10)) FROM site_grants g LEFT JOIN hospitals h2 ON h2.hospitalId=g.site WHERE g.login=a.login) FROM accounts a JOIN hospitals h ON a.site=h.hospitalId LEFT JOIN departments d ON d.id=a.department ORDER BY a.site,role"},
                 {16,"SELECT code,version,CASE enabled WHEN 1 THEN '启用' ELSE '停用' END,digest,(SELECT count(*) FROM assessments WHERE scaleCode=code AND scaleVersion=version) FROM catalog_versions ORDER BY code"}};
             auto q=run(sql[index]);
             while(q.next()){
@@ -452,33 +901,72 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
             }
             info->setText(rows.isEmpty()?QStringLiteral("暂无记录"):QString("共 %1 条").arg(rows.size()));
         }
+        if(index==14)for(auto &r:rows){if(r[6].isEmpty())r[6]="未授权";r<<QString();}
         fill(view,rows);
+        if(index==14){
+            view->clearSelection();
+            for(int i=0;i<rows.size();++i){
+                const auto &r=rows.at(i);
+                auto name=view->item(i,1);name->setData(Qt::UserRole+4,true);name->setData(Qt::UserRole+3,r[0]+(r[0]==login?" · 当前账号":""));
+                name->setToolTip(r[1]+" · "+r[0]+"\n"+r[3]+" "+r[4]);
+                view->item(i,5)->setIcon(QIcon([&]{
+                    QPixmap dot(16,16);dot.fill(Qt::transparent);QPainter p(&dot);p.setRenderHint(QPainter::Antialiasing);
+                    p.setPen(Qt::NoPen);p.setBrush(QColor(r[5]=="启用"?"#1a973f":"#949ba5"));p.drawEllipse(3,3,10,10);return dot;
+                }()));
+                view->item(i,5)->setForeground(QColor(r[5]=="启用"?"#126a4b":"#636971"));
+                auto cell=new QWidget;auto buttons=new QHBoxLayout(cell);buttons->setContentsMargins(2,0,2,0);
+                auto main=new QPushButton(tabs->currentIndex()?"授权":"编辑");main->setObjectName("link");
+                auto more=new QPushButton("···");more->setObjectName("link");more->setAccessibleName(r[0]+" 更多操作");
+                buttons->addWidget(main);buttons->addWidget(more);buttons->addStretch();view->setCellWidget(i,7,cell);
+                auto sync=[=]{main->setText(tabs->currentIndex()?"授权":"编辑");main->setEnabled(tabs->currentIndex() || r[0]!=login);
+                    main->setToolTip(main->isEnabled()?QString():"当前账号不能修改自身资料或角色，请由其他管理员操作");};
+                QObject::connect(tabs,&QTabBar::currentChanged,cell,sync);sync();
+                QObject::connect(main,&QPushButton::clicked,cell,[=]{view->selectRow(i);(tabs->currentIndex()?grant:edit)->click();});
+                QObject::connect(more,&QPushButton::clicked,cell,[=]{
+                    view->selectRow(i);QMenu menu;
+                    auto show=menu.addAction("用户详情");
+                    auto auth=tabs->currentIndex()?nullptr:menu.addAction("跨院授权");
+                    auto state=menu.addAction(r[5]=="启用"?"停用账号":"启用账号");state->setEnabled(r[0]!=login);if(r[0]==login)state->setText("当前账号不可停用");
+                    auto chosen=menu.exec(more->mapToGlobal(QPoint(0,more->height())));
+                    if(chosen && chosen==auth)grant->click();
+                    else if(chosen==state)toggle->click();
+                    else if(chosen==show)Notice::information(w,"用户详情",r[1]+" · "+r[0]+"\n"+r[2]+" · "+r[5]+"\n"+r[3]+" "+r[4]+"\n跨院授权  "+(r[6].isEmpty()?"无":r[6]));
+                });
+            }
+        }
+        apply();
+    };
+    auto selectedRow=[=]{
+        const auto rows=view->selectionModel()->selectedRows();
+        return rows.isEmpty() || view->isRowHidden(rows.first().row()) ? -1 : rows.first().row();
+    };
+    auto rowAction=[=](QString title,std::function<void()> fn){
+        auto b=action(controls,title,fn);
+        if(scan)b->hide();
+        auto sync=[=]{b->setEnabled(selectedRow()>=0);if(scan)b->setVisible(view->rowCount()>0 && rerun->isEnabled());};
+        QObject::connect(view,&QTableWidget::itemSelectionChanged,b,sync);sync();
     };
     auto selection=[=]{
-        int r=view->currentRow();if(r<0 || view->isRowHidden(r))throw QString("请先选择记录");
+        int r=selectedRow();if(r<0)throw QString("请先选择记录");
         QStringList values;for(int i=0;i<view->columnCount();++i)values<<view->item(r,i)->text();
         return values;
     };
     QObject::connect(view,&QTableWidget::itemSelectionChanged,w,[=]{
-        int r=view->currentRow();if(r<0)return;
+        int r=selectedRow();if(r<0){detail->clear();return;}
         QStringList lines;for(int i=0;i<view->columnCount();++i)if(view->item(r,i))lines<<view->horizontalHeaderItem(i)->text()+"   "+view->item(r,i)->text();
         detail->setPlainText(lines.join("\n"));
     });
-    QObject::connect(filter,&QLineEdit::textChanged,w,[=](QString key){
-        for(int r=0;r<view->rowCount();++r){
-            bool found=false;
-            for(int i=0;i<view->columnCount();++i)if(view->item(r,i)->text().contains(key,Qt::CaseInsensitive))found=true;
-            view->setRowHidden(r,!found);
-        }
-    });
-    auto change=[=](std::function<void()> fn){mutate([&]{check(admin());fn();});reload();};
+    QObject::connect(filter,&QLineEdit::textChanged,w,apply);
+    for(auto box:{roleFilter,stateFilter})QObject::connect(box,&QComboBox::currentIndexChanged,w,apply);
+    QObject::connect(tabs,&QTabBar::currentChanged,w,apply);
+    auto change=[=](std::function<void()> fn){mutate([&]{check(admin());fn();});reload();Notice::toast(w,"更改已保存");};
     if(index==13){
         action(controls,"新增机构",[=]{
             auto code=QInputDialog::getText(w,"新增机构","机构编码");if(code.trimmed().isEmpty())return;
             auto name=QInputDialog::getText(w,"新增机构","机构名称");if(name.trimmed().isEmpty())return;
             change([&]{run("INSERT INTO hospitals VALUES(?,?)",{code,name});audit(code,"新增机构",{},name);});
         },true);
-        for(bool dept:{false,true})action(controls,dept?"新增科室":"修改名称",[=]{
+        for(bool dept:{false,true})rowAction(dept?"新增科室":"修改名称",[=]{
             auto row=selection();auto name=QInputDialog::getText(w,row[1],dept?"科室名称":"新的机构名称");if(name.trimmed().isEmpty())return;
             change([&]{
                 if(dept)run("INSERT INTO departments VALUES(?,?,?)",{QUuid::createUuid().toString(),row[0],name});
@@ -498,16 +986,46 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
             layout->addRow("机构",site);
             if(grant){
                 dep->hide();
+                auto home=run("SELECT site FROM accounts WHERE login=?",{row[0]});
+                if(!home.next())throw QString("账号已失效，请刷新用户列表");
+                const auto homeId=home.value(0).toString();
+                auto grants=run("SELECT site,untilDay FROM site_grants WHERE login=?",{row[0]});
+                QHash<QString,QDate> granted;
+                while(grants.next())granted.insert(grants.value(0).toString(),grants.value(1).toDate());
+                if(!granted.contains(homeId))site->removeItem(site->findData(homeId));
+                if(!site->count())throw QString("当前没有可供跨院授权的其他机构");
+                auto status=new QLabel;layout->addRow("当前权限",status);
+                QPushButton *give=nullptr,*remove=nullptr;
                 auto date=new QDateEdit(QDate::currentDate().addMonths(3));date->setMinimumDate(QDate::currentDate());date->setCalendarPopup(true);
                 layout->addRow("授权至",date);auto buttons=new QHBoxLayout;layout->addRow(buttons);
-                for(bool revoke:{false,true})action(buttons,revoke?"撤销授权":"授予访问",[&,revoke]{
+                for(bool revoke:{false,true})(revoke?remove:give)=action(buttons,revoke?"撤销授权":"授予访问",[&,revoke]{
                     auto target=site->currentData().toString();
+                    if(revoke && Notice::question(&dialog,"撤销授权","确认撤销 "+row[0]+" 对 "+site->currentText()+" 的访问权限？")!=QMessageBox::Yes)return;
                     change([&]{
                         if(revoke)run("DELETE FROM site_grants WHERE login=? AND site=?",{row[0],target});
                         else run("INSERT OR REPLACE INTO site_grants VALUES(?,?,?)",{row[0],target,date->date().toString(Qt::ISODate)});
                         audit(row[0],revoke?"撤销授权":"跨院授权",row[6],target+" "+date->date().toString(Qt::ISODate));
                     });dialog.accept();
                 });
+                auto updateGrant=[=](int){
+                    auto id=site->currentData().toString();
+                    auto until=granted.value(id);
+                    date->setDate(until>=QDate::currentDate()?until:QDate::currentDate().addMonths(3));
+                    status->setText(id==homeId?"所属机构，自带访问权限":!granted.contains(id)?"未授权":
+                        (until<QDate::currentDate()?"已过期  ":"有效至  ")+until.toString(Qt::ISODate));
+                    remove->setEnabled(granted.contains(id));
+                    remove->setToolTip(granted.contains(id)?"":"当前机构没有可撤销的授权");
+                    give->setText(granted.contains(id)?"更新期限":"授予访问");
+                };
+                auto enableGrant=[=]{
+                    const auto id=site->currentData().toString();
+                    give->setEnabled(id!=homeId && date->date()!=granted.value(id));
+                    give->setToolTip(give->isEnabled()?"":"请选择新的授权期限或其他机构");
+                };
+                QObject::connect(site,&QComboBox::currentIndexChanged,&dialog,updateGrant);
+                QObject::connect(site,&QComboBox::currentIndexChanged,&dialog,enableGrant);
+                QObject::connect(date,&QDateEdit::dateChanged,&dialog,enableGrant);
+                updateGrant(site->currentIndex());enableGrant();
                 dialog.exec();return;
             }
             auto update=[=]{
@@ -520,7 +1038,13 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
             pass->setEchoMode(QLineEdit::Password);r->addItems(roles);
             if(!add){
                 check(row[0]!=login);id->setText(row[0]);id->setEnabled(false);name->setText(row[1]);r->setCurrentText(row[2]);
-                site->setCurrentText(row[3]);dep->setCurrentText(row[4]);pass->setPlaceholderText("留空保留密码");
+                auto accountSite=run("SELECT site,department FROM accounts WHERE login=?",{row[0]});
+                if(!accountSite.next())throw QString("账号已失效，请刷新用户列表");
+                const int home=site->findData(accountSite.value(0));
+                if(home<0)throw QString("所属机构已变更，请刷新用户列表");
+                site->setCurrentIndex(home);
+                dep->setCurrentIndex(qMax(0,dep->findData(accountSite.value(1))));
+                pass->setPlaceholderText("留空保留密码");
             }
             layout->addRow("科室",dep);layout->addRow("登录账号",id);layout->addRow("姓名",name);
             layout->addRow("角色",r);layout->addRow("密码",pass);
@@ -543,11 +1067,12 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
             });});
             dialog.exec();
         };
-        action(controls,"新增用户",[=]{form(true,false);},true);
-        action(controls,"编辑角色",[=]{form(false,false);});
-        action(controls,"跨院授权",[=]{form(false,true);});
+        auto heading=static_cast<QHBoxLayout*>(body->itemAt(0)->layout());
+        action(heading,"＋ 新建用户",[=]{form(true,false);},true);
+        QObject::connect(edit,&QPushButton::clicked,w,[=]{guard(w,[=]{form(false,false);});});
+        QObject::connect(grant,&QPushButton::clicked,w,[=]{guard(w,[=]{form(false,true);});});
     }
-    if(index==14 || index==16)action(controls,"启用 / 停用",[=]{
+    auto changeState=[=]{
         auto row=selection();check(index!=14 || row[0]!=login);
         auto reason=QInputDialog::getText(w,"状态变更","变更原因");if(reason.trimmed().isEmpty())return;
         change([&]{
@@ -556,25 +1081,76 @@ void manage(QWidget *w,QVBoxLayout *body,int index){
             else run("UPDATE catalog_versions SET enabled=? WHERE code=? AND version=?",{enabled,row[0],row[1]});
             audit(row[0],index==14?"用户状态":"版本状态",state,enabled?"启用":"停用",reason);
         });
-    });
-    if(index==12)action(controls,"记录复核意见",[=]{
+    };
+    if(index==14)QObject::connect(toggle,&QPushButton::clicked,w,[=]{guard(w,changeState);});
+    if(index==16)rowAction("启用 / 停用",changeState);
+    if(index==12)rowAction("记录复核意见",[=]{
         auto row=selection();row.removeLast();
         auto note=QInputDialog::getText(w,"质量复核","意见");if(note.trimmed().isEmpty())return;
         change([&]{run("INSERT OR REPLACE INTO qc_notes VALUES(?,?,?,?)",{row.join("|"),login,QDateTime::currentDateTimeUtc().toString(Qt::ISODate),note});audit(row[2],"质控复核",{},note);});
     });
-    action(controls,"刷新",reload);
-    if(index==15)view->setColumnWidth(0,196);
+    if(scan){
+        auto list=new QWidget;auto checks=new QGridLayout(list);
+        checks->setContentsMargins(0,12,0,10);checks->setHorizontalSpacing(28);checks->setVerticalSpacing(16);
+        checks->setColumnStretch(1,1);
+        const QStringList names{"答卷内容","记录关联","外键完整性","同日复测","公共数据"};
+        const QStringList descriptions{"必填项、字段类型、版本与分值","患者、机构、访视与量表是否对应","引用的记录是否存在","同一患者同一天重复提交的相同量表","统一数据字典及 9 类公共校验"};
+        QList<QLabel*> values;
+        for(int i=0;i<names.size();++i){
+            auto title=new QLabel(names[i]);title->setObjectName("sub");
+            auto desc=new QLabel(descriptions[i]);desc->setObjectName("hint");desc->setWordWrap(true);
+            auto value=new QLabel;values<<value;
+            checks->addWidget(title,i,0);checks->addWidget(desc,i,1);checks->addWidget(value,i,2,Qt::AlignRight);
+        }
+        body->insertWidget(3,list);list->hide();
+        auto space=new QWidget;body->addWidget(space,1);
+        QObject::connect(rerun,&QPushButton::clicked,w,[=]{guard(w,reload);});
+        QObject::connect(scan,&QThread::started,w,[=]{list->hide();space->show();});
+        QObject::connect(scan,&QThread::finished,w,[=]{
+            const auto &result=scan->result;
+            rerun->setEnabled(true);
+            if(!admin() || !result.error.isEmpty()){
+                verdict->setText("检查未完成");
+                summary->setText(admin()?result.error:QString("当前账号已无质控权限"));
+                return;
+            }
+            auto n=result.issues.size();
+            verdict->setText(n?QString("发现 %1 项问题，请逐项复核").arg(n):
+                result.answers?QString("检查完成，未发现质控问题"):QString("检查完成，暂无可检查的本地答卷"));
+            summary->setText(QString("全部机构    ·    已检查 %1 份本地答卷    ·    完成时间 %2")
+                .arg(result.answers).arg(QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss")));
+            for(int i=0;i<values.size();++i){
+                int count=result.counts.at(i);
+                values[i]->setText(count?QString("发现 %1 项").arg(count):
+                    (!i && !result.answers)?QString("无答卷"):QString("未发现问题"));
+                values[i]->setStyleSheet(count?"color:#994100":"color:#00695f");
+            }
+            list->show();space->setVisible(!n);
+            if(n){
+                filter->show();info->show();view->show();detail->show();
+                fill(view,result.issues);apply();
+            }
+            w->setProperty("qualityAnswerCount",result.answers);
+        });
+    }else action(controls,"刷新",reload);
     if(index==16)view->setColumnWidth(3,430);
     if(index==13)view->setColumnWidth(2,300);
-    if(index==14)view->setColumnWidth(3,170);
+
     reload();
 }
 }
-QWidget *page(int index){
-    auto w=new QWidget;auto body=new QVBoxLayout(w);body->setContentsMargins(20,20,20,16);body->setSpacing(14);
-    auto title=new QLabel(QStringList{"科研数据中心","数据质量","医院与科室","用户与权限","操作审计","版本管理"}.at(index-11));
-    title->setObjectName("heading");body->addWidget(title);
-    guard(w,[&]{if(index==11)research(w,body);else manage(w,body,index);});
+QWidget *page(int index,Filters &studyScope){
+    auto w=new QWidget;auto body=new QVBoxLayout(w);body->setContentsMargins(32,28,32,18);body->setSpacing(14);
+    guard(w,[&]{
+        if(index==11){overview(w,body);return;}
+        auto head=new QHBoxLayout;body->addLayout(head);
+        auto title=new QLabel(QStringList{"数据质控","医院与科室","用户与权限","操作审计","量表版本","数据探索","备份与恢复"}.at(index-12));
+        title->setObjectName("heading");head->addWidget(title,1);
+        if(index==17)research(w,body,head,studyScope);
+        else if(index==15)auditPage(w,body);
+        else if(index==18)backups(w,body,head);
+        else manage(w,body,index);
+    });
     return w;
 }
 
@@ -594,12 +1170,19 @@ void testAccess(IRecordService &records){
     expect(scalar("SELECT enabled FROM accounts WHERE login='entry1'")=="1","恢复账号");
     expect(scalar("SELECT count(*) FROM tasks")=="600" && scalar("SELECT count(*) FROM task_items")=="2000" &&
            scalar("SELECT count(DISTINCT scaleCode) FROM assessments")=="21","样本规模");
+    auto quality=[]{
+        check(admin());
+        auto conn=QSqlDatabase::database("adscale");
+        if(!conn.transaction())throw conn.lastError().text();
+        auto cleanup=qScopeGuard([&]{conn.rollback();});
+        return inspectQuality(conn).issues;
+    };
     auto issues=quality();
     if(!issues.isEmpty())throw issues.first().join("/");
     auto db=QSqlDatabase::database("adscale");
     expect(db.transaction(),"质控测试事务");
     run("UPDATE assessments SET answers='{}' WHERE rowid=(SELECT min(rowid) FROM assessments WHERE scaleCode='ESS')");
-    expect(!quality().isEmpty(),"空答卷检出");db.rollback();
+    expect(!inspectQuality(db).issues.isEmpty(),"空答卷检出");db.rollback();
     auto one=scalar("SELECT patientId FROM patients WHERE hospitalId='SIM-1' LIMIT 1");
     auto two=scalar("SELECT patientId FROM patients WHERE hospitalId='SIM-2' LIMIT 1");
     Filters f{{"SIM-1","SIM-2"},{"ESS","FAQ"},QDate::currentDate().addYears(-2),QDate::currentDate(),"全部"};

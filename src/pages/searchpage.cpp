@@ -109,7 +109,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     : QWidget(parent), records_(records), reports_(reports)
 {
     auto* layout = new QVBoxLayout(this);
-    layout->setContentsMargins(24, 20, 24, 20);
+    layout->setContentsMargins(32, 28, 32, 18);
     layout->setSpacing(12);
 
     auto* titleRow = new QHBoxLayout;
@@ -128,6 +128,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     titleRow->addWidget(exportExcelButton_);
     if (!demo) {
         auto button=new QPushButton("导出脱敏结果…",this);
+        button->setObjectName("publicExport");
         titleRow->addWidget(button);
         connect(button,&QPushButton::clicked,this,[this] {
             if (!appliedFilter_) { showMessage("请先查询"); return; }
@@ -604,6 +605,7 @@ void SearchPage::setExportEnabled(bool enabled)
 {
     exportJsonButton_->setEnabled(enabled);
     exportExcelButton_->setEnabled(enabled);
+    if(auto b=findChild<QPushButton*>("publicExport"))b->setEnabled(enabled);
 }
 
 void SearchPage::showMessage(const QString& message)
