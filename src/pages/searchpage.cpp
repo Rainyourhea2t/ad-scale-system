@@ -1,4 +1,7 @@
 #include "storage/access.h"
+#include "storage/recordservice.h"
+#include <QPlainTextEdit>
+#include <QScreen>
 #include "searchpage.h"
 #include <QCheckBox>
 #include <QComboBox>
@@ -23,6 +26,7 @@
 #include <QJsonArray>
 #include <QSaveFile>
 #include "storage/unified/writer.h"
+#include "storage/workflow.h"
 using namespace AdScale;
 
 static QJsonArray publicResults(const QList<Assessment> &records,int &details)
@@ -105,7 +109,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     : QWidget(parent), records_(records), reports_(reports)
 {
     auto* layout = new QVBoxLayout(this);
-    layout->setContentsMargins(24, 20, 24, 20);
+    layout->setContentsMargins(32, 28, 32, 18);
     layout->setSpacing(12);
 
     auto* titleRow = new QHBoxLayout;
@@ -124,6 +128,7 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     titleRow->addWidget(exportExcelButton_);
     if (!demo) {
         auto button=new QPushButton("导出脱敏结果…",this);
+        button->setObjectName("publicExport");
         titleRow->addWidget(button);
         connect(button,&QPushButton::clicked,this,[this] {
             if (!appliedFilter_) { showMessage("请先查询"); return; }
@@ -220,15 +225,42 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     addDate(0, QStringLiteral("起始日期"), useFrom_, dateFrom_);
     addDate(2, QStringLiteral("结束日期"), useTo_, dateTo_);
     searchButton_ = new QPushButton(QStringLiteral("查询"), this);
-    filters->addWidget(searchButton_, 2, 4);
+    searchButton_->setObjectName("primary");
+    searchButton_->setMinimumWidth(84);
+    auto reset=new QPushButton("重置",this);
+    reset->setToolTip("清除全部筛选条件，点击查询后更新结果");
+    auto controls=new QHBoxLayout;
+    controls->setSpacing(8);
+    controls->addWidget(reset);
+    controls->addWidget(searchButton_);
+    filters->addLayout(controls,2,4);
+    connect(reset,&QPushButton::clicked,this,[this]{
+        const QSignalBlocker patientBlock(patient_), hospitalBlock(hospital_), scaleBlock(scale_), stateBlock(state_);
+        for(auto box:{patient_,hospital_,scale_,state_})box->setCurrentIndex(0);
+        patient_->setEditText(patient_->itemText(0));
+        useFrom_->setChecked(false);useTo_->setChecked(false);
+        dateFrom_->setDate(QDate::currentDate());dateTo_->setDate(QDate::currentDate());
+        filtersChanged();
+    });
 
     statistics_ = plainLabel(this);
-    QFont statisticsFont = statistics_->font();
-    statisticsFont.setBold(true);
-    statistics_->setFont(statisticsFont);
-    layout->addWidget(statistics_);
+    statistics_->setTextFormat(Qt::RichText);
+    statistics_->setObjectName("resultSummary");
+    auto summaryLine=new QHBoxLayout;
+    summaryLine->addWidget(statistics_,1);
+    toggleCounts_=new QPushButton(this);
+    toggleCounts_->setObjectName("link");
+    toggleCounts_->setCheckable(true);
+    toggleCounts_->hide();
+    summaryLine->addWidget(toggleCounts_);
+    layout->addLayout(summaryLine);
     scaleCounts_ = plainLabel(this);
+    scaleCounts_->setObjectName("hint");
     scaleCounts_->hide();
+    connect(toggleCounts_,&QPushButton::toggled,this,[this](bool expanded){
+        scaleCounts_->setVisible(expanded);
+        toggleCounts_->setText(expanded?"收起分项":toggleCounts_->property("caption").toString());
+    });
     layout->addWidget(scaleCounts_);
 
     table_ = new QTableWidget(0, 6, this);
@@ -241,10 +273,19 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
         table_->horizontalHeader()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
     }
     table_->verticalHeader()->hide();
+    table_->verticalHeader()->setDefaultSectionSize(44);
+    placeholder_=plainLabel(table_->viewport());
+    placeholder_->setObjectName("queryPlaceholder");
+    placeholder_->setAlignment(Qt::AlignCenter);
+    placeholder_->setAttribute(Qt::WA_TransparentForMouseEvents);
+    auto emptyLayout=new QVBoxLayout(table_->viewport());
+    emptyLayout->addWidget(placeholder_);
+    placeholder_->hide();
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
-    table_->setAlternatingRowColors(true);
+    table_->setShowGrid(false);
+    table_->setWordWrap(false);
     layout->addWidget(table_, 1);
 
     auto* footer = new QHBoxLayout;
@@ -283,6 +324,8 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
     useFrom_->setEnabled(ready);
     useTo_->setEnabled(ready);
     searchButton_->setEnabled(ready);
+    reset->setEnabled(ready);
+    importButton_->setVisible(!demo);
     importButton_->setEnabled(ready && !demo);
     setExportEnabled(false);
     detailButton_->setEnabled(false);
@@ -293,7 +336,14 @@ SearchPage::SearchPage(QWidget* parent, IRecordService* records,
 
 void SearchPage::selectPatient(const QString &id)
 {
-    patient_->setCurrentIndex(qMax(0,patient_->findData(id)));
+    const int index=id.isEmpty()?0:patient_->findData(id);
+    if(index<0){
+        patient_->setCurrentIndex(-1);
+        clearResults();
+        showMessage(QStringLiteral("患者不在当前列表中，请重新选择患者后查询。"));
+        return;
+    }
+    patient_->setCurrentIndex(index);
     search();
 }
 
@@ -335,7 +385,8 @@ bool SearchPage::refresh()
 
     QMap<QString, QString> scales;
     for (const auto& assessment : *assessments.data) {
-        scales.insert(assessment.scaleCode, assessment.scaleCode);
+            scales.insert(assessment.scaleCode,
+            assessment.scaleCode+"   "+ScaleCatalog::resolve(assessment.scaleCode)["title"].toString());
     }
     fillChoices(patient_, patientChoices);
     fillChoices(hospital_, hospitalNames_);
@@ -397,7 +448,7 @@ bool SearchPage::search()
     showMessage(records.data->isEmpty()
         ? QStringLiteral("没有符合条件的评估记录。可调整筛选条件后再查询。") : QString());
     appliedFilter_ = filter;
-    setExportEnabled(true);
+    setExportEnabled(!records.data->isEmpty());
     return true;
 }
 
@@ -414,26 +465,40 @@ void SearchPage::clearResults()
     table_->setRowCount(0);
     detailButton_->setEnabled(false);
     statistics_->clear();
+    statistics_->hide();
+    toggleCounts_->setChecked(false);
+    toggleCounts_->hide();
     scaleCounts_->hide();
 }
 
 void SearchPage::showResults(const QList<Assessment>& records, const Statistics& statistics)
 {
-    statistics_->setText(QStringLiteral("患者 %1 位　记录 %2 份　草稿 %3 份　已提交 %4 份")
-        .arg(statistics.patientCount).arg(statistics.assessmentCount)
-        .arg(statistics.draftCount).arg(statistics.submittedCount));
+    auto metric=[](QString title,qsizetype count,QString unit){
+        return QString("%1 &nbsp;<b style='color:#075f59;font-size:18px'>%2</b>&nbsp;%3")
+            .arg(title).arg(count).arg(unit);
+    };
+    QStringList summary{metric("患者",statistics.patientCount,"位"),metric("记录",statistics.assessmentCount,"份"),
+                        metric("草稿",statistics.draftCount,"份"),metric("已提交",statistics.submittedCount,"份")};
 
     if (QSqlDatabase::contains("adscale") && QSqlDatabase::database("adscale",false).isOpen()) {
         int count=0;
         auto forms=publicResults(records,count);
-        if (count>=0) statistics_->setText(statistics_->text()+QString("　公共答卷 %1 份　明细 %2 条").arg(forms.size()).arg(count));
+        if (count>=0)summary<<metric("公共答卷",forms.size(),"份")<<metric("明细",count,"条");
     }
+    statistics_->setText(summary.join("　 "));
+    statistics_->setVisible(!records.isEmpty());
     QStringList byScale;
     for (auto it = statistics.countByScale.cbegin(); it != statistics.countByScale.cend(); ++it) {
-        byScale.append(QStringLiteral("%1 %2 份").arg(it.key()).arg(it.value()));
+        byScale.append(QStringLiteral("%1 %2 份")
+        .arg(ScaleCatalog::resolve(it.key())["title"].toString()).arg(it.value()));
     }
     scaleCounts_->setText(byScale.join(QStringLiteral("　")));
-    scaleCounts_->setVisible(!byScale.isEmpty());
+    const bool fold=byScale.size()>3;
+    toggleCounts_->setChecked(false);
+    toggleCounts_->setProperty("caption",QString("按量表查看 (%1)").arg(byScale.size()));
+    toggleCounts_->setText(toggleCounts_->property("caption").toString());
+    toggleCounts_->setVisible(fold);
+    scaleCounts_->setVisible(!fold && !byScale.isEmpty());
 
     table_->setRowCount(0);
     table_->setRowCount(records.size());
@@ -445,7 +510,7 @@ void SearchPage::showResults(const QList<Assessment>& records, const Statistics&
                                             : QStringLiteral("未填写"),
             patientNames_.value(record.patientId, record.patientId),
             hospitalNames_.value(record.hospitalId, record.hospitalId),
-            record.scaleCode, record.scaleVersion, statusName(record.status)
+            ScaleCatalog::resolve(record.scaleCode)["title"].toString(), record.scaleVersion, statusName(record.status)
         };
         for (int column = 0; column < values.size(); ++column) {
             auto* item = new QTableWidgetItem(values.at(column));
@@ -476,7 +541,7 @@ void SearchPage::showDetails()
     auto* heading = plainLabel(&dialog);
     heading->setText(QStringLiteral("%1 · %2　%3").arg(
         patientNames_.value(record.patientId, record.patientId),
-        record.scaleCode, statusName(record.status)));
+        ScaleCatalog::resolve(record.scaleCode)["title"].toString(), statusName(record.status)));
     layout->addWidget(heading);
     auto* metadata = plainLabel(&dialog);
     const QString date = record.assessmentDate.isValid()
@@ -504,7 +569,47 @@ void SearchPage::importData()
     if (path.isEmpty()) {
         return;
     }
-    const auto result = records_->importData(path);
+    auto service=dynamic_cast<AdScale::RecordService*>(records_);
+    if(!service){showMessage("当前模式不支持导入");return;}
+    bool blocked=false;
+    const auto result=service->reviewImport(path,[&](const auto &s,const auto &issues){
+        QDialog preview(this);
+        preview.setWindowTitle("导入预览");
+        auto layout=new QVBoxLayout(&preview);
+        auto info=new QLabel(QString("待新增　医院 %1 家　患者 %2 位　评估 %3 份\n重复 %4 项　冲突 %5 项")
+            .arg(s.hospitalCount).arg(s.patientCount).arg(s.assessmentCount).arg(s.skippedObjectCount).arg(issues.size()));
+        layout->addWidget(info);
+        blocked=!issues.isEmpty();
+        if(blocked){
+            auto detail=new QPlainTextEdit;
+            detail->setReadOnly(true);
+            QStringList rows;
+            for(const auto &item:issues){
+                const auto type=item.field.section('.',0,0);
+                auto id=item.field.section('.',1);
+                if(type=="patients")id=id.section('.',0,0);
+                QString label=type=="hospitals"?"医院编号":type=="patients"?"患者编号":"评估编号";
+                rows<<label+"　"+id.simplified()+"\n"+item.message;
+            }
+            detail->setPlainText(rows.join("\n\n"));
+            detail->setStyleSheet("QPlainTextEdit{background:#fff9ef;color:#674017;border:1px solid #e9cd9d;padding:8px}");
+            layout->addWidget(detail);
+            auto notice=new QLabel("整包未写入，本地数据未变更。请核对来源和编号后重新导入。");
+            notice->setWordWrap(true);
+            layout->addWidget(notice);
+            const auto available=screen()->availableGeometry().size()-QSize(40,90);
+            const int lines=qMin(12,int(issues.size())*5);
+            preview.resize(QSize(550,155+lines*detail->fontMetrics().lineSpacing()).boundedTo(available));
+        }
+        auto buttons=new QDialogButtonBox;
+        buttons->addButton(blocked?"关闭":"取消",QDialogButtonBox::RejectRole)->setDefault(true);
+        if(!blocked)buttons->addButton("确认导入",QDialogButtonBox::AcceptRole);
+        layout->addWidget(buttons);
+        connect(buttons,&QDialogButtonBox::accepted,&preview,&QDialog::accept);
+        connect(buttons,&QDialogButtonBox::rejected,&preview,&QDialog::reject);
+        return preview.exec()==QDialog::Accepted && !blocked;
+    });
+    if(blocked){showMessage("存在冲突，整包未写入。");return;}
     if (!result.ok()) {
         showMessage(result.message);
         return;
@@ -557,9 +662,13 @@ void SearchPage::setExportEnabled(bool enabled)
 {
     exportJsonButton_->setEnabled(enabled);
     exportExcelButton_->setEnabled(enabled);
+    if(auto b=findChild<QPushButton*>("publicExport"))b->setEnabled(enabled);
 }
 
 void SearchPage::showMessage(const QString& message)
 {
-    message_->setText(message);
+    const bool empty=table_->rowCount()==0 && !message.isEmpty();
+    placeholder_->setText(empty?message:QString());
+    placeholder_->setVisible(empty);
+    message_->setText(empty?QString():message);
 }

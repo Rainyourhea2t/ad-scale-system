@@ -1,3 +1,4 @@
+#include "pages/notice.h"
 #include "patientpage.h"
 #include <QtWidgets>
 using namespace AdScale;
@@ -27,7 +28,7 @@ QString editPatient(QWidget *parent,IRecordService &records,QString site,QString
     sites->setEnabled(false);
     if(!id.isEmpty()){
         auto r=records.getPatient(id);
-        if(!r.ok() || r.data->hospitalId!=site){QMessageBox::warning(parent,"读取失败",r.message);return {};}
+        if(!r.ok() || r.data->hospitalId!=site){Notice::warning(parent,"读取失败",r.message);return {};}
         name->setText(r.data->name); number->setText(r.data->localPatientNo);
         sex->setCurrentIndex(int(r.data->sex));
         if(r.data->birthDate.isValid()) birth->setDate(r.data->birthDate);
@@ -44,10 +45,13 @@ QString editPatient(QWidget *parent,IRecordService &records,QString site,QString
     form->addRow(actions);
     QObject::connect(actions,&QDialogButtonBox::rejected,&d,&QDialog::reject);
     QObject::connect(save,&QPushButton::clicked,&d,[&]{
+        if(name->text().trimmed().isEmpty()){
+            Notice::warning(&d,"必填项未填","请填写姓名后再保存。");return;
+        }
         PatientInput input{id,site,number->text(),name->text(),Sex(sex->currentIndex()),
             birth->date()==birth->minimumDate()?QDate():birth->date()};
         auto result=records.savePatient(input);
-        if(!result.ok()){QMessageBox::warning(&d,"保存失败",result.message);return;}
+        if(!result.ok()){Notice::warning(&d,"保存失败",result.message);return;}
         id=result.data->patientId;d.accept();
     });
     return d.exec()==QDialog::Accepted?id:QString();

@@ -1,4 +1,5 @@
 #include "storage/database.h"
+#include "storage/snapshots.h"
 #include "storage/recordservice.h"
 #include "reports/reportservice.h"
 
@@ -130,6 +131,12 @@ void runTests(const QTemporaryDir& directory)
     useDatabase(directory.filePath("source"));
     const auto original = makeSource(service, originalPath);
     useDatabase(directory.filePath("target"));
+    bool reviewed=false;
+    auto canceled=service.reviewImport(originalPath,[&](const auto &s,const auto &issues){
+        reviewed=issues.isEmpty() && s.patientCount==2 && s.assessmentCount==2;
+        return false;
+    });
+    expect(reviewed && !canceled.ok(),"preview cancellation");
     auto counts = require(service.importData(originalPath));
     expect(counts.hospitalCount == 2 && counts.patientCount == 2 && counts.assessmentCount == 2
         && counts.skippedObjectCount == 0, "initial import counts wrong");
@@ -244,7 +251,11 @@ void runTests(const QTemporaryDir& directory)
     validAnswers.insert("1", 1);
     setField(changed, "assessments", 0, "answers", validAnswers);
     tryInvalid(changed, ErrorCode::Conflict);
-    const auto conflict = service.importData(changedPath);
+    bool blocked=false;
+    const auto conflict = service.reviewImport(changedPath,[&](const auto &,const auto &issues){
+        blocked=!issues.isEmpty();return true;
+    });
+    expect(blocked,"conflict preview");
     expect(conflict.fieldErrors.size() == 3 && conflict.message.contains("整包未写入"), "conflicts were not listed");
 
     changed = original;
@@ -403,6 +414,30 @@ int main(int argc, char* argv[])
     qputenv("QT_FORCE_STDERR_LOGGING", "1");
     QCoreApplication app(argc, argv);
     try {
+        if(app.arguments().size()==3 && app.arguments()[1]=="--p1"){
+            QTemporaryDir temp;
+            expect(temp.isValid(),"P1 test directory");
+            expect(initializeDatabase(temp.path()),"P1 database");
+            RecordService service;
+            const auto source=app.arguments()[2];
+            const auto first=source+"/01-import.json";
+            const auto backup=Snapshots::save();
+            expect(require(service.importData(first)).hospitalCount==2,"sample import");
+            expect(require(service.importData(first)).skippedObjectCount==2,"repeat");
+            bool preview=false;
+            auto result=service.reviewImport(source+"/02-conflict.json",[&](const auto &s,const auto &issues){
+                preview=issues.size()==1 && s.hospitalCount==1;
+                return false;
+            });
+            expect(preview && !result.ok() && !Access::run("SELECT 1 FROM hospitals WHERE hospitalId='P1-TEST-103'").next(),"conflict");
+            const auto automatic=Snapshots::restore(backup);
+            auto exists=[](){return Access::run("SELECT 1 FROM hospitals WHERE hospitalId='P1-TEST-101'").next();};
+            expect(!exists(),"manual restore");
+            Snapshots::restore(automatic);
+            expect(exists(),"undo");
+            QSqlDatabase::database("adscale").close();
+            return 0;
+        }
         if (app.arguments().size() == 3 && app.arguments()[1] == "--simulation-data") {
             QTemporaryDir directory(QDir::current().filePath("simulation-data-test-XXXXXX"));
             expect(directory.isValid(), "simulation temporary directory failed");
@@ -427,9 +462,22 @@ int main(int argc, char* argv[])
         QTemporaryDir directory(QDir::current().filePath("data-import-test-XXXXXX"));
         expect(directory.isValid(), "test directory failed");
         runTests(directory);
+        useDatabase(directory.filePath("maintenance"));
+        auto backup=Snapshots::save();
+        Access::run("INSERT INTO hospitals VALUES('test-recovery','测试医院')");
+        auto rollback=Snapshots::restore(backup);
+        expect(!Access::run("SELECT 1 FROM hospitals WHERE hospitalId='test-recovery'").next(),"restore failed");
+        Snapshots::restore(rollback);
+        expect(Access::run("SELECT 1 FROM hospitals WHERE hospitalId='test-recovery'").next(),"undo failed");
+        write(Snapshots::directory()+"/"+backup,"bad");
+        bool rejected=false;
+        try{Snapshots::restore(backup);}catch(const QString &){rejected=true;}
+        expect(rejected && Access::run("SELECT 1 FROM hospitals WHERE hospitalId='test-recovery'").next(),"damaged backup accepted");
+        QSqlDatabase::database("adscale").close();
         qInfo() << "PASS: real export/import, duplicates, conflicts, validation, atomic rollback and restart";
         return 0;
-    } catch (const std::exception& error) {
+    } catch(const QString &e){qCritical()<<e;return 1;}
+    catch (const std::exception& error) {
         if (QSqlDatabase::contains("adscale")) QSqlDatabase::database("adscale", false).close();
         qCritical() << "FAIL:" << error.what();
         return 1;

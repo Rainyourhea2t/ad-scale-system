@@ -1,3 +1,4 @@
+#include "pages/notice.h"
 #include "clinicalreport.h"
 #include <QtWidgets>
 #include <QtPrintSupport>
@@ -104,14 +105,14 @@ bool pdfFile(QString html,QString path){
 }
 void output(QWidget *parent,QString html,bool pdf){
     if(!Access::clinical() || (!pdf && !Access::logFile("report","打印预览"))){
-        QMessageBox::warning(parent,"报告","账号权限或审计检查失败");return;
+        Notice::warning(parent,"报告","账号权限或审计检查失败");return;
     }
     if(html.isEmpty())return;
     if(pdf){
         auto path=QFileDialog::getSaveFileName(parent,"导出临床报告","评估报告.pdf","PDF (*.pdf)");
         if(path.isEmpty())return;
         if(!path.endsWith(".pdf",Qt::CaseInsensitive))path+=".pdf";
-        if(!pdfFile(html,path))QMessageBox::warning(parent,"写入失败","请检查文件权限及磁盘空间");
+        if(!pdfFile(html,path))Notice::warning(parent,"写入失败","请检查文件权限及磁盘空间");
     }else{
         QPrinter printer(QPrinter::HighResolution);
         QPrintPreviewDialog preview(&printer,parent);

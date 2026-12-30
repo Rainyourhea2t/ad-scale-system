@@ -52,6 +52,8 @@ private:
     QPushButton* detailButton_;
     QLabel* statistics_;
     QLabel* scaleCounts_;
+    QPushButton* toggleCounts_;
     QLabel* message_;
+    QLabel* placeholder_;
     QTableWidget* table_;
 };

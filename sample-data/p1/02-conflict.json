@@ -1,0 +1,1 @@
+{"schemaVersion":1,"hospitals":[{"hospitalId":"P1-TEST-101","name":"虚构同号冲突医院"},{"hospitalId":"P1-TEST-103","name":"虚构不应写入医院"}],"patients":[],"assessments":[]}

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "shared/service_contract.h"
+#include <functional>
 
 namespace AdScale {
 
@@ -36,6 +37,8 @@ public:
     // 导入并合并数据。
     Result<TransferSummary> importData(
         const QString& filePath) override;
+    using ConfirmImport=std::function<bool(const TransferSummary&,const QList<FieldError>&)>;
+    Result<TransferSummary> reviewImport(const QString& filePath,ConfirmImport confirm);
 };
 
 } // namespace AdScale

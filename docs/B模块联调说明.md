@@ -1,5 +1,7 @@
 # B 模块与页面联调
 
+> **历史资料**　下文保留当时的设计、分支和联调状态。现行版本已接入 21 套量表及角色权限，A9 使用数字字符串，正式记录不可直接退回草稿。当前流程见[操作手册](manual.md)，保存约束见[存储说明](../src/storage/README.md)，验收边界见[项目核查](acceptance/项目核查.md)。
+
 本轮以已合并 MoCA-B 功能的 main 为基础。普通启动创建真实的 `AdScale::RecordService`，由 `MainWindow` 传给 C 的查询页和 `ReportService`。`--demo` 仍使用虚构演示服务，不读写业务数据库。
 
 ## 已验证和待接入
