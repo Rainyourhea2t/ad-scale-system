@@ -289,6 +289,19 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
     if (input.scaleCode=="SCD") input.answers=normalizeResidents(input.answers);
     bool ready=false;
     QStringList missing;
+    QHash<QString,QLabel*> requiredLabels;
+    QPushButton *finishAction=nullptr;
+    auto updateActions=[&]{
+        const bool pending=!missing.isEmpty();
+        next->setEnabled(pending);
+        if(!finishAction)return;
+        const QString name=pending?"checkForm":"primary";
+        if(finishAction->objectName()==name)return;
+        finishAction->setObjectName(name);
+        finishAction->setToolTip(pending?"仍有必填项未录入，点击可检查并定位问题":"检查填写内容并提交");
+        finishAction->style()->unpolish(finishAction);
+        finishAction->style()->polish(finishAction);
+    };
     QTimer autosave;
     QPointer<StepEntry::Steps> steps;
     autosave.setSingleShot(true);
@@ -324,6 +337,8 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 enabled &= editors[parent]->isEnabled() && c.toObject()["values"].toArray().contains(readers[parent]());
             }
             editors[id]->setEnabled(enabled);
+            auto requiredLabel=requiredLabels.value(id);
+            if(requiredLabel && !enabled)requiredLabel->setText("跳过");
             if (enabled) {
                 ++total;
                 auto answer=readers[id]();
@@ -335,6 +350,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 if (f["required"].toBool()) {
                     ++must;
                     if (answer.isNull()) missing.append(id);
+                    if(requiredLabel)requiredLabel->setText(answer.isNull()?"必填":"已填");
                 }
                 if (f["label"].toString().contains("总分") && answer.isDouble())
                     summary+=f["label"].toString()+"  "+QString::number(answer.toDouble())+"\n";
@@ -347,7 +363,7 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         meter->setVisible(must>0);
         meter->setValue(must-missing.size());
         required->setText(QString("全部条目已录 %1 / %2").arg(filled).arg(total));
-        next->setEnabled(!missing.isEmpty());
+        updateActions();
         QString scoring=summary.isEmpty()?QString():"手录分数\n"+summary.trimmed();
         if(input.scaleCode=="ESS"){
             QJsonObject values;
@@ -525,13 +541,13 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         editors[id]=editor;
         editor->setObjectName(id);
         auto display=extra?f["sourceNo"].toString():id;
-        auto label=new QLabel((f["required"].toBool()?"* ":"")+display+"  "+f["label"].toString());
+        auto label=new QLabel(display+"  "+f["label"].toString());
         locations.append({id+" "+label->text(),editor});
         label->setTextFormat(Qt::PlainText);
         label->setWordWrap(true);
         label->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
 
-        editor->setAccessibleName(label->text());
+        editor->setAccessibleName((f["required"].toBool()?"必填 ":"")+label->text());
         label->setBuddy(editor);
         if (QStringList{"MOCAB","MMSE","ESS","FAQ","HAMD17","ADASCOG"}.contains(input.scaleCode) && type=="number" && f["integer"].toBool()
             && f["minimum"]==0 && f["maximum"].isDouble() && f["maximum"].toInt()<=5
@@ -540,9 +556,11 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
             editor=new QWidget;
             auto options=new QHBoxLayout(editor);
             options->setContentsMargins(0,0,0,0);
-            line->setFixedWidth(50);
-            line->setPlaceholderText("分值");
-            options->addWidget(line);
+            line->setFixedWidth(62);
+            line->setAlignment(Qt::AlignCenter);
+            line->setPlaceholderText("手输");
+            line->setToolTip("可直接输入分值，按回车跳到下一题");
+            line->setProperty("quickScore",true);
             const int maximum=f["maximum"].toInt();
             for (int n=0;n<=maximum+int(f["allowNA"].toBool());++n) {
                 auto value=n>maximum?QString("NA"):QString::number(n);
@@ -563,9 +581,21 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 });
             }
 
+            options->addSpacing(6);
+            options->addWidget(line);
             editors[id]=editor;
         }
         if (type=="choice" || (type=="number" && f.contains("sourceOptions"))) label->setText(label->text()+"\n"+f["sourceOptions"].toString());
+        auto question=new QHBoxLayout;
+        question->setSpacing(8);
+        if(f["required"].toBool()){
+            auto marker=labelFor("必填","fieldState");
+            marker->setAlignment(Qt::AlignCenter);
+            requiredLabels.insert(id,marker);
+            question->addWidget(marker,0,Qt::AlignTop);
+        }
+        question->addWidget(label,1);
+        grid->addRow(question);
         const bool group=input.scaleCode=="MOCAB" && (id.startsWith("4-") || id.startsWith("6-") || id.startsWith("9-"));
         if (!group && !f.contains("parts") && (extra || type!="multiChoice")) {
             auto wrapper=new QWidget;
@@ -594,8 +624,8 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
                 refresh();
             });
             editors[id]=wrapper;
-            grid->addRow(label,wrapper);
-        } else grid->addRow(label,editor);
+            grid->addRow(wrapper);
+        } else grid->addRow(editor);
     }
     refresh();
     ready=true;
@@ -783,9 +813,8 @@ QString runEditor(QWidget *owner, IRecordService &service, AssessmentInput input
         if(task && mode==SaveMode::Draft)continue;
         auto button=actions->addButton(mode==SaveMode::Draft?"保存草稿":task?"完成本表":"正式提交",QDialogButtonBox::ActionRole);
         if (mode==SaveMode::Submit) {
-            button->setObjectName("primary");
-            button->style()->unpolish(button);
-            button->style()->polish(button);
+            finishAction=button;
+            updateActions();
         }
         QObject::connect(button,&QPushButton::clicked,&dialog,[&,mode] {
             if(mode==SaveMode::Submit && !checkDate())return;

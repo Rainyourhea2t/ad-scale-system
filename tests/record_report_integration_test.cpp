@@ -15,6 +15,7 @@
 #include <QDebug>
 #include <QDialog>
 #include <QLineEdit>
+#include <QScopeGuard>
 #include <QListWidget>
 #include <QRadioButton>
 #include <QCheckBox>
@@ -180,7 +181,11 @@ void verifyIntegration(RecordService& records, const QString& patientId,
     });
     button(*search, QStringLiteral("查看详情…"))->click();
     expect(detailsMatch, "detail dialog differs from persisted answers");
-
+    search->selectPatient("missing-patient");
+    expect(table->rowCount()==0 && !exportButton->isEnabled() && !button(*search,"查看详情…")->isEnabled(),
+           "missing patient never falls back to all records");
+    search->selectPatient(patientId);
+    expect(table->rowCount()==1 && exportButton->isEnabled(),"valid selection restores export");
     // Exercise C's existing import action against B's real importer, not a demo service.
     const auto importPath = exports.filePath(QStringLiteral("all-records.json"));
     require(reports.exportData({}, importPath));
@@ -232,6 +237,16 @@ void verifyIntegration(RecordService& records, const QString& patientId,
     button(*search,"导入数据…")->click();
     expect(conflictShown,"hospital conflict preview");
     expect(Access::run("SELECT 1 FROM hospitals WHERE hospitalId='DEMO-H002' AND name='演示医院乙'").next(),"conflict changed hospital");
+
+    for(auto check:search->findChildren<QCheckBox*>())check->setChecked(true);
+    button(*search,"重置")->click();
+    expect(hospital->currentIndex()==0 && state->currentIndex()==0 && table->rowCount()==0 &&
+           !exportButton->isEnabled() && !search->findChild<QLabel*>("queryPlaceholder")->isHidden(),
+           "reset clears active results and asks for a fresh query");
+    for(auto check:search->findChildren<QCheckBox*>())expect(!check->isChecked(),"date restriction cleared");
+    button(*search,"查询")->click();
+    expect(table->rowCount()==3 && exportButton->isEnabled() &&
+           search->findChild<QLabel*>("queryPlaceholder")->isHidden(),"reset query restores full authorized results");
 
     QSqlDatabase::database(QStringLiteral("adscale"), false).close();
     expect(!search->refresh() && table->rowCount() == 0 && !exportButton->isEnabled(),
@@ -528,6 +543,15 @@ void testEntry(RecordService &records)
                         else line->setText(id=="P02"?"000000000000000000":"测试");
                     }
                 }
+                if(code=="MOCAB"){
+                    expect(button(*dialog,"正式提交")->objectName()=="primary","completed form restores primary action");
+                    if(submit && qEnvironmentVariableIsSet("AD_UI_REVIEW")){
+                        dialog->resize(1320,820);
+                        for(auto b:dialog->findChildren<QPushButton*>())if(b->text()=="展开摘要")b->click();
+                        QApplication::processEvents();
+                        dialog->grab().save(qEnvironmentVariable("AD_UI_REVIEW")+"editor-complete.png");
+                    }
+                }
                 if (code=="BNT") {
                     auto raw=dialog->findChild<QWidget*>("paper.bnt.cards[item_01].spontaneous");
                     auto choice=dialog->findChild<QComboBox*>("paper.bnt.cards[item_01].recognition");
@@ -686,7 +710,14 @@ void workflowTest(RecordService &records){
         });
         d->findChild<QPushButton*>("guidedEntry")->click();
         expect(d->findChild<QLineEdit*>("3-2")->text()=="2","task control not restored");
+        expect(button(*d,"完成本表")->isEnabled() && button(*d,"完成本表")->objectName()=="checkForm",
+               "incomplete form keeps validation available as a secondary action");
         grab(d,"editor");
+        if(qEnvironmentVariableIsSet("AD_UI_REVIEW")){
+            d->resize(1080,720);
+            for(auto b:d->findChildren<QPushButton*>())if(b->text()=="收起摘要")b->click();
+            grab(d,"editor-compact");
+        }
         d->reject();
     });
     button(*w.findChild<QStackedWidget*>("workspacePages")->currentWidget(),"继续填写")->click();expect(autosaved,"autosave failed");
@@ -739,6 +770,9 @@ void workflowTest(RecordService &records){
         expect(taskList->currentItem() && taskList->currentItem()->data(Qt::UserRole).toString()==target,"sorted task identity");
     }else expect(workspace->currentWidget()->findChild<QPlainTextEdit*>(),"review route");
     button(w,"评估任务")->click();grab(&w,"tasks");
+    auto taskRows=w.findChild<QTableWidget*>("taskList");
+    expect(taskRows->rowCount()==2 && taskRows->item(0,2)->data(Qt::UserRole+3)!=taskRows->item(1,2)->data(Qt::UserRole+3),
+           "same-day tasks have distinct visible identifiers");
     button(w,"量表目录")->click();grab(&w,"catalog");
     button(w,"查询与统计")->click();grab(&w,"search");
     auto pairId=flow.create(id,"自定义评估",QDate::currentDate(),{"SCD","SCDQ9","HAMD17"});
@@ -884,8 +918,35 @@ void testClinical(RecordService &records){
         if(!QFileInfo::exists(dest))expect(Unified::exportDatabase(QSqlDatabase::database("adscale"),ids,dest).isEmpty(),"clinical export");
     }
     MainWindow w(nullptr,&records,false);w.resize(1320,800);w.show();
+    auto pages=w.findChild<QStackedWidget*>("workspacePages");
+    button(w,"随访计划")->click();
+    for(auto box:pages->currentWidget()->findChildren<QComboBox*>())
+        if(box->findText("已取消")>=0)box->setCurrentText("已取消");
+    for(const auto &outcome:QStringList{"到诊","取消"}){
+        button(w,"患者档案")->click();
+        auto patients=pages->currentWidget()->findChild<QTableWidget*>("patientTable");
+        for(int i=0;i<patients->rowCount();++i)if(patients->item(i,1)->text()==p.name)patients->selectRow(i);
+        auto timeline=pages->currentWidget()->findChild<QListWidget*>();
+        auto hits=timeline->findItems("随访 · "+outcome,Qt::MatchContains);
+        expect(hits.size()==1,"unique follow-up timeline event");
+        const auto due=hits.first()->text().left(10);
+        timeline->itemActivated(hits.first());
+        auto plans=pages->currentWidget()->findChild<QTableWidget*>();
+        const int row=plans->currentRow();
+        expect(row>=0 && !plans->isRowHidden(row) && plans->item(row,1)->text()==due &&
+               plans->item(row,3)->text()==outcome,"timeline opens exact visit despite previous filter");
+    }
     for(auto page:{"我的工作","审核中心","随访计划","患者档案","历史评估","趋势分析","评估报告"}){
         button(w,page)->click();QApplication::processEvents();
+        if(QString(page)=="历史评估"){
+            auto history=pages->currentWidget();
+            auto table=history->findChild<QTableWidget*>();
+            table->clearSelection();
+            expect(!button(*history,"趋势分析")->isEnabled() && !button(*history,"评估报告")->isEnabled(),
+                   "no report action after deselection");
+            table->selectRow(0);
+            expect(button(*history,"评估报告")->isEnabled(),"report action restored");
+        }
     }
     auto doc=w.findChild<QTextBrowser*>("clinicalDoc");
     expect(doc && doc->toPlainText().contains("模拟患者丙"),"report page");
@@ -896,6 +957,9 @@ void testClinical(RecordService &records){
     auto stack=w.findChild<QStackedWidget*>("workspacePages");
     auto screen=stack->currentWidget();
     auto grid=screen->findChild<QTableWidget*>();
+    grid->clearSelection();
+    expect(!button(*screen,"审核记录")->isEnabled() && !button(*screen,"整组审核通过")->isVisible(),
+           "clearing review selection hides actions");
     for(int i=0;i<grid->rowCount();++i)if(grid->item(i,3)->text()=="待审核")grid->selectRow(i);
     auto assumeRole=[](QWidget *screen){
         for(auto combo:screen->findChildren<QComboBox*>())if(combo->findText("审核医生 · 本地演示")>=0)combo->setCurrentIndex(1);
@@ -918,7 +982,8 @@ int main(int argc, char* argv[])
     qputenv("QT_FORCE_STDERR_LOGGING", "1");
     QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication app(argc, argv);
-    if (qEnvironmentVariableIsSet("AD_CAPTURE")) {
+    if(qEnvironmentVariableIsSet("AD_UI_REVIEW"))app.setStyleSheet(workstationTheme());
+    if (qEnvironmentVariableIsSet("AD_CAPTURE") || qEnvironmentVariableIsSet("AD_UI_REVIEW")) {
         QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyh.ttc");
         QFontDatabase::addApplicationFont("C:/Windows/Fonts/msyhbd.ttc");
     }
@@ -1041,6 +1106,9 @@ int main(int argc, char* argv[])
         }
         QTemporaryDir database(QDir::current().filePath(QStringLiteral("integration-db-XXXXXX")));
         expect(database.isValid(), "cannot create temporary database directory");
+        const auto closeTestDatabase=qScopeGuard([]{
+            if(QSqlDatabase::contains("adscale"))QSqlDatabase::database("adscale",false).close();
+        });
         qputenv("AD_SCALE_DATA_DIR", QDir::current().relativeFilePath(database.path()).toUtf8());
         expect(initializeDatabase() && seedDemoHospitals(), "database/fixture initialization failed");
         RecordService records;
@@ -1104,6 +1172,9 @@ int main(int argc, char* argv[])
                 button(*current(),"返回我的工作")->click();
                 button(w,"患者档案")->click();
                 auto patientGrid=current()->findChild<QTableWidget*>("patientTable");
+                patientGrid->clearSelection();
+                expect(!button(w,"编辑资料")->isEnabled() && !button(w,"创建评估任务")->isEnabled(),
+                       "cleared selection cannot edit a patient");
                 auto searchPatient=current()->findChild<QLineEdit*>();
                 searchPatient->setText("不存在的患者");
                 expect(!button(w,"创建评估任务")->isEnabled() && !button(w,"历史评估")->isEnabled(),"no actions without patient");
@@ -1124,6 +1195,11 @@ int main(int argc, char* argv[])
                 search->clear();phase->setCurrentIndex(0);
                 dataScope()->setCurrentIndex(1);
                 expect(taskGrid->rowCount()==120,"full task data");
+                if(qEnvironmentVariableIsSet("AD_UI_REVIEW")){
+                    QApplication::processEvents();
+                    expect(taskGrid->visualItemRect(taskGrid->currentItem()).intersects(taskGrid->viewport()->rect()),"selected task in view");
+                    expect(w.grab().save(qEnvironmentVariable("AD_UI_REVIEW")+"tasks-full.png"),"full task screenshot");
+                }
                 dataScope()->setCurrentIndex(0);
                 button(w,"我的工作")->click();
                 QTimer::singleShot(0,&w,[&]{
@@ -1199,6 +1275,19 @@ int main(int argc, char* argv[])
                     auto tabs=current->findChild<QTabBar*>();
                     auto users=current->findChild<QTableWidget*>();
                     expect(tabs && users && users->rowCount()>0,"account management");
+                    QLineEdit *navSearch=nullptr;
+                    for(auto e:w.findChildren<QLineEdit*>())if(e->placeholderText()=="查找功能")navSearch=e;
+                    QPushButton *group=nullptr;
+                    for(auto b:w.findChildren<QPushButton*>())if(b->property("section").toString()=="组织管理")group=b;
+                    expect(navSearch && group,"navigation search and group");
+                    navSearch->show();navSearch->setText("医院与科室");
+                    auto hospitals=button(w,"医院与科室");
+                    expect(hospitals->isVisible(),"search expands matching group");
+                    group->click();expect(!hospitals->isVisible(),"collapse filtered group");
+                    group->click();expect(hospitals->isVisible(),"reopen filtered group");
+                    navSearch->setText("无此功能");
+                    expect(!hospitals->isVisible(),"unmatched navigation search hides links");
+                    navSearch->clear();navSearch->hide();
                     tabs->setCurrentIndex(1);
                     expect(!users->isColumnHidden(6),"grants visible");
                     tabs->setCurrentIndex(0);
@@ -1275,6 +1364,23 @@ int main(int argc, char* argv[])
                     button(*backup,"立即备份")->click();
                     auto list=backup->findChild<QTableWidget*>();expect(list && list->rowCount()>0,"backup listed");
                     list->selectRow(0);expect(button(*backup,"恢复所选备份…")->isEnabled(),"selected backup");
+                    if(qEnvironmentVariableIsSet("AD_UI_REVIEW")){
+                        button(w,"查询与统计")->click();
+                        auto query=w.findChild<QStackedWidget*>("workspacePages")->currentWidget();
+                        button(*query,"重置")->click();button(*query,"查询")->click();
+                        QApplication::processEvents();
+                        auto results=query->findChild<QTableWidget*>();
+                        expect(results->rowCount()>0,"populated query");
+                        qInfo()<<"Query rows"<<results->rowCount();
+                        for(auto notice:w.findChildren<QLabel*>("transientNotice"))notice->hide();
+                        expect(w.grab().save(qEnvironmentVariable("AD_UI_REVIEW")+"search-full.png"),"full query screenshot");
+                        for(auto b:query->findChildren<QPushButton*>())if(b->isVisible() && b->text().startsWith("按量表查看")){
+                            b->click();QApplication::processEvents();
+                            expect(b->isChecked() && results->height()>100,"breakdown does not obscure results");
+                            expect(w.grab().save(qEnvironmentVariable("AD_UI_REVIEW")+"search-expanded.png"),"expanded query screenshot");
+                            b->click();
+                        }
+                    }
                 }
             };
             verifyHome("审核中心");Research::signOut();

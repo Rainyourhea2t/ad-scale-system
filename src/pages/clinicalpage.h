@@ -332,7 +332,8 @@ class ClinicalPage final : public QWidget {
         auto save=new QPushButton("保存预约");form->addRow(save);
         connect(save,&QPushButton::clicked,&d,[&]{guard([&]{
             auto key=source->currentData().toString();
-            flow.plan(key,date->date(),owner->text(),note->text());task=key;patient=flow.list({},key).first().patient;d.accept();
+            auto id=flow.plan(key,date->date(),owner->text(),note->text());
+            setProperty("filter","plan:"+id);d.accept();
         });});
         if(d.exec()){stateCache.planFilter=0;Notice::toast(this,"随访已预约");route(6);}
     }
@@ -349,9 +350,11 @@ class ClinicalPage final : public QWidget {
             action(head,"查看全院",[this]{route(6);},"link");
         }
         auto g=grid({"患者","预约日期","责任人","状态","备注"});body->addWidget(g,1);
+        const bool direct=mode.startsWith("plan:");
+        const QString planId=direct?mode.mid(5):QString();
         int focus=-1;
         for(auto &f:list){
-            if(task==f.source || (focus<0 && patient==f.patient))focus=g->rowCount();
+            if(direct ? f.id==planId : (task==f.source || (focus<0 && patient==f.patient)))focus=g->rowCount();
             append(g,{f.name,f.due,f.owner,f.outcome.isEmpty()?(f.due<today?"逾期":"待到诊"):f.outcome,f.note});
         }
         connect(filter,&QComboBox::currentIndexChanged,this,[=](int i){
@@ -372,10 +375,14 @@ class ClinicalPage final : public QWidget {
             auto f=list.at(g->currentRow());patient=f.patient;task=f.source;
         });
         action(actions,"来源报告",[=]{auto f=current();patient=f.patient;task=f.source;route(10);});
-        filter->setCurrentIndex(mode=="soon"?1:stateCache.planFilter);
+        filter->setCurrentIndex(direct?0:mode=="soon"?1:stateCache.planFilter);
         stateCache.planFilter=filter->currentIndex();
         connect(filter,&QComboBox::currentIndexChanged,this,[this](int i){stateCache.planFilter=i;});
-        if(!list.isEmpty() && !g->isRowHidden(qMax(0,focus)) && (focus>=0 || patient.isEmpty()))g->selectRow(qMax(0,focus));
+        if(direct && focus<0)body->addWidget(text("未找到该随访记录，请返回患者档案刷新后重试。"));
+        else if(!list.isEmpty() && !g->isRowHidden(qMax(0,focus)) && (focus>=0 || patient.isEmpty())){
+            g->selectRow(qMax(0,focus));
+            g->scrollToItem(g->item(qMax(0,focus),0));
+        }
         auto syncActions=[=]{
             const int r=g->currentRow();
             const bool selected=r>=0 && !g->isRowHidden(r) && g->selectionModel()->isRowSelected(r);
@@ -398,7 +405,11 @@ class ClinicalPage final : public QWidget {
             if(!cancel)layout->addRow("日期",day);else day->hide();
             auto why=new QLineEdit;layout->addRow("原因",why);auto ok=new QPushButton("确认变更");layout->addRow(ok);
             connect(ok,&QPushButton::clicked,&d,&QDialog::accept);
-            if(d.exec()){flow.revisePlan(f.id,day->date(),why->text(),cancel);Notice::toast(this,cancel?"已取消随访":"随访日期已更新");if(mode=="soon")setProperty("filter","soon");route(6);}
+            if(d.exec()){
+                flow.revisePlan(f.id,day->date(),why->text(),cancel);
+                Notice::toast(this,cancel?"已取消随访":"随访日期已更新");
+                setProperty("filter","plan:"+f.id);route(6);
+            }
         })->setProperty("planRule","change");
         actions->addStretch();
         action(actions,"到诊 / 打开随访任务",[=]{
@@ -571,7 +582,8 @@ class ClinicalPage final : public QWidget {
         auto refresh=[=]{
             int n=g->currentRow();scores->setRowCount(0);items->clear();log->clear();updateOpinion();history->setEnabled(false);note->hide();caption->hide();
             for(auto b:{pass,back,archive,fix,modify,report,view})b->hide();
-            context->clear();visit->clear();reviewType->clear();title->setText("暂无匹配任务");if(n<0 || g->isRowHidden(n))return;
+            context->clear();visit->clear();reviewType->clear();title->setText("暂无匹配任务");
+            if(n<0 || g->isRowHidden(n) || !g->selectionModel()->isRowSelected(n))return;
             auto t=list.at(n);task=t.id;patient=t.patient;
             title->setText(t.name+"   "+t.number);
             visit->setText("访视日期  "+t.day.toString(Qt::ISODate));
@@ -623,9 +635,14 @@ class ClinicalPage final : public QWidget {
         connect(tabs,&QTabBar::currentChanged,this,[=](int i){filter->setCurrentIndex((i+1)%4);});
         const bool resume=mode=="continue" || mode=="review";
         const int tab=resume?stateCache.reviewTab:3;
-        if(resume)find->setText(stateCache.reviewText);
-        tabs->setCurrentIndex(tab);
-        filter->setCurrentIndex((tab+1)%4);
+        {
+            QSignalBlocker blockFind(find),blockTabs(tabs),blockFilter(filter);
+            if(resume)find->setText(stateCache.reviewText);
+            tabs->setCurrentIndex(tab);
+            filter->setCurrentIndex((tab+1)%4);
+        }
+        stateCache.reviewText=find->text();
+        stateCache.reviewTab=tab;
         apply(filter->currentIndex());
         connect(find,&QLineEdit::textChanged,this,[this](QString key){stateCache.reviewText=key;});
         connect(tabs,&QTabBar::currentChanged,this,[this](int i){stateCache.reviewTab=i;});
@@ -641,7 +658,7 @@ class ClinicalPage final : public QWidget {
             connect(g,&QTableWidget::cellDoubleClicked,this,[=](int i,int){
                 const auto &r=all.at(i);
                 auto source=records.getAssessment(r.id);
-                if(!source.ok())return;
+                if(!source.ok()){Notice::warning(this,"无法打开历史记录",source.message);return;}
                 patient=source.data->patientId;task=r.task;selectedId=r.id;edition=r.edition;route(8);
             });
             return;
@@ -665,18 +682,20 @@ class ClinicalPage final : public QWidget {
         auto choose=[this](const History &r){task=r.task;selectedId=r.id;edition=r.edition;};
         choose(list.at(focus));
         if(page==8){
-            action(head,"趋势分析",[this]{route(9);});
-            action(head,"评估报告",[this]{route(10);},"primary");
+            auto trend=action(head,"趋势分析",[this]{route(9);});
+            auto report=action(head,"评估报告",[this]{route(10);},"primary");
             auto g=grid({"评估日期","量表","版本","评分摘要","归档版本","评分条件"});
             for(int col:{0,1,2,4,5})g->horizontalHeader()->setSectionResizeMode(col,QHeaderView::ResizeToContents);
             for(const auto &r:list)append(g,{r.date,r.code,r.version,Clinical::summary(r),r.edition?QString::number(r.edition):"历史",r.condition.isEmpty()?"未知":r.condition});
             body->addWidget(g,1);auto info=text({});body->addWidget(info);
             connect(g,&QTableWidget::itemSelectionChanged,this,[=]{
-                if(g->currentRow()<0)return;
+                const bool selected=g->currentRow()>=0 && g->selectionModel()->isRowSelected(g->currentRow());
+                trend->setEnabled(selected);report->setEnabled(selected);
+                if(!selected){info->clear();return;}
                 auto r=list.at(g->currentRow());choose(r);
                 info->setText(r.review+"    "+r.notes);
             });
-            connect(g,&QTableWidget::cellDoubleClicked,this,[this]{route(10);});
+            connect(g,&QTableWidget::cellDoubleClicked,report,&QPushButton::click);
             g->selectRow(focus);return;
         }
         if(page==9){
@@ -726,6 +745,8 @@ class ClinicalPage final : public QWidget {
         auto print=action(head,"打印预览",[=]{Clinical::output(this,doc->property("report").toString(),false);});
         auto pdf=action(head,"导出 PDF",[=]{Clinical::output(this,doc->property("report").toString(),true);},"primary");
         auto render=[=]{
+            print->setEnabled(false);pdf->setEnabled(false);
+            doc->setProperty("report",QString());doc->clear();
             auto at=list.at(record->currentIndex());choose(at);
             int type=kind->currentIndex();
             QList<History> output;

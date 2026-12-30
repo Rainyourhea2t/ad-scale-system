@@ -40,7 +40,9 @@ void row(QTableWidget *t,QStringList values,QString id){
     }
 }
 QString selected(QTableWidget *t){
-    return t->currentRow()<0?QString():t->item(t->currentRow(),0)->data(Qt::UserRole).toString();
+    const int row=t->currentRow();
+    if(row<0 || t->isRowHidden(row) || !t->selectionModel()->isRowSelected(row) || !t->item(row,0))return {};
+    return t->item(row,0)->data(Qt::UserRole).toString();
 }
 QString status(const Task &t){
     if(t.state=="archived")return "已归档";
@@ -127,13 +129,13 @@ class Desk final:public QWidget {
     QList<NavGroup> navGroups;
     QLineEdit *navFind=nullptr;
     bool simpleShell=false;
-    void applyNavFilter(){
+    void applyNavFilter(bool searchChanged=false){
         const QString key=navFind?navFind->text().trimmed():QString();
         for(auto &g:navGroups){
             bool any=false;
             for(int i:g.pages){auto b=nav->button(i);
                 if(b && (key.isEmpty() || b->text().contains(key,Qt::CaseInsensitive))) any=true;}
-            if(!key.isEmpty() && any) g.open=true;
+            if(searchChanged && !key.isEmpty() && any) g.open=true;
             g.header->setText((g.open?"−  ":"+  ")+g.header->property("section").toString());
             g.header->setVisible(g.header->objectName()!="firstGroup" && !simpleShell && (key.isEmpty() || any));
             for(int i:g.pages) if(auto b=nav->button(i))
@@ -247,7 +249,7 @@ class Desk final:public QWidget {
         if(!demo)attempt([&]{for(auto &t:workflow().list(patient))
             events.insert(t.day.toString(Qt::ISODate),{t.kind+"   "+status(t)+QString("   %1 / %2 份").arg(t.done()).arg(t.items.size()),"t"+t.id});});
         if(!demo)attempt([&]{for(auto &f:workflow().plans(patient))
-            events.insert(f.due,{"随访 · "+(f.outcome.isEmpty()?"已预约":f.outcome),"f"+f.source});});
+            events.insert(f.due,{"随访 · "+(f.outcome.isEmpty()?"已预约":f.outcome),"f"+f.id});});
         auto it=events.end();
         while(it!=events.begin()){
             --it;
@@ -307,7 +309,7 @@ class Desk final:public QWidget {
     }
     void createTask(){
         if(patient.isEmpty()){Notice::information(this,"选择患者","请先在患者档案选择一位患者");go(0);return;}
-        auto p=records.getPatient(patient);if(!p.ok())return;
+        auto p=records.getPatient(patient);if(!p.ok())throw p.message;
         QDialog d(this);d.setWindowTitle("创建评估任务");d.resize(590,650);
         auto layout=new QVBoxLayout(&d);layout->setContentsMargins(24,20,24,20);layout->setSpacing(12);
         layout->addWidget(label(p.data->name+"    "+p.data->localPatientNo+"   /   "+hospitalName,"name"));
@@ -401,20 +403,29 @@ class Desk final:public QWidget {
                     QString("%1 / %2").arg(t.done()).arg(t.items.size()),status(t)},t.id);
                 tasks->item(rows.size()-1,0)->setData(Qt::UserRole+3,t.number);
                 tasks->item(rows.size()-1,0)->setToolTip(t.name+" · "+t.number);
+                auto type=tasks->item(rows.size()-1,2);
+                type->setData(Qt::UserRole+3,"#"+t.id.left(8).toUpper());
+                type->setToolTip(t.kind+"\n任务编号 "+t.id);
             }
         });
-        if(!rows.isEmpty())tasks->selectRow(focus);
+        if(!rows.isEmpty()){
+            tasks->selectRow(focus);
+            tasks->scrollToItem(tasks->item(focus,0),QAbstractItemView::EnsureVisible);
+        }
         showParts();
         taskEmpty->setVisible(rows.isEmpty());
         taskEmpty->setText("没有匹配的任务。请更改筛选条件，或切换至全院患者。");
         feedback->setText(QString("共 %1 项任务    ·    整组送审后，需经审核归档才会发布到公共库").arg(rows.size()));
     }
     void showParts(){
-        reviewNote->clear();parts->clear();open->hide();send->hide();send->setEnabled(false);person->setText("请选择任务");
-        int r=tasks->currentRow();if(r<0 || r>=rows.size())return;
+        reviewNote->hide();reviewNote->clear();parts->clear();parts->hide();open->hide();send->hide();send->setEnabled(false);
+        person->setText(rows.isEmpty()?QString():"请选择任务");
+        int r=tasks->currentRow();if(r<0 || r>=rows.size() || selected(tasks).isEmpty())return;
         const auto &t=rows.at(r);
         patient=t.patient;taskId=t.id;
-        if(!t.focus.isEmpty())reviewNote->setText(status(t)+" · "+t.focus+"  "+t.comment);
+        reviewNote->setText("任务 #"+t.id.left(8).toUpper()+(t.focus.isEmpty()?QString():"\n"+status(t)+" · "+t.focus+"  "+t.comment));
+        reviewNote->setToolTip("任务编号 "+t.id+"\n"+t.comment);
+        reviewNote->show();
         person->setWordWrap(true);
         person->setText(t.name+"  "+t.number+"\n"+t.day.toString(Qt::ISODate)+" · "+t.kind);
         int next=-1,preferred=-1;
@@ -426,7 +437,10 @@ class Desk final:public QWidget {
             auto item=new QListWidgetItem(code+"     "+(i.complete?"已完成":i.rev?"填写中":"未开始")+"\n"+
                 ScaleCatalog::resolve(code)["title"].toString(),parts);
             item->setData(Qt::UserRole,code);
+            item->setToolTip(item->text());
         }
+        parts->setVisible(parts->count()>0);
+        parts->setMaximumHeight(qMax(1,parts->count())*qMax(56,parts->sizeHintForRow(0))+2*parts->frameWidth());
         parts->setCurrentRow(preferred>=0?preferred:qMax(0,next));
         const bool writable=Access::edit() && t.state=="open";
         const bool ready=writable && next<0 && parts->count()>0 && t.done()==t.items.size();
@@ -628,7 +642,7 @@ public:
         auto searchShortcut=new QShortcut(QKeySequence("Ctrl+K"),this);
         connect(searchShortcut,&QShortcut::activated,this,[=]{
             if(navFind->isVisible()){navFind->clear();navFind->hide();}
-            else{navFind->show();navFind->setFocus();}
+            else{rail->show();navFind->show();navFind->setFocus();}
         });
         auto addGroup=[&](QString name){
             int gi=navGroups.size();
@@ -668,9 +682,21 @@ public:
             b->setIcon(railIcon(i));b->setIconSize(QSize(18,18));b->setAccessibleName(titles[i]);
             if(!navGroups.isEmpty())navGroups.last().pages.append(i);
         }
-        connect(navFind,&QLineEdit::textChanged,this,[this]{applyNavFilter();});
+        auto noMatch=label("没有匹配的功能","hint");noMatch->hide();links->addWidget(noMatch);
+        connect(navFind,&QLineEdit::textChanged,this,[this,noMatch](const QString &text){
+            applyNavFilter(true);
+            const auto key=text.trimmed();
+            for(auto b:nav->buttons())if(b->text().contains(key,Qt::CaseInsensitive)){noMatch->hide();return;}
+            noMatch->setVisible(!key.isEmpty());
+        });
         connect(navFind,&QLineEdit::returnPressed,this,[this]{
-            for(auto &group:navGroups)for(int i:group.pages){auto b=nav->button(i);if(b && b->isVisible()){go(i);return;}}
+            const auto key=navFind->text().trimmed();
+            for(auto &group:navGroups)for(int i:group.pages){
+                auto b=nav->button(i);
+                if(b && (key.isEmpty()?b->isVisible():b->text().contains(key,Qt::CaseInsensitive))){
+                    b->click();return;
+                }
+            }
         });
         applyNavFilter();
         links->addStretch();
@@ -732,6 +758,7 @@ public:
         patients->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft|Qt::AlignVCenter);
         tasks->setObjectName("taskList");
         tasks->setItemDelegateForColumn(0,new IdentityDelegate(tasks));
+        tasks->setItemDelegateForColumn(2,new IdentityDelegate(tasks));
         tasks->setItemDelegateForColumn(3,new ProgressDelegate(tasks));
         tasks->verticalHeader()->setDefaultSectionSize(58);
         tasks->horizontalHeader()->setSectionResizeMode(1,QHeaderView::Fixed);tasks->setColumnWidth(1,116);
@@ -761,11 +788,12 @@ public:
         connect(start,&QPushButton::clicked,this,[this]{attempt([this]{createTask();});});
         connect(timeline,&QListWidget::itemActivated,this,[this](QListWidgetItem *w){
             auto ref=w->data(Qt::UserRole).toString();
-            if(ref.startsWith("f")){taskId=ref.mid(1);go(6);return;}
+            if(ref.startsWith("f")){go(6,"plan:"+ref.mid(1));return;}
             if(ref.startsWith("t")){taskId=ref.mid(1);QSignalBlocker guard(scope);scope->setCurrentIndex(0);go(1);}
             if(ref.startsWith("r")){
                 auto result=records.getAssessment(ref.mid(1));
                 if(result.ok()) viewRecord(this,records,*result.data);
+                else Notice::warning(this,"无法打开评估记录",result.message);
                 showPerson();
             }
         });
@@ -774,9 +802,17 @@ public:
         auto all=button("返回患者档案","taskBack");
         auto sheet=addPage(1,tasks,scope,all);
         tasks->horizontalHeader()->setSectionResizeMode(0,QHeaderView::Stretch);
+        parts->setObjectName("taskScales");
+        parts->setAccessibleName("任务内量表");
+        parts->setUniformItemSizes(true);
+        parts->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+        parts->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
+        reviewNote->setWordWrap(true);
+        reviewNote->setMaximumHeight(66);
         sheet->addWidget(label("任务内量表","hint"));sheet->addWidget(person);sheet->addWidget(reviewNote);sheet->addWidget(parts,1);
         sheet->insertWidget(2,taskEmpty);
         sheet->addWidget(open);sheet->addWidget(send);
+        sheet->addStretch(0);
         connect(parts,&QListWidget::currentRowChanged,this,[this](int index){
             const int r=tasks->currentRow();
             if(index<0 || r<0 || r>=rows.size())return;
@@ -857,7 +893,7 @@ MainWindow::MainWindow(QWidget *parent,IRecordService *records,bool demo):QMainW
     manual->setShortcut(QKeySequence::HelpContents);
     connect(manual,&QAction::triggered,this,[this]{
         QFile file(":/manual.md");
-        if(!file.open(QIODevice::ReadOnly))return;
+        if(!file.open(QIODevice::ReadOnly)){Notice::warning(this,"无法打开操作手册",file.errorString());return;}
         QDialog dialog(this);
         dialog.setWindowTitle("操作手册");
         auto layout=new QVBoxLayout(&dialog);

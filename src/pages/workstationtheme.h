@@ -73,6 +73,12 @@ inline QString workstationTheme(){
     QTableWidget::item:!selected:hover,QListWidget::item:hover {background:#eff7f8}
     QHeaderView::section {background:white;color:#525965;border:none;border-bottom:1px solid #dfe3e8;padding:11px 9px;font-weight:600}
     QListWidget::item {padding:10px 8px;border-bottom:1px solid #edf1f3}
+    QListWidget#taskScales {outline:none}
+    QListWidget#taskScales::item {border-left:3px solid transparent;padding:9px 10px}
+    QListWidget#taskScales::item:selected {background:#def3ee;color:#075c55;border-left:3px solid #007f76}
+    QListWidget#taskScales::item:selected:hover {background:#d2eee8}
+    QLabel#resultSummary {color:#46535e;padding:5px 0}
+    QLabel#queryPlaceholder {color:#485d69;font-size:15px;padding:16px}
     )").arg(accent,canvas,ink);
 }
 

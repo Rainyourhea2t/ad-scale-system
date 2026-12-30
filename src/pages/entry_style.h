@@ -32,5 +32,9 @@ QDialog#workspace {background:#ffffff}
 QWidget#workspace QWidget#paper,QWidget#workspace QWidget#aside {border:none;background:white}
 QWidget#workspace QWidget#context {background:white;border-bottom:1px solid #e4eaed}
 QWidget#workspace QLabel#activeNav {font-weight:bold;border-bottom:3px solid #62bfc3;padding:6px 16px}
-QWidget#workspace QPushButton:checked {background:#e5f3f4;color:#166d78;border:1px solid #288890;font-weight:bold}
+QWidget#workspace QLabel#fieldState {background:#edf3f4;color:#405966;border-radius:3px;font-size:13px;padding:1px 6px}
+QWidget#workspace QLineEdit[quickScore="true"] {background:#f4f7f8;border:1px solid #d3dfe4;color:#405966;padding:3px}
+QWidget#workspace QLineEdit[quickScore="true"]:focus {background:white;border:1px solid #087f76;color:#153d39}
+QWidget#workspace QPushButton:checked {background:#007f76;color:white;border:1px solid #007f76;font-weight:bold}
+QWidget#workspace QWidget#aside QPushButton:enabled {border-color:#92bfb9;color:#07665e}
 )QSS";
